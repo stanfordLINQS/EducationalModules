@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "course": "quantum_error_correction",
-  "label": "2026_QEC-r13",
-  "created": "2026-12-05T13:50:57.629Z",
+  "label": "2026_QEC-r14",
+  "created": "2026-12-05T15:24:32.959Z",
   "engineVersion": "1.0.0",
   "source": {
-    "commit": "2c2d9742768c2afec9c453ea3b48bae2a5ae42b1",
+    "commit": "3df2cacd98c16dfbc77b21bc3c969e994dfce339",
     "dirty": false
   },
   "history": [
@@ -703,6 +703,65 @@
         }
       ],
       "notes": "Same eight modules; module prose unchanged since r12, only lab controls relabelled. New reading layout: a slim top bar with a Contents drawer, a theme menu with five themes, a centred reading column with wider equations, figures and labs, and exercises opened with Work on this; the side rail, status lines and scratch pads are gone. Also since r12: lab cards open directly without the prediction step and their knobs carry short labels; each module outline ends with a line linking the module's labs; every block opens with a header naming its kind; the home page shows the layered course plan; titles with inline math read as plain text in outlines and the Jump dialog; previous and next module links with [ and ] shortcuts; the lab player's scrub slider sets the animated parameter; shaded figure regions print. Pages are 10 to 16 percent smaller, equations are fitted as they come into view, and a shared course index loads on first need."
+    },
+    {
+      "label": "2026_QEC-r14",
+      "created": "2026-12-05T15:24:32.959Z",
+      "source": {
+        "commit": "3df2cacd98c16dfbc77b21bc3c969e994dfce339",
+        "dirty": false
+      },
+      "modules": [
+        {
+          "id": "m1",
+          "number": 1,
+          "title": "Why more faulty qubits can mean fewer errors",
+          "revision": "sha256:854391290ca0f78a"
+        },
+        {
+          "id": "m2",
+          "number": 2,
+          "title": "Stabilizer codes and the CSS construction",
+          "revision": "sha256:5c94d210ded29dfb"
+        },
+        {
+          "id": "m3",
+          "number": 3,
+          "title": "The toric code: strings, logicals and matter",
+          "revision": "sha256:f324c52e66fd580f"
+        },
+        {
+          "id": "m14",
+          "number": 4,
+          "title": "Planar surface codes: boundaries and patches",
+          "revision": "sha256:f30a0ef0403b35a7"
+        },
+        {
+          "id": "m6",
+          "number": 5,
+          "title": "qLDPC codes: sparse checks, long connections",
+          "revision": "sha256:2370a9bbb010f764"
+        },
+        {
+          "id": "m7",
+          "number": 6,
+          "title": "Codes as matter",
+          "revision": "sha256:4d91b0d5e26a7ee7"
+        },
+        {
+          "id": "m4",
+          "number": 7,
+          "title": "Measuring a surface code: circuits, detectors and Google's memory experiments",
+          "revision": "sha256:41662b2529b07003"
+        },
+        {
+          "id": "m5",
+          "number": 8,
+          "title": "Decoding and thresholds",
+          "revision": "sha256:1f35f17b66cc132c"
+        }
+      ],
+      "notes": "Same eight modules; module prose unchanged since r12. Reading and lab layout: the text column is wider, as wide as the figures; in every lab the controls and readouts sit in a column beside the plots and stay in view while the plots scroll, or stack above the plots on a narrow window; the course map draws the whole chain of earlier modules for a selected module with lighter lines. Released a few hours after r13, which introduced the top bar, Contents drawer and theme menu."
     }
   ],
   "modules": [

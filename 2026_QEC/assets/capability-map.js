@@ -28,7 +28,9 @@
       // Drop u → v only when another prerequisite of v already depends on u.
       const immediate=requires.filter(u=>!requires.some(w=>w!==u&&ancestors.get(w).has(u))).sort(byNumber);
       const indirect=[...ancestors.get(m.id)].filter(u=>!immediate.includes(u)).sort(byNumber);
-      return {...m,requires,immediate,indirect,opens:[],depth:depths.get(m.id),unlocks:modules.filter(n=>(n.requires||[]).includes(m.id)).map(n=>n.id)};
+      // Every transitive prerequisite, immediate and indirect, in displayed order (the full tree, 2026-12-05).
+      const all=[...ancestors.get(m.id)].sort(byNumber);
+      return {...m,requires,immediate,indirect,ancestors:all,opens:[],depth:depths.get(m.id),unlocks:modules.filter(n=>(n.requires||[]).includes(m.id)).map(n=>n.id)};
     });
     const node=new Map(nodes.map(n=>[n.id,n]));
     // "Opens" are the direct dependants in the reduced graph, not every module that lists this one.
@@ -42,6 +44,14 @@
     // Row r of length L in a grid of 2·slots columns: box i starts at 1+(slots−L)+2i and spans two columns, so rows centre.
     layers.forEach((layer,r)=>layer.forEach((n,i)=>Object.assign(n,{row:r+1,column:1+(slots-layer.length)+2*i,span:2})));
     return {nodes,edges:nodes.flatMap(n=>n.immediate.map(from=>({from,to:n.id}))),columns:2*slots,rows:layers.map(l=>l.map(n=>n.id))};
+  }
+  // The prerequisite tree behind a module (the course owner, 2026-12-05: "the going back to pre-reqs, it just goes to
+  // direct prereqs, I want lighter lines that have the full tree going all the way back"): every edge of the reduced
+  // graph that ends at one of its transitive prerequisites, so each earlier module is joined to its own immediate
+  // prerequisites, edge by edge back to the start. The module's own direct links (immediate, opens) are not included.
+  function ancestorEdges(graph,id){
+    const byId=new Map(graph.nodes.map(n=>[n.id,n])),node=byId.get(id);
+    return node?node.ancestors.flatMap(to=>byId.get(to).immediate.map(from=>({from,to}))):[];
   }
   function moduleProgress(ids,items={},visited=false){
     const total=ids.length,done=ids.filter(id=>items[id]?.attempts?.length).length;
@@ -82,15 +92,15 @@
       if(!status)return;
       if(!selected){status.textContent='Selection cleared.';return;}
       const n=byId.get(selected),names=ids=>joinAnd(ids.map(id=>'Module '+number(id)));
-      status.textContent=`Module ${number(selected)}, ${n.title}. `+(n.immediate.length?`Builds on ${names(n.immediate)}. `:'Needs no earlier module. ')+(n.opens.length?`Opens ${names(n.opens)}.`:'Opens no later module yet.');
+      status.textContent=`Module ${number(selected)}, ${n.title}. `+(n.immediate.length?`Builds on ${names(n.immediate)}. `:'Needs no earlier module. ')+(n.indirect.length?`${n.ancestors.length} earlier modules in all. `:'')+(n.opens.length?`Opens ${names(n.opens)}.`:'Opens no later module yet.');
     }
     function select(id,speak=true){
       selected=id&&byId.has(id)?id:null;
       map.classList.toggle('has-sel',!!selected);
       const n=selected&&byId.get(selected);
       for(const [mid,el] of nodeEl){
-        const isSel=mid===selected,isPre=!!n&&n.immediate.includes(mid),isPost=!!n&&n.opens.includes(mid);
-        el.classList.toggle('is-sel',isSel);el.classList.toggle('is-pre',isPre);el.classList.toggle('is-post',isPost);
+        const isSel=mid===selected,isPre=!!n&&n.immediate.includes(mid),isPost=!!n&&n.opens.includes(mid),isAncestor=!!n&&n.indirect.includes(mid);
+        el.classList.toggle('is-sel',isSel);el.classList.toggle('is-pre',isPre);el.classList.toggle('is-post',isPost);el.classList.toggle('is-ancestor',isAncestor);
         el.setAttribute('aria-pressed',String(isSel));
         const tag=el.querySelector('.tag');if(tag)tag.textContent=isPre?`needed for ${pad(number(selected))}`:isPost?`needs ${pad(number(selected))}`:'';
       }
@@ -108,7 +118,8 @@
         let cur=-10;rs.forEach(r=>{if(r.l-cur>6)row.gaps.push([cur,r.l]);cur=r.r;});if(W+10-cur>6)row.gaps.push([cur,W+10]);
         return row;
       });
-      const n=byId.get(selected),edges=[...n.immediate.map(p=>({from:p,to:selected,kind:'pre'})),...n.opens.map(c=>({from:selected,to:c,kind:'post'}))];
+      // The lighter prerequisite tree first, so the selected module's own links are drawn over it.
+      const n=byId.get(selected),edges=[...ancestorEdges(graph,selected).map(e=>({...e,kind:'anc'})),...n.immediate.map(p=>({from:p,to:selected,kind:'pre'})),...n.opens.map(c=>({from:selected,to:c,kind:'post'}))];
       for(const e of edges){
         const A=R[e.from],B=R[e.to],sx=A.cx,sy=A.b,ex=B.cx,ey=B.t;e.way=[];
         for(let k=byId.get(e.from).row;k<byId.get(e.to).row-1;k++){
@@ -123,12 +134,14 @@
       Object.values(lanes).forEach(group=>{if(group.length<2)return;
         group.sort((a,b)=>(R[a.e.from].cx+R[a.e.to].cx)-(R[b.e.from].cx+R[b.e.to].cx));
         group.forEach((o,j)=>{o.w.x=Math.max(o.w.gap[0]+4,Math.min(o.w.gap[1]-4,o.w.x+(j-(group.length-1)/2)*6));});});
-      // Spread the ports on the selected card.
-      const S=R[selected];
-      const spread=(list,key,set)=>{list.sort((a,b)=>key(a)-key(b));const count=list.length;list.forEach((e,j)=>set(e,count===1?S.cx:S.l+S.w*(0.24+0.52*j/(count-1))));};
+      // Spread the ports on each card: links arriving on its top, links leaving from its bottom. The selected card's
+      // ports are spread as before; a card in the prerequisite tree spreads its own links the same way.
+      const spread=(S,list,key,set)=>{list.sort((a,b)=>key(a)-key(b));const count=list.length;list.forEach((e,j)=>set(e,count===1?S.cx:S.l+S.w*(0.24+0.52*j/(count-1))));};
       edges.forEach(e=>{e.sx=R[e.from].cx;e.ex=R[e.to].cx;});
-      spread(edges.filter(e=>e.to===selected),e=>e.way.length?e.way[e.way.length-1].x:R[e.from].cx,(e,x)=>e.ex=x);
-      spread(edges.filter(e=>e.from===selected),e=>e.way.length?e.way[0].x:R[e.to].cx,(e,x)=>e.sx=x);
+      for(const id of new Set(edges.flatMap(e=>[e.from,e.to]))){
+        spread(R[id],edges.filter(e=>e.to===id),e=>e.way.length?e.way[e.way.length-1].x:R[e.from].cx,(e,x)=>e.ex=x);
+        spread(R[id],edges.filter(e=>e.from===id),e=>e.way.length?e.way[0].x:R[e.to].cx,(e,x)=>e.sx=x);
+      }
       const NS='http://www.w3.org/2000/svg',g=document.createElementNS(NS,'g');
       if(animate)g.setAttribute('class','enter');
       for(const e of edges){
@@ -140,7 +153,7 @@
           if(i%2===0)d+=` L${q.x.toFixed(1)},${q.y.toFixed(1)}`;
           else{const h=(q.y-p.y)*0.55;d+=` C${p.x.toFixed(1)},${(p.y+h).toFixed(1)} ${q.x.toFixed(1)},${(q.y-h).toFixed(1)} ${q.x.toFixed(1)},${q.y.toFixed(1)}`;}}
         const path=document.createElementNS(NS,'path');path.setAttribute('d',d);path.setAttribute('class',e.kind);path.dataset.from=e.from;path.dataset.to=e.to;g.appendChild(path);
-        for(const p of [pts[0],pts[pts.length-1]]){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',p.x.toFixed(1));c.setAttribute('cy',p.y.toFixed(1));c.setAttribute('r','2.6');c.setAttribute('class',e.kind);g.appendChild(c);}
+        for(const p of [pts[0],pts[pts.length-1]]){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',p.x.toFixed(1));c.setAttribute('cy',p.y.toFixed(1));c.setAttribute('r',e.kind==='anc'?'1.8':'2.6');c.setAttribute('class',e.kind);g.appendChild(c);}
       }
       svg.appendChild(g);
     }
@@ -155,7 +168,7 @@
         `<h3><a href="${esc(n.id)}.html">${esc(n.title)}</a></h3>${n.nav?`<p class="kw">${esc(n.nav)}</p>`:''}`+
         `<div class="plan-detail-grid"><div class="plan-relations"><p class="eyebrow">Builds on</p>`+
         (pre.length?`<ul class="plan-pre">${pre.join('')}</ul>`:'<p class="plan-none">Nothing earlier in the course; you can start here.</p>')+
-        (n.indirect.length?`<p class="plan-via">and, through ${n.immediate.length===1?'it':'them'}, on ${esc(joinAnd(n.indirect.map(id=>'Module '+number(id))))}</p>`:'')+
+        (n.indirect.length?`<p class="plan-via">and, through ${n.immediate.length===1?'it':'them'}, on ${esc(joinAnd(n.indirect.map(id=>'Module '+number(id))))}</p><p class="plan-via plan-count">${n.ancestors.length} earlier modules in all; the lighter lines on the map trace them back.</p>`:'')+
         `<p class="eyebrow">Opens</p>`+(n.opens.length?`<ul class="plan-post">${n.opens.map(id=>rel(id,'post')).join('')}</ul>`:'<p class="plan-none">No later module builds on it yet.</p>')+
         `</div><div class="plan-outcomes-block"><p class="eyebrow">After this module you can</p><ul class="plan-outcomes">${(n.capabilities||[]).map(c=>`<li>${esc(capabilityText(c))}</li>`).join('')}</ul>`+
         `<div class="plan-foot" data-progress-module="${esc(n.id)}" data-progress="unvisited"><progress class="map-progress" value="0" max="1" aria-label="Practice items attempted in Module ${esc(num)}"></progress>`+
@@ -202,8 +215,25 @@
     if(host.ResizeObserver)new host.ResizeObserver(schedule).observe(map);
     host.addEventListener('resize',schedule);document.fonts?.ready.then(schedule);
   }
-  function install(document){
-    for(const section of document.querySelectorAll('.course-plan'))installPlan(document,section);
+  // Course offerings (the course owner asked on 2026-12-05 to click a course's code and see the modules specific to
+  // that course highlighted). Each chip carries its offering's module ids; pressed chips highlight the union of their
+  // modules on the map and in the narrow list and dim the rest. A press toggles the chip. A module selection keeps its
+  // own links and dimming; highlighted boxes keep their mark under it.
+  function installOfferings(document,section){
+    const chips=[...section.querySelectorAll('button.offering[data-offering-modules]')];
+    if(!chips.length)return;
+    const status=section.querySelector('.plan-status'),targets=[...section.querySelectorAll('.plan-node[data-map-node],.plan-item[data-progress-module]')];
+    const modulesOf=chip=>chip.dataset.offeringModules.split(/\s+/).filter(Boolean);
+    function apply(){
+      const pressed=chips.filter(chip=>chip.getAttribute('aria-pressed')==='true'),on=new Set(pressed.flatMap(modulesOf));
+      section.classList.toggle('has-offer',pressed.length>0);
+      for(const el of targets)el.classList.toggle('is-offered',on.has(el.dataset.mapNode||el.dataset.progressModule));
+      if(status)status.textContent=pressed.length?`Highlighting ${joinAnd(pressed.map(chip=>chip.dataset.offeringLabel))}: ${on.size} module${on.size===1?'':'s'}.`:'Highlight cleared.';
+    }
+    for(const chip of chips)chip.addEventListener('click',()=>{chip.setAttribute('aria-pressed',String(chip.getAttribute('aria-pressed')!=='true'));apply();});
   }
-  return {dependencyGraph,moduleProgress,install};
+  function install(document){
+    for(const section of document.querySelectorAll('.course-plan')){installPlan(document,section);installOfferings(document,section);}
+  }
+  return {dependencyGraph,ancestorEdges,moduleProgress,install};
 });

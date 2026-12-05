@@ -311,15 +311,34 @@
     return {update(values){pending=values;if(timer===null)timer=schedule(flush,400);},flush,
       destroy(){flush();}};
   }
+  // Readouts that hold a table, an image or a drawing (KaTeX's own SVG aside) need the lab's full width.
+  const wideReadouts='table,canvas,img,video,figure,pre,iframe,svg:not(.katex svg)';
+  function holdsWide(el){
+    try{return typeof el?.querySelector==='function'&&!!el.querySelector(wideReadouts);}catch(_){return false;}
+  }
+  // A view restyles the layout with an inline grid or display, or with a <style> in the lab that names .lab-layout.
+  function restyles(root,wrap){
+    if(wrap.style?.gridTemplateColumns||wrap.style?.display)return true;
+    try{return Array.from(root.querySelectorAll?.('style')||[]).some(style=>String(style.textContent||'').includes('.lab-layout'));}catch(_){return false;}
+  }
   function mount(id,root,card){
-    const store=host.StudyStore,state=createState(card,store?.get(['labs',root.id,'values'])||{}),cleanups=[],plots=new Set();
+    const store=host.StudyStore,state=createState(card,store?.get(['labs',root.id,'values'])||{}),cleanups=[],plots=new Set(),placements=[],layouts=[];
     cleanups.push(()=>{for(const chart of plots)chart.destroy();plots.clear();});
     const ctx={
-      id:root.id,card,data:card.dataFiles||{},model:host.StudyLabModels?.[id],state,layout(parent){
-        const wrap=element('div','lab-layout',parent),plots=element('div','lab-plots',wrap),controls=element('fieldset','lab-controls',wrap),readouts=element('div','lab-readouts',parent),notes=element('div','lab-notes',parent);
+      id:root.id,card,data:card.dataFiles||{},model:host.StudyLabModels?.[id],state,layout(parent,options={}){
+        // The plots, then a side column holding the knobs and the readouts (2026-12-05): study.css draws the side beside
+        // the plots when the lab is wide enough and, narrower, the knobs above the plots and the readouts after them.
+        const wrap=element('div','lab-layout',parent),plots=element('div','lab-plots',wrap),side=element('div','lab-side',wrap);
+        const panel=element('div','lab-side-inner',side),controls=element('fieldset','lab-controls',panel),below=options.readouts==='below';
+        const readouts=element('div','lab-readouts',below?null:panel);
+        if(below)parent?.append(readouts);
+        const notes=element('div','lab-notes',parent);
         controls.setAttribute('aria-label','Lab controls');
+        if(options.stack)wrap.setAttribute?.('data-layout','stack');
+        layouts.push({wrap,panel,readouts,stack:!!options.stack});
+        if(!below&&options.readouts!=='side')placements.push({wrap,panel,readouts});
         return {
-          plots,controls,readouts,notes
+          plots,controls,readouts,notes,side
         };
       },tex(str,{
         display=false
@@ -522,6 +541,25 @@
     cleanups.push(()=>host.removeEventListener?.('pagehide',writer.flush));
     cleanups.push(()=>writer.destroy());
     const result=factories.get(id)(root.querySelector('.lab-mount')||root,ctx)||{};
+    // A view that restyled its layout keeps the markup it was written for: the plots, then the knobs, in its own grid
+    // or flex, and the readouts after the layout (study.css flattens the side wrappers of a data-layout="own" layout).
+    for(const {wrap,panel,readouts,stack} of layouts)if(!stack&&restyles(root,wrap)){
+      wrap.setAttribute?.('data-layout','own');
+      if(readouts.parentNode===panel&&typeof wrap.after==='function')wrap.after(readouts);
+    }
+    // Wide readout content would be squeezed into the knob column: it goes back below the layout, at full width, now or
+    // when a later draw first adds it (a table built on the first frame, say).
+    for(const {wrap,panel,readouts} of placements){
+      if(readouts.parentNode!==panel||typeof wrap.after!=='function')continue;
+      if(holdsWide(readouts)){wrap.after(readouts);continue;}
+      if(typeof host.MutationObserver!=='function')continue;
+      const watch=new host.MutationObserver(()=>{
+        if(readouts.parentNode!==panel)watch.disconnect();
+        else if(holdsWide(readouts)){watch.disconnect();wrap.after(readouts);}
+      });
+      watch.observe(readouts,{childList:true,subtree:true});
+      cleanups.push(()=>watch.disconnect());
+    }
     root.dataset.mounted='true';
     const instance={
       ctx,destroy(){
