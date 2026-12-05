@@ -11,7 +11,7 @@
       storage=root.localStorage;
     }catch(_){}
     root.StudyStore=api.createStore({
-      course:typeof page.course==='string'?page.course:page.course?.id,page,storage
+      course:typeof page.course==='string'?page.course:page.course?.id,page,storage,courseIndex:()=>root.StudyCourseIndex?.data||null
     });
     root.StudyStore.createDraftBuffer=api.createDraftBuffer;
     root.addEventListener('storage',e=>{
@@ -24,12 +24,16 @@
   'use strict';
   const clone=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x));
   function createStore({
-    course='course',page={},storage,now=()=>new Date().toISOString(),random=()=>Math.random().toString(16).slice(2,10)
+    course='course',page={},storage,now=()=>new Date().toISOString(),random=()=>Math.random().toString(16).slice(2,10),courseIndex=()=>null
   }={}) {
     const key=(page.release?'study-release:':'study:')+course;
     let state={
+      // A course that follows the system setting (themeDefault 'system', 2026-12-04) stores no theme until the reader picks one.
+      // themeChosen:false marks the default as no pick (integration fix-up, 2026-12-04): without it, an untouched non-Black
+      // default such as {theme:'ivory', t:''} read as picked under the legacy rule, and a reader who never picked did not
+      // follow a later change of the course default. Records written without the key keep the legacy reading.
       schema_version:1,course,updated:now(),prefs:{
-        theme:page.themeDefault||'black',t:''
+        theme:['black','midnight','ivory','sage','plum'].includes(page.themeDefault)?page.themeDefault:page.themeDefault==='system'?'':'black',themeChosen:false,t:''
       },progress:{
         last:null,visited:{}
       },items:{},comments:{}
@@ -191,7 +195,8 @@
     }
     function addComment(input){
       if(!['change','question'].includes(input.kind)||!String(input.text||'').trim())throw new Error('Comment requires kind and text');
-      const t=timestamp(),target=page.targets?.[input.targetId]||page.itemIndex?.[input.targetId]||page.items?.[input.targetId]||{};
+      // Pages since 2026-12-04 omit targets: the shared course index, when loaded, then the caller's own record of the target.
+      const t=timestamp(),index=courseIndex()||{},target=page.targets?.[input.targetId]||index.targets?.[input.targetId]||page.itemIndex?.[input.targetId]||page.items?.[input.targetId]||(input.target&&typeof input.target==='object'?input.target:{});
       const c={
         schema_version:1,id:'c-'+t.replace(/[-:.]/g,'')+'-'+random(),kind:input.kind,course,module:input.module||target.module||page.module||null,targetId:input.targetId,targetKind:input.targetKind||target.type||'module',targetTitle:input.targetTitle||target.title||input.targetId,context:input.context||[page.courseTitle,target.title||input.targetId].filter(Boolean).join(' → '),revision:input.revision||target.revision||page.revision||null,created:t,updated:t,text:String(input.text).trim(),status:'pending',videoTime:input.videoTime??null
       };

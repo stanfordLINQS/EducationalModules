@@ -4,6 +4,9 @@
   else root.StudyCapabilityMap=api;
 })(typeof self!=='undefined'?self:this,function(){
   'use strict';
+  // Rows hold at most three modules (wider layers wrap); the grid always offers three slots,
+  // so a chain draws one centred box per row instead of a full-width bar.
+  const PER_ROW=3,SLOTS=3;
   function dependencyGraph(modules){
     const byId=new Map(modules.map(m=>[m.id,m])),ancestors=new Map(),depths=new Map(),visiting=new Set();
     function visit(id){
@@ -17,55 +20,190 @@
       visiting.delete(id);ancestors.set(id,all);depths.set(id,depth);return all;
     }
     modules.forEach(m=>visit(m.id));
+    // Displayed numbers order rows and lists; ids may differ from numbers. Without numbers, keep the given order.
+    const key=id=>{const n=Number(byId.get(id)?.number);return Number.isFinite(n)?n:Infinity;};
+    const byNumber=(a,b)=>(key(a)-key(b))||0;
     const nodes=modules.map(m=>{
       const requires=[...new Set(m.requires||[])];
       // Drop u → v only when another prerequisite of v already depends on u.
-      const immediate=requires.filter(u=>!requires.some(w=>w!==u&&ancestors.get(w).has(u)));
-      return {...m,requires,immediate,depth:depths.get(m.id),unlocks:modules.filter(n=>(n.requires||[]).includes(m.id)).map(n=>n.id)};
+      const immediate=requires.filter(u=>!requires.some(w=>w!==u&&ancestors.get(w).has(u))).sort(byNumber);
+      const indirect=[...ancestors.get(m.id)].filter(u=>!immediate.includes(u)).sort(byNumber);
+      return {...m,requires,immediate,indirect,opens:[],depth:depths.get(m.id),unlocks:modules.filter(n=>(n.requires||[]).includes(m.id)).map(n=>n.id)};
     });
-    let row=1;
+    const node=new Map(nodes.map(n=>[n.id,n]));
+    // "Opens" are the direct dependants in the reduced graph, not every module that lists this one.
+    for(const n of [...nodes].sort((a,b)=>byNumber(a.id,b.id)))for(const u of n.immediate)node.get(u).opens.push(n.id);
+    const layers=[];
     for(const depth of [...new Set(nodes.map(n=>n.depth))].sort((a,b)=>a-b)){
-      const layer=nodes.filter(n=>n.depth===depth);
-      // At most three boxes per row; additional branches wrap without shrinking their text.
-      for(let i=0;i<layer.length;i+=3){
-        const chunk=layer.slice(i,i+3),span=6/chunk.length;
-        chunk.forEach((n,j)=>Object.assign(n,{row,column:j*span+1,span}));row++;
-      }
+      const layer=nodes.filter(n=>n.depth===depth).sort((a,b)=>byNumber(a.id,b.id));
+      for(let i=0;i<layer.length;i+=PER_ROW)layers.push(layer.slice(i,i+PER_ROW));
     }
-    return {nodes,edges:nodes.flatMap(n=>n.immediate.map(from=>({from,to:n.id})))};
+    const slots=Math.max(SLOTS,...layers.map(l=>l.length));
+    // Row r of length L in a grid of 2·slots columns: box i starts at 1+(slots−L)+2i and spans two columns, so rows centre.
+    layers.forEach((layer,r)=>layer.forEach((n,i)=>Object.assign(n,{row:r+1,column:1+(slots-layer.length)+2*i,span:2})));
+    return {nodes,edges:nodes.flatMap(n=>n.immediate.map(from=>({from,to:n.id}))),columns:2*slots,rows:layers.map(l=>l.map(n=>n.id))};
   }
   function moduleProgress(ids,items={},visited=false){
     const total=ids.length,done=ids.filter(id=>items[id]?.attempts?.length).length;
     const state=total>0&&done===total?'practiced':done||visited?'visited':'unvisited';
     return {total,done,state,label:{unvisited:'Not started',visited:'In progress',practiced:'Practised'}[state]};
   }
-  function install(document){
-    const host=document.defaultView,maps=[...document.querySelectorAll('.dependency-map')];
-    if(!maps.length)return;
-    let frame;
-    function draw(){
-      for(const map of maps){
-        const svg=map.querySelector('.dependency-edges'),bounds=map.getBoundingClientRect();
-        svg.setAttribute('viewBox',`0 0 ${bounds.width} ${bounds.height}`);
-        const boxes=new Map([...map.querySelectorAll('[data-map-node]')].map(el=>[el.dataset.mapNode,{...el.getBoundingClientRect().toJSON(),row:Number(el.parentElement.style.gridRowStart)}]));
-        let bypass=0;
-        for(const edge of svg.querySelectorAll('[data-from]')){
-          const a=boxes.get(edge.dataset.from),b=boxes.get(edge.dataset.to);if(!a||!b)continue;
-          const x1=a.left+a.width/2-bounds.left,y1=a.bottom-bounds.top,x2=b.left+b.width/2-bounds.left,y2=b.top-bounds.top;
-          const mid=(y1+y2)/2;
-          // Skip-level edges travel in the side gutter, never through an intervening box.
-          const lane=bounds.width-4-6*(bypass%3);
-          edge.setAttribute('d',b.row>a.row+1
-            ?`M${x1} ${y1}V${y1+16}H${lane}V${y2-18}H${x2}V${y2-6}`
-            :`M${x1} ${y1}C${x1} ${mid},${x2} ${mid},${x2} ${y2-6}`);
-          if(b.row>a.row+1)bypass++;
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const pad=n=>String(n).padStart(2,'0');
+  const joinAnd=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+  const capabilityText=c=>typeof c==='string'?c:c?.text||'';
+  // The course plan: the server renders the map, the list and the intro panel; this adds selection,
+  // the edges of the selected module and its detail panel.
+  function installPlan(document,section){
+    const host=document.defaultView,map=section.querySelector('.plan-map'),svg=section.querySelector('.plan-edges'),panel=section.querySelector('.plan-detail'),status=section.querySelector('.plan-status');
+    if(!map||!svg||!panel)return;
+    let data,graph;
+    try{data=JSON.parse(document.getElementById('study-page-data').textContent);}catch{return;}
+    const modules=data.modules||[],known=new Set(modules.map(m=>m.id));
+    // A release may omit a prerequisite; it is shown as text and left out of the drawn graph.
+    try{graph=dependencyGraph(modules.map(m=>({...m,requires:(m.requires||[]).filter(id=>known.has(id))})));}catch{return;}
+    let absentLabels={};try{absentLabels=JSON.parse(section.dataset.absent||'{}');}catch{}
+    const byId=new Map(graph.nodes.map(n=>[n.id,n])),order=modules.map(m=>m.id);
+    const number=id=>byId.get(id)?.number??order.indexOf(id)+1;
+    const nodeEl=new Map([...map.querySelectorAll('[data-map-node]')].map(el=>[el.dataset.mapNode,el]));
+    if(!order.every(id=>nodeEl.has(id)))return;
+    const absent=id=>(modules.find(m=>m.id===id)?.requires||[]).filter(r=>!known.has(r));
+    const introHTML=panel.innerHTML,wrap=map.parentElement;
+    const refresh=()=>document.dispatchEvent(new host.CustomEvent('study:progress-refresh'));
+    let selected=null,pointerDown=false,selectedAtDown=null,quietFocus=false;
+    // Focus moves to the node without selecting it again; a node outside the viewport is scrolled into view
+    // (smoothly only where the page's scroll-behavior allows motion), so focus is never left off-screen.
+    const focusNode=id=>{
+      const el=nodeEl.get(id);quietFocus=true;el.focus({preventScroll:true});quietFocus=false;
+      const r=el.getBoundingClientRect();
+      if(r.top<0||r.bottom>host.innerHeight)el.scrollIntoView({block:'nearest'});
+    };
+    function announce(){
+      if(!status)return;
+      if(!selected){status.textContent='Selection cleared.';return;}
+      const n=byId.get(selected),names=ids=>joinAnd(ids.map(id=>'Module '+number(id)));
+      status.textContent=`Module ${number(selected)}, ${n.title}. `+(n.immediate.length?`Builds on ${names(n.immediate)}. `:'Needs no earlier module. ')+(n.opens.length?`Opens ${names(n.opens)}.`:'Opens no later module yet.');
+    }
+    function select(id,speak=true){
+      selected=id&&byId.has(id)?id:null;
+      map.classList.toggle('has-sel',!!selected);
+      const n=selected&&byId.get(selected);
+      for(const [mid,el] of nodeEl){
+        const isSel=mid===selected,isPre=!!n&&n.immediate.includes(mid),isPost=!!n&&n.opens.includes(mid);
+        el.classList.toggle('is-sel',isSel);el.classList.toggle('is-pre',isPre);el.classList.toggle('is-post',isPost);
+        el.setAttribute('aria-pressed',String(isSel));
+        const tag=el.querySelector('.tag');if(tag)tag.textContent=isPre?`needed for ${pad(number(selected))}`:isPost?`needs ${pad(number(selected))}`:'';
+      }
+      draw(true);renderDetail();
+      if(speak)announce();
+    }
+    // Edges run through the gaps between boxes, so no curve crosses a card.
+    function draw(animate=false){
+      while(svg.firstChild)svg.removeChild(svg.firstChild);
+      if(!selected||!map.getClientRects().length)return;
+      const mb=map.getBoundingClientRect(),W=mb.width,R={};
+      for(const [id,el] of nodeEl){const r=el.getBoundingClientRect();R[id]={l:r.left-mb.left,r:r.right-mb.left,t:r.top-mb.top,b:r.bottom-mb.top,w:r.width,cx:(r.left+r.right)/2-mb.left};}
+      const rows=graph.rows.map(ids=>{
+        const rs=ids.map(id=>R[id]).sort((a,b)=>a.l-b.l),row={t:Math.min(...rs.map(r=>r.t)),b:Math.max(...rs.map(r=>r.b)),gaps:[]};
+        let cur=-10;rs.forEach(r=>{if(r.l-cur>6)row.gaps.push([cur,r.l]);cur=r.r;});if(W+10-cur>6)row.gaps.push([cur,W+10]);
+        return row;
+      });
+      const n=byId.get(selected),edges=[...n.immediate.map(p=>({from:p,to:selected,kind:'pre'})),...n.opens.map(c=>({from:selected,to:c,kind:'post'}))];
+      for(const e of edges){
+        const A=R[e.from],B=R[e.to],sx=A.cx,sy=A.b,ex=B.cx,ey=B.t;e.way=[];
+        for(let k=byId.get(e.from).row;k<byId.get(e.to).row-1;k++){
+          const row=rows[k],ym=(row.t+row.b)/2,xi=sx+(ym-sy)/(ey-sy)*(ex-sx);let best=null;
+          row.gaps.forEach((gap,i)=>{const margin=Math.min(14,(gap[1]-gap[0])/2),x=Math.max(gap[0]+margin,Math.min(gap[1]-margin,xi)),d=Math.abs(x-xi);if(!best||d<best.d)best={x,d,i,gap,k};});
+          e.way.push(best);
         }
       }
+      // Parallel lanes where several links share one gap.
+      const lanes={};
+      edges.forEach(e=>e.way.forEach(w=>(lanes[w.k+':'+w.i]||=[]).push({e,w})));
+      Object.values(lanes).forEach(group=>{if(group.length<2)return;
+        group.sort((a,b)=>(R[a.e.from].cx+R[a.e.to].cx)-(R[b.e.from].cx+R[b.e.to].cx));
+        group.forEach((o,j)=>{o.w.x=Math.max(o.w.gap[0]+4,Math.min(o.w.gap[1]-4,o.w.x+(j-(group.length-1)/2)*6));});});
+      // Spread the ports on the selected card.
+      const S=R[selected];
+      const spread=(list,key,set)=>{list.sort((a,b)=>key(a)-key(b));const count=list.length;list.forEach((e,j)=>set(e,count===1?S.cx:S.l+S.w*(0.24+0.52*j/(count-1))));};
+      edges.forEach(e=>{e.sx=R[e.from].cx;e.ex=R[e.to].cx;});
+      spread(edges.filter(e=>e.to===selected),e=>e.way.length?e.way[e.way.length-1].x:R[e.from].cx,(e,x)=>e.ex=x);
+      spread(edges.filter(e=>e.from===selected),e=>e.way.length?e.way[0].x:R[e.to].cx,(e,x)=>e.sx=x);
+      const NS='http://www.w3.org/2000/svg',g=document.createElementNS(NS,'g');
+      if(animate)g.setAttribute('class','enter');
+      for(const e of edges){
+        const pts=[{x:e.sx,y:R[e.from].b}];
+        e.way.forEach(w=>pts.push({x:w.x,y:rows[w.k].t},{x:w.x,y:rows[w.k].b}));
+        pts.push({x:e.ex,y:R[e.to].t});
+        let d=`M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+        for(let i=1;i<pts.length;i++){const p=pts[i-1],q=pts[i];
+          if(i%2===0)d+=` L${q.x.toFixed(1)},${q.y.toFixed(1)}`;
+          else{const h=(q.y-p.y)*0.55;d+=` C${p.x.toFixed(1)},${(p.y+h).toFixed(1)} ${q.x.toFixed(1)},${(q.y-h).toFixed(1)} ${q.x.toFixed(1)},${q.y.toFixed(1)}`;}}
+        const path=document.createElementNS(NS,'path');path.setAttribute('d',d);path.setAttribute('class',e.kind);path.dataset.from=e.from;path.dataset.to=e.to;g.appendChild(path);
+        for(const p of [pts[0],pts[pts.length-1]]){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',p.x.toFixed(1));c.setAttribute('cy',p.y.toFixed(1));c.setAttribute('r','2.6');c.setAttribute('class',e.kind);g.appendChild(c);}
+      }
+      svg.appendChild(g);
     }
-    const schedule=()=>{host.cancelAnimationFrame(frame);frame=host.requestAnimationFrame(draw);};
-    const observer=host.ResizeObserver?new host.ResizeObserver(schedule):null;
-    maps.forEach(map=>{observer?.observe(map);map.querySelectorAll('[data-map-node]').forEach(el=>observer?.observe(el));});
-    host.addEventListener('resize',schedule);document.fonts?.ready.then(schedule);schedule();
+    const swatch='<svg width="22" height="8" aria-hidden="true" focusable="false"><line x1="1" y1="4" x2="21" y2="4"/></svg>';
+    const rel=(id,kind)=>`<li><button type="button" class="rel ${kind}" data-go="${esc(id)}">${swatch}<span class="map-number">${esc(pad(number(id)))}</span><span>${esc(byId.get(id).title)}</span></button></li>`;
+    const absentRel=id=>`<li><span class="rel pre is-absent">${swatch}<span>${esc(absentLabels[id]||id)}</span></span></li>`;
+    function renderDetail(){
+      if(!selected){panel.innerHTML=introHTML;refresh();return;}
+      const n=byId.get(selected),missing=absent(selected),num=number(selected);
+      const pre=[...n.immediate.map(id=>rel(id,'pre')),...missing.map(absentRel)];
+      panel.innerHTML=`<p class="eyebrow">Module ${esc(num)}${n.minutes?` · ${esc(n.minutes)} minutes`:''}</p>`+
+        `<h3><a href="${esc(n.id)}.html">${esc(n.title)}</a></h3>${n.nav?`<p class="kw">${esc(n.nav)}</p>`:''}`+
+        `<div class="plan-detail-grid"><div class="plan-relations"><p class="eyebrow">Builds on</p>`+
+        (pre.length?`<ul class="plan-pre">${pre.join('')}</ul>`:'<p class="plan-none">Nothing earlier in the course; you can start here.</p>')+
+        (n.indirect.length?`<p class="plan-via">and, through ${n.immediate.length===1?'it':'them'}, on ${esc(joinAnd(n.indirect.map(id=>'Module '+number(id))))}</p>`:'')+
+        `<p class="eyebrow">Opens</p>`+(n.opens.length?`<ul class="plan-post">${n.opens.map(id=>rel(id,'post')).join('')}</ul>`:'<p class="plan-none">No later module builds on it yet.</p>')+
+        `</div><div class="plan-outcomes-block"><p class="eyebrow">After this module you can</p><ul class="plan-outcomes">${(n.capabilities||[]).map(c=>`<li>${esc(capabilityText(c))}</li>`).join('')}</ul>`+
+        `<div class="plan-foot" data-progress-module="${esc(n.id)}" data-progress="unvisited"><progress class="map-progress" value="0" max="1" aria-label="Practice items attempted in Module ${esc(num)}"></progress>`+
+        `<span><span class="progress-done">0</span> of <span class="progress-total">0</span> practised · <span class="progress-status">Not started</span></span>`+
+        `<a href="${esc(n.id)}.html">Open Module ${esc(num)} →</a></div></div></div>`;
+      refresh();
+    }
+    panel.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(!b||!byId.has(b.dataset.go))return;const id=b.dataset.go;select(id);focusNode(id);});
+    map.addEventListener('pointerdown',()=>{pointerDown=true;selectedAtDown=selected;});
+    map.addEventListener('focusin',ev=>{const el=ev.target.closest('[data-map-node]');if(!el||pointerDown||quietFocus)return;if(selected!==el.dataset.mapNode)select(el.dataset.mapNode);});
+    map.addEventListener('click',ev=>{
+      const el=ev.target.closest('[data-map-node]');
+      if(!el){if(pointerDown&&selected)select(null);pointerDown=false;return;}
+      const id=el.dataset.mapNode;
+      if(pointerDown)select(selectedAtDown===id?null:id); // mouse: a click toggles
+      else if(selected!==id)select(id); // keyboard Enter/Space, or a scripted click, selects
+      pointerDown=false;
+    });
+    wrap.addEventListener('click',ev=>{if(ev.target===wrap&&selected)select(null);});
+    document.addEventListener('pointercancel',()=>{pointerDown=false;});
+    document.addEventListener('keydown',ev=>{
+      pointerDown=false;
+      if(ev.defaultPrevented||ev.altKey||ev.ctrlKey||ev.metaKey)return;
+      if(ev.key==='Escape'&&selected){
+        if(document.querySelector('dialog[open]'))return;
+        const previous=selected,inPanel=panel.contains(document.activeElement);select(null);
+        if(inPanel)focusNode(previous);return;
+      }
+      const el=ev.target?.closest?.('[data-map-node]');if(!el||!map.contains(el))return;
+      const id=el.dataset.mapNode,index=order.indexOf(id);let to=null;
+      if(ev.key==='ArrowRight')to=order[index+1];
+      else if(ev.key==='ArrowLeft')to=order[index-1];
+      else if(ev.key==='Home')to=order[0];
+      else if(ev.key==='End')to=order[order.length-1];
+      else if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){
+        const target=graph.rows[byId.get(id).row-1+(ev.key==='ArrowDown'?1:-1)];
+        if(target){const centre=e=>{const r=e.getBoundingClientRect();return r.left+r.width/2;},cx=centre(el);
+          to=[...target].sort((a,b)=>Math.abs(centre(nodeEl.get(a))-cx)-Math.abs(centre(nodeEl.get(b))-cx))[0];}
+      }
+      if(to){ev.preventDefault();nodeEl.get(to).focus();}
+    });
+    let frame;
+    const schedule=()=>{host.cancelAnimationFrame(frame);frame=host.requestAnimationFrame(()=>draw());};
+    if(host.ResizeObserver)new host.ResizeObserver(schedule).observe(map);
+    host.addEventListener('resize',schedule);document.fonts?.ready.then(schedule);
+  }
+  function install(document){
+    for(const section of document.querySelectorAll('.course-plan'))installPlan(document,section);
   }
   return {dependencyGraph,moduleProgress,install};
 });

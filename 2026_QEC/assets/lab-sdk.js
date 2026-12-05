@@ -317,7 +317,6 @@
     const ctx={
       id:root.id,card,data:card.dataFiles||{},model:host.StudyLabModels?.[id],state,layout(parent){
         const wrap=element('div','lab-layout',parent),plots=element('div','lab-plots',wrap),controls=element('fieldset','lab-controls',wrap),readouts=element('div','lab-readouts',parent),notes=element('div','lab-notes',parent);
-        controls.disabled=root.dataset.gated==='true';
         controls.setAttribute('aria-label','Lab controls');
         return {
           plots,controls,readouts,notes
@@ -383,16 +382,51 @@
       }
     };
     const control=(el,spec,type)=>{
-      const holder=element('label','lab-control',el),label=element('span','control-label',holder);
+      const segmented=type==='segmented';
+      const holder=element(segmented?'div':'label',segmented?'lab-control lab-control-segmented':'lab-control',el),label=element('span','control-label',holder);
       const compiled=card.rendered?.parameters?.[spec.id];
       const text=(key,fallback='')=>compiled?.[key]??format.textHTML(spec[key]||fallback,ctx.tex);
-      label.innerHTML=(spec.symbol?(compiled?.symbol||ctx.tex(spec.symbol))+' ':'')+text(spec.meaning?'meaning':'label',spec.id||'');
-      const notes=[spec.units||spec.units_tex?(compiled?.units??units.render(spec,ctx.tex)):'',...['scale','notes','coupled_note'].filter(k=>spec[k]).map(k=>text(k))].filter(Boolean);
+      // A knob carries its symbol, a short label (the card's `label`, else its `meaning`) and its units; scale and
+      // notes stay in the model card (directive of 2026-11-15: less text on the knobs). The full meaning is the tooltip.
+      // A word symbol (`\mathrm{view}`, `turning points`) is left to the card when the knob has a label.
+      const wordSymbol=spec.label&&/^(?:\\(?:mathrm|text|textrm|operatorname)\{[A-Za-z][A-Za-z\\ ]*\}|[A-Za-z]{2,}(?: [A-Za-z]+)*)$/.test(String(spec.symbol||'').trim());
+      label.innerHTML=(spec.symbol&&!wordSymbol?(compiled?.symbol||ctx.tex(spec.symbol))+' ':'')+text(spec.label?'label':spec.meaning?'meaning':'label',spec.id||'');
+      const unitText=spec.units||spec.units_tex?(compiled?.units??units.render(spec,ctx.tex)):'';
+      const notes=[/^(n\/a|none|dimensionless)$/i.test(String(unitText).trim())?'':unitText,spec.coupled_note?text('coupled_note'):''].filter(Boolean);
       if(notes.length)element('small','',holder).innerHTML=notes.join(' · ');
-      const input=element(type==='select'?'select':'input','',holder);
+      if(spec.label&&spec.meaning)holder.title=String(spec.meaning).replace(/\$/g,'');
+      const input=element(segmented?'div':type==='select'?'select':'input',segmented?'lab-segments':'',holder);
       input.id=ctx.id+'-'+(spec.id||++serial);
+      const change=value=>{
+        state.set(spec.id,value);
+        spec.onChange?.(value);
+      };
+      const choices=spec.choices||spec.options||[],buttons=[];
       let output;
-      if(type==='slider'){
+      if(segmented){
+        label.id=input.id+'-label';
+        holder.setAttribute('role','radiogroup');
+        holder.setAttribute('aria-labelledby',label.id);
+        for(const [index,c] of choices.entries()){
+          const button=element('button','',input,c.label??c.value??c);
+          button.type='button';
+          button.setAttribute('role','radio');
+          button.addEventListener('click',()=>change(c.value??c));
+          button.addEventListener('keydown',event=>{
+            let next;
+            if(event.key==='ArrowRight'||event.key==='ArrowDown')next=(index+1)%choices.length;
+            else if(event.key==='ArrowLeft'||event.key==='ArrowUp')next=(index+choices.length-1)%choices.length;
+            else if(event.key==='Home')next=0;
+            else if(event.key==='End')next=choices.length-1;
+            else return;
+            event.preventDefault();
+            buttons[next].focus();
+            change(choices[next].value??choices[next]);
+          });
+          buttons.push(button);
+        }
+      }
+      else if(type==='slider'){
         input.type='range';
         input.min=spec.log?0:(spec.range?.[0]??spec.min??0);
         input.max=spec.log?1:(spec.range?.[1]??spec.max??1);
@@ -401,24 +435,28 @@
         output.htmlFor=input.id;
       }
       else if(type==='toggle')input.type='checkbox';
-      else for(const c of spec.choices||spec.options||[]){
+      else for(const c of choices){
         const option=element('option','',input,c.label??c.value??c);
         option.value=String(c.value??c);
       }
       const refresh=()=>{
         holder.hidden=!controlVisible(spec,state.all());
         const v=state.get(spec.id)??spec.default??0;
-        if(type==='toggle')input.checked=!!v;
+        if(segmented)buttons.forEach((button,index)=>{
+          const checked=v===(choices[index].value??choices[index]);
+          button.setAttribute('aria-checked',String(checked));
+          button.tabIndex=checked?0:-1;
+        });
+        else if(type==='toggle')input.checked=!!v;
         else if(type==='slider'&&spec.log)input.value=Math.log(v/spec.range[0])/Math.log(spec.range[1]/spec.range[0]);
         else input.value=String(v);
         if(output)output.textContent=format.parameterNumber(Number(v));
       };
-      input.addEventListener(type==='select'?'change':'input',()=>{
+      if(!segmented)input.addEventListener(type==='select'?'change':'input',()=>{
         let v=type==='toggle'?input.checked:type==='slider'?Number(input.value):input.value;
         if(type==='slider'&&spec.log)v=spec.range[0]*(spec.range[1]/spec.range[0])**v;
-        if(type==='select')v=(spec.choices||spec.options||[]).find(c=>String(c.value??c)===v)?.value??v;
-        state.set(spec.id,v);
-        spec.onChange?.(v);
+        if(type==='select')v=choices.find(c=>String(c.value??c)===v)?.value??v;
+        change(v);
       });
       cleanups.push(state.onChange(refresh));
       refresh();
@@ -431,13 +469,19 @@
         button.addEventListener('click',s.onClick||s.action||(()=>{}));
         return button;
       },fromCard(el){
-        for(const p of card.parameters||[])ctx.controls[p.type==='boolean'?'toggle':p.type==='choice'?'select':'slider'](el,p);
+        for(const p of card.parameters||[]){
+          if(p.type==='choice'&&p.control==='segmented')control(el,p,'segmented');
+          else ctx.controls[p.type==='boolean'?'toggle':p.type==='choice'?'select':'slider'](el,p);
+        }
         const bar=element('div','presets',el);
         for(const p of card.presets||[]){
           const b=ctx.controls.button(bar,{
             label:p.label,onClick:()=>state.applyPreset(p.id)
           });
           b.title=p.shows||'';
+          const refresh=()=>{b.hidden=!controlVisible(p,state.all());};
+          cleanups.push(state.onChange(refresh));
+          refresh();
         }
         if(format.needsDefaults(card.presets))ctx.controls.button(bar,{
           label:'Defaults',onClick:()=>state.reset()
@@ -452,8 +496,10 @@
         scrub.step=0.001;
         scrub.value=anim.position||0;
         scrub.addEventListener('input',()=>{
+          // Read the requested position first: pause() notifies the subscriber below, which writes the old position back.
+          const t=Number(scrub.value);
           anim.pause();
-          anim.seek(Number(scrub.value));
+          anim.seek(t);
         });
         cleanups.push(anim.subscribe((t,playing)=>{
           scrub.value=t;

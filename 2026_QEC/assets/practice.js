@@ -71,13 +71,24 @@
       valid:true,correct:selected.length===correct.length&&selected.every(i=>correct.includes(i))
     };
   }
-  function labUnlocked(predictId,items={},lab={}){
-    return !predictId||!!items[predictId]?.attempts?.length||lab.predictionSkip?.predictId===predictId;
-  }
+  // Labs are never locked (directive of 2026-11-15); kept for callers that still ask.
+  function labUnlocked(){return true;}
   function exerciseState(item={}, {unsupportedChallenge=false,savedOnly=false}={}){
     const attempted=(!savedOnly&&!!String(item.draft?.text||'').trim()) || (item.attempts||[]).some(a=>String(a.response||'').trim());
     const viewed=!!(item.rubricViewedAt||item.solutionViewedAt);
     return {attempted,supportAvailable:attempted||viewed,ratingAvailable:viewed||(unsupportedChallenge&&attempted)};
+  }
+  // Whether the reader has begun an exercise or challenge (2026-12-04): a draft, an attempt with a response, a hint shown,
+  // a support viewed (an early solution view included), a rubric tick, received feedback or a queued feedback request.
+  // Requests live outside the item record, in the store's feedbackRequests, keyed by request id with the item's id.
+  function exerciseStarted(item, {id=null,feedbackRequests=null}={}){
+    item=item&&typeof item==='object'?item:{};
+    const has=value=>!!String(value??'').trim();
+    if(has(item.draft?.text)||(item.attempts||[]).some(a=>has(a?.response)))return true;
+    if(Number(item.hintsShown)>0||item.rubricViewedAt||item.solutionViewedAt||item.solutionViewedBeforeAttempt)return true;
+    if(item.rubric&&typeof item.rubric==='object'&&Object.values(item.rubric).some(tick=>tick===true))return true;
+    if(Array.isArray(item.feedback)&&item.feedback.length)return true;
+    return id!=null&&!!feedbackRequests&&typeof feedbackRequests==='object'&&Object.values(feedbackRequests).some(r=>r?.itemId===id);
   }
   function viewSupport(item,kind,t,options){
     const patch={[kind+'ViewedAt']:t};
@@ -85,7 +96,15 @@
     return patch;
   }
   const ratings=['Again','Hard','Good','Easy'];
-  const itemIndex=page=>page.itemIndex||page.items||{};
+  // Builds since 2026-12-04 embed moduleItems (every practice id, by module) and only this page's itemIndex entries;
+  // the other modules' titles arrive later from the shared course index. Older builds embed the full itemIndex.
+  function itemIndex(page){
+    if(!page.moduleItems||typeof page.moduleItems!=='object')return page.itemIndex||page.items||{};
+    const index={};
+    for(const [module,ids] of Object.entries(page.moduleItems))if(Array.isArray(ids))for(const id of ids)index[id]={module};
+    for(const [id,info] of Object.entries(page.itemIndex||{}))index[id]={...index[id],...info};
+    return index;
+  }
   function outlineProgress(index,items={}){
     const result={};
     for(const [id,info] of Object.entries(index)){
@@ -143,5 +162,5 @@
     if(!review)return exerciseState(item,{savedOnly:true,unsupportedChallenge});
     return {attempted:saved,supportAvailable:saved||early,ratingAvailable:saved&&(viewed||unsupportedChallenge)};
   }
-  return{numeric,expression,grade,exerciseState,exerciseSession,viewSupport,labUnlocked,itemIndex,outlineProgress,duration,dueText,dateText,activeAttempts,lastRating,statusText,weakSpots,notebookAttempts,answerVisibility};
+  return{numeric,expression,grade,exerciseState,exerciseStarted,exerciseSession,viewSupport,labUnlocked,itemIndex,outlineProgress,duration,dueText,dateText,activeAttempts,lastRating,statusText,weakSpots,notebookAttempts,answerVisibility};
 });

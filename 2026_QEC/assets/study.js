@@ -2,6 +2,14 @@
   'use strict';
   const data=JSON.parse(document.getElementById('study-page-data').textContent),store=window.StudyStore,$=(selector,scope=document)=>scope.querySelector(selector),all=(selector,scope=document)=>[...scope.querySelectorAll(selector)];
   const itemIndex=StudyPractice.itemIndex(data),printState=StudyNavigation.installPrint(document,window);
+  // Course-wide targets and the other modules' practice titles live in assets/course-index.js, read on first need (2026-12-04).
+  const courseIndex=window.StudyCourseIndex||{data:null,status:'failed',load(callback){const none=Promise.resolve(null);if(callback)none.then(callback);return none;}};
+  function adoptCourseIndex(index){
+    // Only ids this page already counts gain titles, so a stale cached index cannot change progress totals.
+    for(const [id,info] of Object.entries(index?.itemIndex||{}))if(Object.hasOwn(itemIndex,id)&&!itemIndex[id].title)itemIndex[id]={...itemIndex[id],...info};
+    return index;
+  }
+  if(courseIndex.data)adoptCourseIndex(courseIndex.data);
   const text=(el,value)=>{if(el&&el.textContent!==String(value))el.textContent=String(value);};
   const attr=(el,name,value)=>{if(el&&el.getAttribute(name)!==String(value))el.setAttribute(name,String(value));};
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
@@ -26,7 +34,8 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)flushDrafts();});
   const syncLine=$('#sync-state')||document.createElement('p');
   syncLine.id='sync-state';syncLine.setAttribute('role','status');
-  if(!syncLine.isConnected)$('.rail-bottom').append(syncLine);
+  // The rail shell has a .rail-bottom to hold it; a shell with neither leaves the line detached (2026-12-04).
+  if(!syncLine.isConnected)$('.rail-bottom')?.append(syncLine);
   let syncSequence=0,lastSync=window.StudyServerSync?.state;
   const pendingSaves=new Map();
   function syncMessage(detail){
@@ -84,19 +93,56 @@
       return esc(part);
     }).join('');
   }
-  function setTheme(theme,save=true){
-    if(!['black','midnight','ivory','sage','plum'].includes(theme))theme='black';
-    document.body.dataset.theme=theme;document.documentElement.dataset.theme=theme;
-    $('#theme').value=theme;
+  // Reading theme (2026-12-04). The head script's window.StudyThemeBoot holds the one rule for a theme the reader has not
+  // picked (the course default, or the system setting under theme_default: system); a page built before it keeps the
+  // saved theme, else the course default, as its own head script did. A pick writes prefs.themeChosen.
+  const themeNames=['black','midnight','ivory','sage','plum'];
+  function resolveTheme(prefs){
+    const boot=window.StudyThemeBoot;
+    if(typeof boot?.resolve==='function')return boot.resolve(prefs);
+    return themeNames.includes(prefs?.theme)?{theme:prefs.theme,source:'chosen'}:{theme:themeNames.includes(data.themeDefault)?data.themeDefault:'black',source:'course'};
+  }
+  let themeSource=document.documentElement.dataset.themeSource||'course';
+  function setTheme(theme,save=true,source=save?'chosen':themeSource){
+    if(!themeNames.includes(theme))theme='black';
+    themeSource=source;
+    document.body.dataset.theme=theme;document.documentElement.dataset.theme=theme;document.documentElement.dataset.themeSource=source;
+    // Whichever control the shell has: the rail's select, or a theme menu's radios and its button.
+    const select=$('#theme');if(select)select.value=theme;
+    for(const radio of all('#theme-menu input[name="theme"]'))radio.checked=radio.value===theme;
+    attr($('#theme-button'),'aria-label','Reading theme: '+theme[0].toUpperCase()+theme.slice(1));
     if(save)store.set('prefs',{
-      ...(store.get('prefs')||{}),theme,t:new Date().toISOString()
+      ...(store.get('prefs')||{}),theme,themeChosen:true,t:new Date().toISOString()
     });
     window.dispatchEvent(new CustomEvent('study:theme',{
       detail:theme
     }));
   }
-  setTheme(store.get('prefs.theme')||data.themeDefault||'black',false);
-  $('#theme').addEventListener('change',e=>setTheme(e.target.value));
+  // Applies the rule to a learner record: on load, after another tab or the server changed prefs, and when the system
+  // setting changes while no theme is picked.
+  function followTheme(prefs){
+    const next=resolveTheme(prefs);
+    if(next.theme!==document.body.dataset.theme)setTheme(next.theme,false,next.source);
+    else if(next.source!==themeSource){themeSource=next.source;document.documentElement.dataset.themeSource=next.source;}
+  }
+  {const first=resolveTheme(store.get('prefs'));setTheme(first.theme,false,first.source);}
+  $('#theme')?.addEventListener('change',e=>setTheme(e.target.value));
+  $('#theme-menu')?.addEventListener('change',e=>{if(e.target.name==='theme')setTheme(e.target.value);});
+  // A press on the radio that is already checked (a click on it or its label, or Space, which browsers deliver as a click)
+  // fires no change. While the theme shown is not yet a pick (the system setting or the course default) that press picks
+  // it, so the theme no longer flips with the system setting (integration fix-up, 2026-12-04). A click on another radio
+  // runs before its change, while the page still shows the old theme, so only the change saves it.
+  $('#theme-menu')?.addEventListener('click',e=>{
+    const radio=e.target;
+    if(radio?.name==='theme'&&radio.checked&&radio.value===document.body.dataset.theme&&themeSource!=='chosen')setTheme(radio.value);
+  });
+  try{
+    const scheme=matchMedia('(prefers-color-scheme: dark)'),onScheme=()=>{if(themeSource==='system')followTheme(store.get('prefs'));};
+    if(scheme.addEventListener)scheme.addEventListener('change',onScheme);else scheme.addListener?.(onScheme);
+  }catch(_){}
+  const checkedTheme=theme=>{if(!themeNames.includes(theme))throw new Error('Unknown reading theme: '+theme);return theme;};
+  // For tests and the browser harness: choose saves a pick, preview only paints until the next store change.
+  window.StudyTheme={get current(){return document.body.dataset.theme;},get source(){return themeSource;},choose:theme=>setTheme(checkedTheme(theme),true),preview:theme=>setTheme(checkedTheme(theme),false)};
   function updateProgress(){
     const items=store.get('items')||{},visited=store.get('progress.visited')||{};
     for(const mod of data.modules||[]){
@@ -107,12 +153,14 @@
         const p=$('.progress-label',el);
         text(p,label);
         const stateLabel=$('.progress-status',el),meter=$('.map-progress',el);
-        text(stateLabel,statusLabel);
+        text(stateLabel,statusLabel);text($('.progress-done',el),done);text($('.progress-total',el),total);
         if(meter){if(meter.max!==Math.max(total,1))meter.max=Math.max(total,1);if(meter.value!==done)meter.value=done;}
       }
     }
     const count=Object.keys(itemIndex).filter(id=>items[id]?.attempts?.length).length;
     text($('#progress'),`${count} practice items explored`);
+    const moduleIds=new Set((data.modules||[]).map(m=>m.id)),practised=Object.entries(itemIndex).filter(([id,v])=>moduleIds.has(v.module)&&items[id]?.attempts?.length).length;
+    for(const el of all('[data-practised-count]'))text(el,practised);
     const bar=$('.progress-meter i');
     const width=100*count/Math.max(1,Object.keys(itemIndex).length)+'%';
     if(bar&&bar.style.width!==width)bar.style.width=width;
@@ -121,15 +169,13 @@
     const last=store.get('progress.last'),cont=$('#continue');
     const resume=StudyNavigation.resumeHref(last,data.modules);
     if(cont&&resume){attr(cont,'href',resume);text(cont,'Continue where you left off →');}
-    for(const link of all('.rail nav a[data-progress-module]')){
+    for(const link of all('.rail nav a[data-progress-module],#contents nav a[data-progress-module]')){
       const mod=link.dataset.progressModule;attr(link,'href',last?.split('#')[0]===mod&&resume?resume:mod+'.html');
     }
-    const outline=StudyPractice.outlineProgress(itemIndex,items);
-    for(const span of all('[data-outline-status]')){
-      const value=outline[span.dataset.outlineStatus]||{state:'none',label:'0/0 practised'};
-      text(span,value.label);attr(span.closest('li'),'data-state',value.state);
-    }
+    // The module outline no longer reports practised counts (v3, 2026-12-04); it marks the subsection in view only.
   }
+  // The course plan re-renders its detail panel and asks for its progress spans to be filled.
+  document.addEventListener('study:progress-refresh',updateProgress);
   let currentSubsection=location.hash.slice(1);
   function markSubsection(id){
     currentSubsection=id;
@@ -182,22 +228,24 @@
     const isEarlier=note=>note&&(note.t===initial?.t||Date.parse(note.t)<=sessionStart);
     const earlier=review&&typeof initial?.text==='string'&&initial.text.trim()&&isEarlier(initial)?initial:null;
     let signature=null,started=false;
+    // A private build's quiz and prediction note sits in a closed details.reasoning-toggle (v3, 2026-12-04): it opens
+    // when the note has text, and when review reveals the earlier note; the page never closes it.
+    const toggle=el.closest('.reasoning-toggle'),reveal=()=>{if(toggle&&!toggle.open)toggle.open=true;};
     if(review){
       view=document.createElement('div');view.className='review-reasoning';view.hidden=true;el.append(view);
       const card=el.closest('[data-kind]');
       card?.addEventListener('study:review-commit',()=>{
         if(!earlier||!view.hidden)return;
         const details=document.createElement('details');details.className='previous-reasoning';details.open=false;
-        const label=['exercise','challenge'].includes(card.dataset.kind)?'Your earlier scratch work':'Your earlier reasoning';
-        details.innerHTML=`<summary>${label} · ${esc(new Date(earlier.t).toLocaleString())}</summary><div class="notebook-answer">${preview(earlier.text)}</div>`;
-        view.append(details);view.hidden=false;
+        details.innerHTML=`<summary>Your earlier reasoning · ${esc(new Date(earlier.t).toLocaleString())}</summary><div class="notebook-answer">${preview(earlier.text)}</div>`;
+        view.append(details);view.hidden=false;reveal();
       });
     }
     function restore(){
       const record=store.get([collection,id])||{},next=JSON.stringify(record.notes);
       if(!notesBuffer.has(key)&&next!==signature){
         const current=review&&isEarlier(record.notes)?null:record.notes;
-        signature=next;notes.value=current?.text||'';
+        signature=next;notes.value=current?.text||'';if(notes.value.trim())reveal();
         pendingSaves.delete(line);text(line,current?`Saved ${new Date(current.t).toLocaleString()}`:'');
         if(view&&!review)view.innerHTML=reasoningHTML(record);
       }
@@ -221,18 +269,14 @@
     area.className='reasoning-notes';area.rows=2;line.className='reasoning-status';line.setAttribute('role','status');
     view.className='notebook-reasoning';caption.append(area);el.append(view,caption,line);parent.append(el);initReasoning(el,false,view);
   }
+  // v3 (2026-12-04): no status line under practice cards; a card's own controls show its state.
   function initPractice(scope=document,review=false){
-    function lessonStatus(el){
-      if(review)return ()=>{};
-      const line=document.createElement('p');line.className='practice-status';el.querySelector('h3')?.after(line);
-      return ()=>text(line,StudyPractice.statusText(store.get(['items',el.id])));
-    }
     all('[data-kind="quiz"],[data-kind="predict"]',scope).forEach(el=>{
       if(el.dataset.initialized)return;
       el.dataset.initialized='true';
       const item=data.items[el.id];
       if(!item||el.classList.contains('practice-invalid'))return;
-      const kind=el.dataset.kind,type=item.responseType||'choice',submit=$('.submit-answer',el),feedback=$('.answer-feedback',el),retry=$('.retry',el),explanation=$('.explanation',el),reveal=$('.reveal',el),refreshStatus=lessonStatus(el);
+      const kind=el.dataset.kind,type=item.responseType||'choice',submit=$('.submit-answer',el),feedback=$('.answer-feedback',el),retry=$('.retry',el),explanation=$('.explanation',el),reveal=$('.reveal',el);
       if(explanation)explanation.hidden=true;
       if(reveal)reveal.hidden=true;
       let committed=false,misses=0,restoredAttempt=null,resetStamp=store.get(['items',el.id,'reset','t']);
@@ -281,7 +325,6 @@
           else $('.response',el).value=value;
         }
         if(forecastButton){forecastButton.hidden=false;history.hidden=false;refreshHistory();}
-        refreshStatus();
       }
       keyButton.addEventListener('click',()=>show(currentValue,currentResult,false,true));
       submit.addEventListener('click',safe(()=>{
@@ -309,7 +352,6 @@
       retry?.addEventListener('click',reset);
       // Restoring a lesson outcome never fills a review prompt or an in-progress retry.
       const restore=()=>{
-        refreshStatus();
         const state=store.get(['items',el.id])||{},attempts=StudyPractice.activeAttempts(state),last=attempts.at(-1);
         if(state.reset?.t!==resetStamp){resetStamp=state.reset?.t;restoredAttempt=null;misses=0;reset();}
         if(last&&!review&&last.t!==restoredAttempt&&!inputs().some(i=>i.type==='radio'||i.type==='checkbox'?i.checked:!!i.value)){
@@ -323,9 +365,31 @@
       el.dataset.initialized='true';
       const textarea=$('.exercise-answer',el),p=$('.math-preview',el),saveStatus=$('.save-status',el),hints=all('.exercise-hints > .hint',el);
       if(!textarea)return;
-      const support=$('.exercise-support',el),stuck=$('.show-anyway',el),rating=$('.self-rating',el),refreshStatus=lessonStatus(el);
+      const support=$('.exercise-support',el),stuck=$('.show-anyway',el),rating=$('.self-rating',el);
       const itemState=()=>store.get(['items',el.id])||{};
       let dirty=false,sessionSaved=false,sessionViewed=false,sessionEarly=false,sessionRating=null;
+      // "Work on this" (v3, 2026-12-04): the answer, hints, supports and rating sit in details.exercise-work, closed
+      // until the reader begins. The page opens it on load once the record shows begun work, when such work arrives
+      // later (another tab, the server), and always in review (marked in-review); it never closes it. Only an open by
+      // the reader's own click or key on the summary moves focus to the answer. Builds before v3 have no such element.
+      const work=$('.exercise-work',el),summary=work&&$(':scope>summary',work);
+      const started=()=>StudyPractice.exerciseStarted(itemState(),{id:el.id,feedbackRequests:store.get('feedbackRequests')});
+      let begun=!review&&!!work&&started(),readerOpening=false;
+      if(work){
+        if(review){work.classList.add('in-review');work.open=true;}
+        else if(begun)work.open=true;
+        summary?.addEventListener('click',()=>{readerOpening=!work.open;});
+        work.addEventListener('toggle',()=>{
+          if(work.open&&readerOpening)textarea.focus({preventScroll:true});
+          readerOpening=false;
+        });
+      }
+      function openOnceBegun(){
+        if(review||!work)return;
+        const now=started();
+        if(now&&!begun&&!work.open)work.open=true;
+        begun=now;
+      }
       const previous=itemState().attempts?.at(-1)?.response;
       if(review&&previous!=null){
         const old=document.createElement('details');old.className='previous-answer';old.innerHTML='<summary>Your previous answer</summary><div class="notebook-answer">'+preview(previous)+'</div>';
@@ -338,7 +402,7 @@
       function refreshSupport(){
         const state=flow();if(support)support.hidden=!state.supportAvailable;if(stuck)stuck.hidden=state.supportAvailable;rating.hidden=!state.ratingAvailable;
         const selected=review?sessionRating:StudyPractice.lastRating(itemState());
-        all('[data-rating]',el).forEach(b=>attr(b,'aria-pressed',Number(b.dataset.rating)===selected));refreshStatus();
+        all('[data-rating]',el).forEach(b=>attr(b,'aria-pressed',Number(b.dataset.rating)===selected));
       }
       textarea.addEventListener('input',()=>{
         dirty=true;p.innerHTML=preview(textarea.value);text(saveStatus,'Saving draft…');pendingSaves.delete(saveStatus);draftBuffer.queue(el.id,textarea.value);
@@ -359,7 +423,7 @@
         sessionEarly=true;viewed('solution');all('.exercise-support > details',el).forEach(d=>d.open=true);
       });
       function save(record=true){
-        if(!textarea.value.trim()){text(saveStatus,'Write a first thought, or use the stuck link below.');return false;}
+        if(!textarea.value.trim()){text(saveStatus,stuck?'Write a first thought, or use Show solution below.':'Write a first thought before saving.');return false;}
         draftBuffer.cancel(el.id);sessionSaved=true;
         // Keep the typed text through synchronous store notifications.
         dirty=true;
@@ -403,14 +467,14 @@
           count=Number(itemState().hintsShown)||0;hints.forEach((h,i)=>h.hidden=i>=count);hintButton.disabled=count>=hints.length;
           all('.rubric input[data-rubric-index]',el).forEach(input=>input.checked=!!store.get(['items',el.id,'rubric',input.dataset.rubricIndex]));
         }
-        refreshSupport();refreshFeedback();
+        openOnceBegun();refreshSupport();refreshFeedback();
       });
       refreshSupport();refreshFeedback();
       $('.ask-feedback',el)?.addEventListener('click',safe(async()=>{
         if(!save(false))return;
         const button=$('.ask-feedback',el);button.disabled=true;text(saveStatus,'Requesting feedback…');
         try{
-          const result=await store.gradeFeedback(el.id,{prompt:data.items[el.id]?.prompt||el.querySelector('h3').textContent,rubric:data.items[el.id]?.rubric||'',solution:data.items[el.id]?.solution||'',answer:textarea.value});
+          const result=await store.gradeFeedback(el.id,{prompt:data.items[el.id]?.prompt||el.querySelector('h3')?.textContent||'',rubric:data.items[el.id]?.rubric||'',solution:data.items[el.id]?.solution||'',answer:textarea.value});
           text(saveStatus,result.path==='grader'?'Feedback received from the configured grader.':result.error?'Grader unavailable; feedback request queued with your answer.':'Feedback request queued for a later agent session.');
           status(saveStatus.textContent);refreshFeedback();
         }finally{button.disabled=false;}
@@ -531,11 +595,16 @@
     const list=$('#notebook-list');
     if(!list||$('.reasoning-notes:focus',list))return;
     const items=store.get('items')||{};
-    const labs=Object.entries(store.get('labs')||{}).filter(([id,lab])=>lab.notes&&(!data.release||data.targets?.[id]));
+    // A release lists only its own labs' notes; without the course index the notes keep their ids and lose their links.
+    const targets=courseIndex.data?.targets||data.targets;
+    // Pages no longer draw exercise scratch work or experiment notes, nor a release's quiz note (v3, 2026-12-04): the
+    // notebook keeps an editor for those only where a note already holds text. A private quiz note keeps its editor.
+    const hasText=notes=>typeof notes?.text==='string'&&!!notes.text.trim();
+    const labs=Object.entries(store.get('labs')||{}).filter(([id,lab])=>hasText(lab.notes)&&(!data.release||!targets||targets[id]));
     // Note content refreshes in place, preserving focus, selections and context links.
     // Only changes to the surrounding record require rebuilding the notebook.
     const visibleItems=Object.entries(items).filter(([,item])=>item.draft||item.notes||item.notesArchive?.length||item.attempts?.length||item.feedback?.length);
-    const signature=JSON.stringify([visibleItems.map(([id,{notes,updated,...item}])=>[id,item]),labs.map(([id])=>id),store.get('comments'),store.get('answers'),store.get('commentLifecycle')]);
+    const signature=JSON.stringify([visibleItems.map(([id,{notes,updated,...item}])=>[id,item,hasText(notes)]),labs.map(([id])=>id),store.get('comments'),store.get('answers'),store.get('commentLifecycle')]);
     if(signature===notebook.signature)return;
     notebook.signature=signature;
     list.replaceChildren();
@@ -555,7 +624,8 @@
         const renderAttempts=attempts=>attempts.map(a=>`<details><summary>${esc(new Date(a.t).toLocaleString())} · ${a.selfRating!=null?['Again','Hard','Good','Easy'][a.selfRating]:a.correct===true?'Correct':a.correct===false?'Revisit':'Saved'}</summary><div class="notebook-answer">${preview(Array.isArray(a.response)?a.response.map(i=>'Option '+(Number(i)+1)).join('; '):a.response)}</div><small>${esc(a.revision)}</small></details>`).join('');
         const archived=StudyPractice.notebookAttempts(item,{archived:true});
         node.innerHTML=`<h3><a href="${esc(mod.id)}.html#${esc(id)}">${esc(info.title||id)}</a></h3>${item.draft?`<p class="eyebrow">Saved answer</p><div class="notebook-answer">${preview(item.draft.text)}</div>`:''}${renderAttempts(StudyPractice.notebookAttempts(item))}${archived.length?`<details class="archived-forecasts"><summary>Earlier forecasts (reset)</summary>${renderAttempts(archived)}</details>`:''}${(item.feedback||[]).map(f=>`<div class="callout"><strong>Feedback from ${esc(f.from)}</strong><p>${preview(f.text)}</p><time>${esc(f.t)}</time></div>`).join('')}`;
-        appendReasoningEditor(node,'items:'+id,['exercise','challenge'].includes(info.type||item.type)?'Scratch work (kept apart from your answer; never sent for feedback)':'Your reasoning');
+        const exercise=['exercise','challenge'].includes(info.type||item.type);
+        if(hasText(item.notes)||!exercise&&!data.release)appendReasoningEditor(node,'items:'+id,exercise?'Scratch work (kept apart from your answer; never sent for feedback)':'Your reasoning');
         if(item.notesArchive?.length){
           const archive=document.createElement('details');archive.className='archived-reasoning';archive.open=false;
           archive.innerHTML='<summary>Earlier reasoning</summary>'+item.notesArchive.map(notes=>reasoningHTML({notes})).join('');node.append(archive);
@@ -574,7 +644,7 @@
     if(labs.length){
       const section=document.createElement('section');section.className='lab-notes-list';section.innerHTML='<h2>Lab notes</h2>';
       for(const [id,lab] of labs){
-        const info=data.targets?.[id]||{},node=document.createElement('article');node.className='notebook-entry lab-note';
+        const info=targets?.[id]||{},node=document.createElement('article');node.className='notebook-entry lab-note';
         node.innerHTML=`<h3>${info.module?`<a href="${esc(info.module)}.html#${esc(id)}">${esc(info.title||id)}</a>`:esc(info.title||id)}</h3>`;
         appendReasoningEditor(node,'labs:'+id,'Your notes on this experiment');section.append(node);
       }
@@ -584,6 +654,8 @@
     if(list.children.length===1)list.insertAdjacentHTML('beforeend','<p>Your saved answers, ratings, questions, and received feedback will appear here.</p>');
   }
   if(data.page==='notebook')notebook();
+  // The notebook includes the course index eagerly; if that script failed, try once more and redraw with titles.
+  if(data.page==='notebook'&&!courseIndex.data)courseIndex.load(index=>{if(index){adoptCourseIndex(index);notebook.signature=null;notebook();}});
   if(data.page==='review'){
     const shown=Object.create(null),stage=$('#review-stage');
     let queue=[],current=null,done=0,completedCurrent=false,transitioning=false;
@@ -626,7 +698,7 @@
   all('.model-card-toggle').forEach(button=>{
     const lab=button.closest('[data-kind="lab"]'),body=document.getElementById(button.getAttribute('aria-controls'));
     const apply=collapsed=>{if(body.hidden!==collapsed)body.hidden=collapsed;text(button,collapsed?'Expand model card':'Collapse model card');attr(button,'aria-expanded',!collapsed);};
-    const restore=()=>apply(!!store.get(['labs',lab.id,'cardCollapsed']));
+    const restore=()=>{const stored=store.get(['labs',lab.id,'cardCollapsed']);apply(typeof stored==='boolean'?stored:true);};  // cards start collapsed (directive of 2026-11-15); an expansion is remembered per lab element
     restore();
     practiceRefreshers.set(lab,restore);
     button.addEventListener('click',()=>{
@@ -642,25 +714,7 @@
     all('track[data-vtt]',el).forEach(track=>{const url=URL.createObjectURL(new Blob([track.dataset.vtt],{type:'text/vtt'}));track.src=url;track.addEventListener('load',()=>track.track.mode='showing',{once:true});window.addEventListener('pagehide',()=>URL.revokeObjectURL(url),{once:true});});
   });
   StudyLab.mountAll();
-  all('[data-kind="lab"][data-predict-id]').filter(lab=>lab.dataset.predictId).forEach(lab=>{
-    const interactive=$('.lab-interactive',lab),mount=$('.lab-mount',lab),overlay=$('.lab-gate',lab);
-    const refresh=()=>{
-      const open=StudyPractice.labUnlocked(lab.dataset.predictId,store.get('items'),store.get(['labs',lab.id])||{});
-      lab.dataset.gated=String(!open);interactive.classList.toggle('is-gated',!open);overlay.hidden=open;
-      mount.inert=!open;mount.setAttribute('aria-hidden',String(!open));
-      all('.lab-controls',lab).forEach(controls=>controls.disabled=!open);
-      all('[data-preset]').filter(b=>b.dataset.for===lab.id).forEach(b=>b.disabled=!open);
-    };
-    // Keep card restoration and gate restoration together for remote merges.
-    const restoreCard=practiceRefreshers.get(lab);
-    practiceRefreshers.set(lab,()=>{restoreCard?.();refresh();});
-    $('.skip-prediction',lab).addEventListener('click',()=>{
-      const t=new Date().toISOString();
-      store.set(['labs',lab.id],{...(store.get(['labs',lab.id])||{}),predictionSkip:{predictId:lab.dataset.predictId,t},t});
-      refresh();document.dispatchEvent(new Event('study:layout'));
-    });
-    refresh();
-  });
+  // Labs are never gated: a lab is usable before, without or after its prediction (directive of 2026-11-15).
   window.StudyEquationLayout=StudyEquations.install(document);
   // Inline SVG figures scroll inside their wrapper on narrow screens; make that region focusable and announced.
   (function installFigureScrollers(){
@@ -752,24 +806,186 @@
   document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a){const url=new URL(a.href,location.href);if(url.pathname===location.pathname&&url.hash===location.hash)followHash();}});
   followHash();inlineAnswers();
   markSubsection(currentSubsection);
+  // The v3 shell (2026-12-04): a modal Contents drawer and a reading theme menu in the top bar. The rail shell has
+  // neither, and this does nothing there.
+  (function installShellControls(){
+    const drawer=$('#contents'),opener=$('#contents-open');
+    if(drawer&&opener&&typeof drawer.showModal==='function'){
+      opener.addEventListener('click',()=>{
+        if(drawer.open)return;
+        drawer.showModal();attr(opener,'aria-expanded',true);
+        // The shell's autofocus puts focus on the current page's link; centre it in a long module list.
+        const current=$('a[aria-current="page"]',drawer);
+        if(current){if(document.activeElement!==current)current.focus({preventScroll:true});current.scrollIntoView?.({block:'center',inline:'nearest'});}
+      });
+      $('.drawer-close',drawer)?.addEventListener('click',()=>drawer.close());
+      drawer.addEventListener('click',e=>{
+        // The backdrop: a click on the dialog element itself, outside its box.
+        if(e.target===drawer){
+          const box=drawer.getBoundingClientRect();
+          if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)drawer.close();
+          return;
+        }
+        // A link that stays on this page (a module link resuming in this module, say) closes the drawer to show it.
+        const link=e.target.closest?.('a[href]');
+        if(link&&!link.target&&new URL(link.href,location.href).pathname===location.pathname)drawer.close();
+      });
+      drawer.addEventListener('close',()=>{
+        attr(opener,'aria-expanded',false);
+        // Escape, Close and the backdrop return focus to the button; Jump hands it to its own dialog instead.
+        if(!$('dialog[open]'))opener.focus({preventScroll:true});
+      });
+    }
+    const menu=$('#theme-menu'),button=$('#theme-button');
+    if(!menu||!button)return;
+    const checked=()=>$('input[name="theme"]:checked',menu)||$('input[name="theme"]',menu);
+    const opened=()=>{attr(button,'aria-expanded',true);checked()?.focus({preventScroll:true});};
+    let escaped=false;
+    if(typeof menu.togglePopover==='function'){
+      // The button's popovertarget opens and closes the menu; Escape and a click outside dismiss it natively.
+      menu.addEventListener('keydown',e=>{if(e.key==='Escape')escaped=true;});
+      menu.addEventListener('toggle',e=>{
+        if((e.newState||(menu.matches(':popover-open')?'open':'closed'))==='open')opened();
+        else{
+          attr(button,'aria-expanded',false);
+          if(escaped||menu.contains(document.activeElement))button.focus({preventScroll:true});
+        }
+        escaped=false;
+      });
+      return;
+    }
+    // Without the Popover API the menu is an ordinary element: hidden until the button opens it, closed by the button,
+    // Escape or a press outside.
+    menu.hidden=true;
+    const close=refocus=>{
+      if(menu.hidden)return;
+      menu.hidden=true;attr(button,'aria-expanded',false);
+      if(refocus)button.focus({preventScroll:true});
+    };
+    button.addEventListener('click',()=>{if(menu.hidden){menu.hidden=false;opened();}else close(false);});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){e.preventDefault();close(true);}});
+    document.addEventListener('pointerdown',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!button.contains(e.target))close(false);});
+  })();
+  // The release Comment button (design plan section 8). A press opens the reader's mail app on a message whose subject
+  // names the course and the section in view, and opens a panel with the address, the subject and an "Open in mail app"
+  // link, because a missing mail client cannot be detected. The page data carries the address as {u,d}, the local part
+  // and the domain each reversed; they are joined here, on a press, and the address reaches the page only then.
+  (function installReaderComment(){
+    const button=$('#reader-comment'),panel=$('#reader-comment-panel'),parts=data.comment;
+    if(!button||!panel)return;
+    if(!parts||typeof parts.u!=='string'||typeof parts.d!=='string'||!parts.u||!parts.d){button.hidden=true;return;}
+    const field=name=>$(`[data-reader-field="${name}"]`,panel),native=typeof panel.togglePopover==='function';
+    const isOpen=()=>{if(native)try{return panel.matches(':popover-open');}catch(_){}return !panel.hidden;};
+    // Titles are cut to 160 characters, so the body stays under 1500 and the link under about 2000.
+    const clip=(value,n=160)=>{const chars=[...String(value??'').replace(/\s+/g,' ').trim()];return chars.length>n?chars.slice(0,n-1).join('')+'…':chars.join('');};
+    // The section in view: the last subsection whose top has passed the reading line 30% down the window (the lower edge
+    // of the band the outline observer watches); none above the first. Without layout the outline's tracked one stands in.
+    function sectionInView(){
+      const sections=all('[data-kind="subsection"][id]');
+      if(!sections.length)return null;
+      const boxes=sections.map(el=>el.getBoundingClientRect());
+      if(boxes.every(box=>!box.height)){const el=currentSubsection&&document.getElementById(currentSubsection);return el?.closest?.('[data-kind="subsection"][id]')||null;}
+      let found=null;
+      boxes.forEach((box,i)=>{if(box.top<=window.innerHeight*0.3)found=sections[i];});
+      return found;
+    }
+    function compose(){
+      const module=data.page==='module'?data.modules?.find(m=>m.id===data.module):null,section=sectionInView();
+      // A course page is named by its own Contents link (Course map, Review, Conventions, ...).
+      const page=module?`${module.number} · ${module.title}`:($('#contents a[aria-current="page"]')?.textContent||data.page||'').trim();
+      const outline=section&&all('[data-outline-target]').find(li=>li.dataset.outlineTarget===section.id)?.querySelector('a')?.textContent.trim();
+      const sectionName=section?(outline?'§'+outline:section.dataset.title||section.id):'';
+      const where=module?(section?sectionName:'Module '+page):(section?page+' · '+sectionName:page);
+      const address=[...parts.u].reverse().join('')+'@'+[...parts.d].reverse().join('');
+      const subject=`[${clip(data.courseTitle).toUpperCase()} COURSE COMMENT] ${clip(where)}`;
+      const lines=[(module?'Module: ':'Page: ')+clip(page)];
+      if(section)lines.push('Section: '+clip(sectionName),'Section id: '+clip(section.id));
+      lines.push('Link: '+clip(location.href.split('#')[0]+(section?'#'+section.id:''),500),'Release: '+(data.release?.label||''));
+      const body=lines.join('\r\n')+'\r\n\r\n';
+      return {address,subject,body,href:`mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`};
+    }
+    let message=null;
+    const opened=()=>{attr(button,'aria-expanded',true);$('.reader-comment-copy',panel)?.focus({preventScroll:true});};
+    function hide(refocus){
+      if(!isOpen())return;
+      if(native)panel.hidePopover();else panel.hidden=true;
+      attr(button,'aria-expanded',false);
+      if(refocus)button.focus({preventScroll:true});
+    }
+    // This listener runs before the popover invoker (or the fallback below) toggles the panel: a press on a closed panel
+    // composes the message for the section in view and follows the panel's own mailto link; a press on an open one only
+    // closes it.
+    button.addEventListener('click',()=>{
+      if(isOpen())return;
+      message=compose();
+      text(field('address'),message.address);text(field('subject'),message.subject);
+      const link=field('mailto');
+      link.setAttribute('href',message.href);link.click();
+    });
+    panel.addEventListener('click',safe(async e=>{
+      const copy=e.target.closest?.('[data-reader-copy]');
+      if(!copy||!message)return;
+      await copyReference(message[copy.dataset.readerCopy]);status(`Copied the ${copy.dataset.readerCopy}`);
+    }));
+    // Escape closes the panel and returns focus to the button, whether focus is in the panel or not, in either mode.
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){e.preventDefault();hide(true);}});
+    if(native){
+      panel.addEventListener('toggle',e=>{
+        if((e.newState||(isOpen()?'open':'closed'))==='open')opened();
+        else{attr(button,'aria-expanded',false);if(panel.contains(document.activeElement))button.focus({preventScroll:true});}
+      });
+      return;
+    }
+    // Without the Popover API the panel is an ordinary element: hidden until the button opens it, closed by the button,
+    // Escape or a press outside.
+    panel.hidden=true;
+    button.addEventListener('click',()=>{if(panel.hidden){panel.hidden=false;opened();}else hide(false);});
+    document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!button.contains(e.target))hide(false);});
+  })();
   const symbolFilter=$('#symbol-filter');
   symbolFilter?.addEventListener('input',()=>{
     const query=symbolFilter.value.toLowerCase().replace(/\s+/g,' ').trim();
     for(const row of all('[data-symbol-row]'))row.hidden=!(row.dataset.symbolText||'').replace(/\s+/g,' ').includes(query);
   });
   (function installShortcuts(){
-    const jump=document.createElement('button');jump.type='button';jump.id='jump-to';jump.textContent='Jump to…';$('.rail-secondary').append(jump);
+    // A shell may draw the Jump button itself; the rail shell gets one appended to its page links (2026-12-04).
+    let jump=$('#jump-to');
+    if(!jump){jump=document.createElement('button');jump.type='button';jump.id='jump-to';jump.textContent='Jump to…';$('.rail-secondary')?.append(jump);}
     const palette=document.createElement('dialog');palette.id='jump-dialog';palette.setAttribute('aria-labelledby','jump-title');
     palette.innerHTML='<h2 id="jump-title">Jump to…</h2><label>Find a passage, equation, or practice item<input id="jump-search" type="search" autocomplete="off"></label><div id="jump-results"></div><form method="dialog"><button>Close</button></form>';
     const help=document.createElement('dialog');help.id='shortcuts-dialog';help.setAttribute('aria-labelledby','shortcuts-title');
-    help.innerHTML='<h2 id="shortcuts-title">Keyboard shortcuts</h2><dl><dt>/</dt><dd>Search and jump to course content. Enter opens the first result; Tab moves through links.</dd><dt>j / k</dt><dd>Next / previous subsection in this lesson.</dd><dt>n</dt><dd>Next review item (or skip the current one).</dd><dt>?</dt><dd>Show these shortcuts.</dd><dt>Escape</dt><dd>Close a dialog.</dd></dl><p>Shortcuts pause while you type in an input, text area, or editable content.</p><form method="dialog"><button>Close</button></form>';
+    help.innerHTML='<h2 id="shortcuts-title">Keyboard shortcuts</h2><dl><dt>/</dt><dd>Search and jump to course content. Enter opens the first result; Tab moves through links.</dd><dt>j / k</dt><dd>Next / previous subsection in this lesson.</dd><dt>[ / ]</dt><dd>Previous / next module.</dd><dt>n</dt><dd>Next review item (or skip the current one).</dd><dt>?</dt><dd>Show these shortcuts.</dd><dt>Escape</dt><dd>Close a dialog.</dd></dl><p>Shortcuts pause while you type in an input, text area, or editable content.</p><form method="dialog"><button>Close</button></form>';
     document.body.append(palette,help);
     const input=$('#jump-search',palette),results=$('#jump-results',palette);
+    // Until the course index arrives (or if it cannot), the palette searches this page's own elements and titled items.
+    let localTargets=null;
+    const pageTargets=()=>localTargets||=Object.fromEntries(all('[id][data-kind][data-title]').map(el=>[el.id,{type:el.dataset.kind,module:el.dataset.module||data.module,title:el.dataset.title}]));
     function search(){
-      const groups=StudyNavigation.jumpResults(data.targets,itemIndex,data.modules,input.value);
-      results.innerHTML=groups.length?groups.map(group=>`<section><h3>${esc(group.title)}</h3><ul>${group.results.map(r=>`<li><a href="${esc(r.href)}">${esc(r.title)} <small>${esc(r.id)}</small></a></li>`).join('')}</ul></section>`).join(''):'<p>No matching targets.</p>';
+      const index=courseIndex.data,whole=index?.targets||data.targets,titled=Object.fromEntries(Object.entries(itemIndex).filter(([,info])=>info.title));
+      const groups=StudyNavigation.jumpResults(whole||pageTargets(),titled,data.modules,input.value);
+      const note=whole?'':`<p class="muted jump-note">${courseIndex.status==='failed'?'The course index could not be loaded; showing this page only.':'Loading the whole course…'}</p>`;
+      results.innerHTML=note+(groups.length?groups.map(group=>`<section><h3>${esc(group.title)}</h3><ul>${group.results.map(r=>`<li><a href="${esc(r.href)}">${esc(r.title)} <small>${esc(r.id)}</small></a></li>`).join('')}</ul></section>`).join(''):'<p>No matching targets.</p>');
     }
-    function open(){search();palette.showModal();input.focus();input.select();}
+    // The v3 Jump button sits in the Contents drawer (2026-12-04): the drawer closes first, and when the palette
+    // closes with nothing else focused, focus returns to the Contents button.
+    let returnFocus=null;
+    function open(){
+      if(!courseIndex.data&&!data.targets)courseIndex.load(()=>{if(palette.open)search();});
+      const drawer=$('#contents');
+      if(drawer?.open){drawer.close();returnFocus=$('#contents-open');}
+      search();palette.showModal();input.focus();input.select();
+    }
+    palette.addEventListener('close',()=>{
+      const target=returnFocus;returnFocus=null;
+      if(target&&!$('dialog[open]')&&(!document.activeElement||document.activeElement===document.body))target.focus({preventScroll:true});
+    });
+    // The theme menu and the release Comment panel are popovers, not dialogs; shortcuts also wait while one is open.
+    function menuOpen(){
+      return [['#theme-menu','#theme-button'],['#reader-comment-panel','#reader-comment']].some(([popover,opener])=>{
+        try{if($(popover)?.matches?.(':popover-open'))return true;}catch(_){}
+        return $(opener)?.getAttribute?.('aria-expanded')==='true';
+      });
+    }
     jump.addEventListener('click',open);input.addEventListener('input',search);
     input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('a',results)?.click();}else if(e.key==='Escape'){e.preventDefault();palette.close();}});
     results.addEventListener('click',e=>{
@@ -778,7 +994,7 @@
       if(url.pathname===location.pathname){e.preventDefault();if(location.hash===url.hash)followHash();else location.hash=url.hash;}
     });
     document.addEventListener('keydown',e=>{
-      if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||StudyNavigation.isTyping(e.target)||$('dialog[open]'))return;
+      if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||StudyNavigation.isTyping(e.target)||$('dialog[open]')||menuOpen())return;
       if(e.key==='/'){e.preventDefault();open();}
       else if(e.key==='?'){e.preventDefault();help.showModal();}
       else if(e.key==='n'&&data.page==='review'&&!$('#review-next').hidden){e.preventDefault();$('#review-next').click();}
@@ -786,6 +1002,12 @@
         const sections=all('[data-kind="subsection"]'),index=sections.findIndex(s=>s.id===currentSubsection);
         const next=sections[index<0?0:Math.max(0,Math.min(sections.length-1,index+(e.key==='j'?1:-1)))];
         if(next){e.preventDefault();location.hash=next.id;}
+      }
+      // Previous and next module follow the pager links the build drew in the header strip (2026-12-02).
+      else if((e.key==='['||e.key===']')&&data.page==='module'){
+        e.preventDefault();
+        const link=$(`.module-pager a[data-pager="${e.key==='['?'prev':'next'}"]`);
+        if(link)link.click();else status(e.key==='['?'This is the first module.':'This is the last module.');
       }
     });
   })();
@@ -796,7 +1018,7 @@
   changed('inline',[store.get('comments'),store.get('answers'),store.get('commentLifecycle')]);
   store.subscribe((state,meta)=>{
     updateProgress();
-    if(state.prefs?.theme&&state.prefs.theme!==document.body.dataset.theme)setTheme(state.prefs.theme,false);
+    followTheme(state.prefs);
     const feedback=[state.comments,state.answers,state.commentLifecycle];
     if(changed('inline',feedback))inlineAnswers();
     if(data.page==='notebook'&&changed('notebook',[state.items,state.labs,feedback]))notebook();
@@ -804,7 +1026,10 @@
     refreshReview();
     for(const [element,refresh] of practiceRefreshers){
       if(element.isConnected){
-        const value=element.dataset.kind==='lab'?[state.labs?.[element.id],state.items?.[element.dataset.predictId]?.attempts]:state.items?.[element.id];
+        // An exercise also refreshes when a feedback request for it arrives alone (another tab, the server): a queued
+        // request is begun work (StudyPractice.exerciseStarted) but lives outside the item record (2026-12-04).
+        const kind=element.dataset.kind,requested=kind==='exercise'||kind==='challenge'?Object.values(state.feedbackRequests||{}).some(r=>r?.itemId===element.id):false;
+        const value=kind==='lab'?[state.labs?.[element.id],state.items?.[element.dataset.predictId]?.attempts]:requested?[state.items?.[element.id],true]:state.items?.[element.id];
         if(changed(element,value))refresh();
       }else{practiceRefreshers.delete(element);signatures.delete(element);}
     }
@@ -818,6 +1043,5 @@
   setInterval(()=>{
     if(document.hidden)return;
     updateProgress();refreshReview();feedbackLabel();
-    for(const line of all('.practice-status'))text(line,StudyPractice.statusText(store.get(['items',line.closest('[data-kind]').id])));
   },30000);
 })();

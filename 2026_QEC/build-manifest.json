@@ -1,7 +1,7 @@
 {
   "engineVersion": "1.0.0",
   "course": "quantum_error_correction",
-  "revision": "sha256:ac8e715741c7dec0",
+  "revision": "sha256:1b4e253157727c8d",
   "pages": [
     "index.html",
     "m1.html",
@@ -22,35 +22,35 @@
   "modules": [
     {
       "id": "m1",
-      "revision": "sha256:258d3da0b37e42c2"
+      "revision": "sha256:854391290ca0f78a"
     },
     {
       "id": "m2",
-      "revision": "sha256:a5e6d29e860117a7"
+      "revision": "sha256:5c94d210ded29dfb"
     },
     {
       "id": "m3",
-      "revision": "sha256:dedcfbf6adb3c260"
+      "revision": "sha256:f324c52e66fd580f"
     },
     {
       "id": "m14",
-      "revision": "sha256:58c52bb2563562e1"
+      "revision": "sha256:f30a0ef0403b35a7"
     },
     {
       "id": "m6",
-      "revision": "sha256:c1c340e544968ba9"
+      "revision": "sha256:2370a9bbb010f764"
     },
     {
       "id": "m7",
-      "revision": "sha256:f41af7385d4467b3"
+      "revision": "sha256:4d91b0d5e26a7ee7"
     },
     {
       "id": "m4",
-      "revision": "sha256:4b7b0ac3ba70bdaf"
+      "revision": "sha256:41662b2529b07003"
     },
     {
       "id": "m5",
-      "revision": "sha256:bc4fcdbaa2baec6b"
+      "revision": "sha256:1f35f17b66cc132c"
     }
   ],
   "labs": [
@@ -74,6 +74,7 @@
   ],
   "outputs": [
     "assets/capability-map.js",
+    "assets/course-index.js",
     "assets/equations.js",
     "assets/katex/LICENSE",
     "assets/katex/README.md",

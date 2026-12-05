@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "course": "quantum_error_correction",
-  "label": "2026_QEC-r12",
-  "created": "2026-11-14T04:43:15.639Z",
+  "label": "2026_QEC-r13",
+  "created": "2026-12-05T13:50:57.629Z",
   "engineVersion": "1.0.0",
   "source": {
-    "commit": "489d656c1554a24da4e4a07bae96e9df7e2abbc5",
+    "commit": "2c2d9742768c2afec9c453ea3b48bae2a5ae42b1",
     "dirty": false
   },
   "history": [
@@ -644,43 +644,103 @@
         }
       ],
       "notes": "Modules 1 to 5 revised for clarity and shortened, and the Module 5 section 5.3 subsection renamed Why the check-check cells hold qubits. Figure labels keep their natural letter shapes, challenge problems carry a Challenge label, and the review page starts each item with a blank reasoning note and shows your earlier note after you answer."
+    },
+    {
+      "label": "2026_QEC-r13",
+      "created": "2026-12-05T13:50:57.629Z",
+      "source": {
+        "commit": "2c2d9742768c2afec9c453ea3b48bae2a5ae42b1",
+        "dirty": false
+      },
+      "modules": [
+        {
+          "id": "m1",
+          "number": 1,
+          "title": "Why more faulty qubits can mean fewer errors",
+          "revision": "sha256:854391290ca0f78a"
+        },
+        {
+          "id": "m2",
+          "number": 2,
+          "title": "Stabilizer codes and the CSS construction",
+          "revision": "sha256:5c94d210ded29dfb"
+        },
+        {
+          "id": "m3",
+          "number": 3,
+          "title": "The toric code: strings, logicals and matter",
+          "revision": "sha256:f324c52e66fd580f"
+        },
+        {
+          "id": "m14",
+          "number": 4,
+          "title": "Planar surface codes: boundaries and patches",
+          "revision": "sha256:f30a0ef0403b35a7"
+        },
+        {
+          "id": "m6",
+          "number": 5,
+          "title": "qLDPC codes: sparse checks, long connections",
+          "revision": "sha256:2370a9bbb010f764"
+        },
+        {
+          "id": "m7",
+          "number": 6,
+          "title": "Codes as matter",
+          "revision": "sha256:4d91b0d5e26a7ee7"
+        },
+        {
+          "id": "m4",
+          "number": 7,
+          "title": "Measuring a surface code: circuits, detectors and Google's memory experiments",
+          "revision": "sha256:41662b2529b07003"
+        },
+        {
+          "id": "m5",
+          "number": 8,
+          "title": "Decoding and thresholds",
+          "revision": "sha256:1f35f17b66cc132c"
+        }
+      ],
+      "notes": "Same eight modules; module prose unchanged since r12, only lab controls relabelled. New reading layout: a slim top bar with a Contents drawer, a theme menu with five themes, a centred reading column with wider equations, figures and labs, and exercises opened with Work on this; the side rail, status lines and scratch pads are gone. Also since r12: lab cards open directly without the prediction step and their knobs carry short labels; each module outline ends with a line linking the module's labs; every block opens with a header naming its kind; the home page shows the layered course plan; titles with inline math read as plain text in outlines and the Jump dialog; previous and next module links with [ and ] shortcuts; the lab player's scrub slider sets the animated parameter; shaded figure regions print. Pages are 10 to 16 percent smaller, equations are fitted as they come into view, and a shared course index loads on first need."
     }
   ],
   "modules": [
     {
       "id": "m1",
-      "revision": "sha256:258d3da0b37e42c2"
+      "revision": "sha256:854391290ca0f78a"
     },
     {
       "id": "m2",
-      "revision": "sha256:a5e6d29e860117a7"
+      "revision": "sha256:5c94d210ded29dfb"
     },
     {
       "id": "m3",
-      "revision": "sha256:dedcfbf6adb3c260"
+      "revision": "sha256:f324c52e66fd580f"
     },
     {
       "id": "m14",
-      "revision": "sha256:58c52bb2563562e1"
+      "revision": "sha256:f30a0ef0403b35a7"
     },
     {
       "id": "m6",
-      "revision": "sha256:c1c340e544968ba9"
+      "revision": "sha256:2370a9bbb010f764"
     },
     {
       "id": "m7",
-      "revision": "sha256:f41af7385d4467b3"
+      "revision": "sha256:4d91b0d5e26a7ee7"
     },
     {
       "id": "m4",
-      "revision": "sha256:4b7b0ac3ba70bdaf"
+      "revision": "sha256:41662b2529b07003"
     },
     {
       "id": "m5",
-      "revision": "sha256:bc4fcdbaa2baec6b"
+      "revision": "sha256:1f35f17b66cc132c"
     }
   ],
   "questionsUrl": "https://docs.google.com/document/d/1dp_MXEA5aFQJ1om-RrPk7rns6-5DhuFm/edit",
+  "comment": null,
   "brand": "Stanford LINQS",
   "includeRoadmap": false,
   "pages": [
@@ -700,6 +760,6 @@
     "symbols.html",
     "releases.html"
   ],
-  "assets": 113,
+  "assets": 114,
   "deny": ["\u0041\u0050\u0032\u0032\u0038", "\u0053\u0048\u0041\u002d\u0032\u0035\u0036", "\u006c\u0069\u0074\u005f\u0072\u0065\u0066\u0073", "\u0073\u0061\u0066\u0061\u0076\u0069"]
 }

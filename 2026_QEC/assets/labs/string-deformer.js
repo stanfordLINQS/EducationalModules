@@ -199,7 +199,6 @@
   }
   StudyLab.register('string-deformer', function mount(root, ctx) {
     const layout = ctx.layout(root), doc = root.ownerDocument;
-    const gateRoot = root.closest('[data-kind="lab"]') || root;
     ctx.controls.fromCard(layout.controls);
     // createState restores card keys only. Keep placements local rather than imply reload support.
     let applied = [], previous = ctx.model.normalizeParams(ctx.state.all()), message = '';
@@ -244,7 +243,6 @@
       ctx.notes(layout.notes, 'X and Z edge counts exclude Y edges. Crossing bits count odd overlap with the named logical partners. The line replays the still-placed checks in placement order; removing one rebuilds that line.');
     }
     function place(event) {
-      if (gateRoot.dataset.gated === 'true') return;
       if (event.type === 'keydown' && !['Enter', ' '].includes(event.key)) return;
       const target = event.target.closest('[data-check]');
       if (!target || !svg.contains(target)) return;
