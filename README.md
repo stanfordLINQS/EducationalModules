@@ -18,6 +18,15 @@ from every page's footer) shows which release you have and what changed in each 
    repository, so you never need to commit anything. They stay with that browser on that laptop.
 4. To get new modules and fixes, run `git pull`. Your progress carries over.
 
+## Release notes
+
+- **Quantum Hardware**: [release notes](https://linqs.stanford.edu/EducationalModules/release-notes/quantum-hardware.html)
+  for the first release, `2026_QuantumHardware-r1`: what it contains, how to use it, the module and lab lists and the
+  known limitations. The page is [`release-notes/quantum-hardware.html`](release-notes/quantum-hardware.html) in this
+  repository; the course folder appears with the release.
+
+Each course's own **Releases** page (`releases.html` in its folder) lists every release of that course and what changed.
+
 ## Questions and corrections
 
 Each course has one shared document for questions and corrections that everyone edits in the browser; the course

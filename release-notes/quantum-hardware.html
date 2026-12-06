@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantum Hardware: release notes</title>
+<meta name="description" content="Release notes for the Quantum Hardware course notes (Stanford AP203 and AP228): what the first release, 2026_QuantumHardware-r1, contains, how to use it, its modules and labs, and its known limitations.">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--panel:#ffffff;--raised:#f4f2ec;--text:#2e2d29;--muted:#53565a;--line:#dad7cb;--accent:#8c1515;--accent-ink:#ffffff;--green:#175e54;--sky:#016895;--code:#efede6}
+@media (prefers-color-scheme:dark){:root{--bg:#181715;--panel:#201f1c;--raised:#26241f;--text:#ece9e2;--muted:#b4aea4;--line:#3b3833;--accent:#e98a8f;--accent-ink:#1a1917;--green:#7cc4b4;--sky:#7fc3e8;--code:#2a2823}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;overflow-wrap:break-word}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.topbar{border-top:6px solid var(--accent);border-bottom:1px solid var(--line);background:var(--panel)}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:space-between;padding-top:10px;padding-bottom:10px;font-size:14px}
+.brand{font-weight:650;letter-spacing:.01em;color:var(--text);text-decoration:none}
+.topbar nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+header.page{padding:40px 0 8px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:clamp(32px,6vw,46px);line-height:1.15;letter-spacing:-.01em;margin:0 0 10px}
+.meta{color:var(--muted);font-size:15px;margin:0 0 22px}
+.cta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 30px}
+.button{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;padding:9px 18px;border-radius:6px}
+.button:hover{filter:brightness(1.08)}
+.lede{font-size:18px}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:28px;line-height:1.25;margin:48px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:32px 0 8px}
+p,ul,ol{margin:0 0 14px}
+ul,ol{padding-left:24px}
+li{margin:0 0 6px}
+li::marker{color:var(--muted)}
+code{font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px;white-space:nowrap}
+pre{margin:6px 0 4px;padding:8px 12px;background:var(--code);border:1px solid var(--line);border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{background:none;border:0;padding:0;white-space:inherit;overflow-wrap:anywhere}
+@media (max-width:560px){code.cite{white-space:normal;overflow-wrap:anywhere}}
+q{quotes:"\201C" "\201D"}
+.quote{border-left:3px solid var(--accent);padding-left:14px}
+.features{list-style:none;padding:0}
+.features li{margin:0 0 12px;padding-left:0}
+.features b{font-weight:650}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0 20px;padding:0;list-style:none}
+.stats li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:0}
+.stats .v{display:block;white-space:nowrap;font-size:24px;line-height:1.2;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.stats .k{display:block;font-size:14px;color:var(--muted);line-height:1.35}
+.scroll{overflow-x:auto;margin:0 0 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+caption{text-align:left;color:var(--muted);font-size:14px;padding:10px 12px 6px}
+th,td{text-align:left;vertical-align:top;padding:7px 12px;border-top:1px solid var(--line)}
+thead th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;border-top:1px solid var(--line)}
+tr.part th{background:var(--raised);font-weight:650;font-size:14px;color:var(--text)}
+td.n{font-variant-numeric:tabular-nums;color:var(--muted);width:2.5em}
+td.min{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+td.trk{white-space:nowrap;font-size:14px}
+td.trk-ap228{color:var(--sky)}
+td.trk-ap203{color:var(--green)}
+td.trk-both{color:var(--text);font-weight:600}
+td a{text-decoration:none}
+td a:hover{text-decoration:underline}
+.labs{list-style:none;padding:0;margin:0 0 16px}
+.labs .part-label{font-weight:650;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:22px 0 6px}
+.labs .part-label:first-child{margin-top:6px}
+.lab-group{display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(0,1.15fr);gap:2px 14px;padding:7px 0;border-top:1px solid var(--line);margin:0;align-items:baseline}
+.lab-num{font-weight:600;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lab-modtitle{color:var(--muted);font-size:15px;line-height:1.45}
+.lab-group ul{grid-column:3;grid-row:1;list-style:none;padding:0;margin:0}
+.lab-group ul li{margin:0 0 2px;font-size:16px;line-height:1.45}
+.lab-group ul li::before{content:"\25B8\00A0";color:var(--accent)}
+.lab-group ul a{text-decoration:none}
+.lab-group ul a:hover{text-decoration:underline}
+.note{color:var(--muted);font-size:15px}
+footer{margin:56px 0 0;border-top:1px solid var(--line);padding:18px 0 40px;color:var(--muted);font-size:14px}
+footer p{margin:0 0 6px}
+@media (max-width:560px){
+ body{font-size:16px}
+ header.page{padding-top:28px}
+ h2{font-size:24px;margin-top:40px}
+ .lede{font-size:17px}
+ th,td{padding:6px 8px}
+ table{font-size:14px}
+ .lab-group{grid-template-columns:2em minmax(0,1fr)}
+ .lab-group ul{grid-column:2;grid-row:2}
+}
+@media print{.topbar,.cta{display:none} body{background:#fff;color:#000} a{color:#000}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+<a class="brand" href="https://github.com/stanfordLINQS/EducationalModules">Stanford LINQS · EducationalModules</a>
+<nav aria-label="Courses"><a href="../2026_QuantumHardware/index.html">Quantum Hardware</a><a href="../2026_QEC/index.html">Quantum error correction</a></nav>
+</div></div>
+<main class="wrap">
+<header class="page">
+<h1>Quantum Hardware: release notes</h1>
+<p class="meta">Release 2026_QuantumHardware-r1 · 2026-12-05</p>
+<div class="cta"><a class="button" href="../2026_QuantumHardware/index.html">Open the course</a><a href="../2026_QuantumHardware/releases.html">Release history inside the course</a></div>
+</header>
+
+<p class="lede">These are the course notes for two Stanford Applied Physics courses: AP203, Atoms, Fields and Photons (APPPHYS 203), and AP228, Quantum Hardware (APPPHYS 228). They were primarily developed by Amir Safavi-Naeini, and they keep the author&#39;s own words and order, from quantum states and harmonic oscillators to fields, circuits, measurement, noise and amplifiers; the figures, labs, questions, exercises and derivation panels are additions to the notes. On how the site was made, the course&#39;s About note says: <q>The starting material was a set of lecture notes written primarily by the author over about ten years. Claude (Anthropic) built the web interface, with help from GPT (OpenAI). AI was also used to fill a few places where the notes were spotty or scattered. This is a work in progress, and much remains to be done.</q> The microwave circuit chapters in Part III, Modules 24 to 26, are based on notes by Marek Pechal, and over the years the courses have been co-taught with Monika Schleier-Smith, Benjamin Lev, Jonathan Simon and David Schuster.</p>
+
+<h2 id="how-to-use">How to use it</h2>
+<ol>
+<li>Clone the repository:<pre><code>git clone https://github.com/stanfordLINQS/EducationalModules.git</code></pre></li>
+<li>Open <code>2026_QuantumHardware/index.html</code> in Chrome. Everything runs from the local files: no server, no install, no account.</li>
+<li>Work through the modules. Your answers, self-ratings and review schedule are saved in your browser, not in the repository, so you never need to commit anything. They stay with that browser on that laptop; the Notebook page has <b>Back up progress</b> and <b>Restore from backup</b>.</li>
+<li>To get new modules and fixes, run <code>git pull</code>. Your progress carries over.</li>
+</ol>
+<p class="note">You can also open the course from this website without cloning it. Progress saved there is kept by that browser for this website, separately from a cloned copy.</p>
+
+<h2 id="what-the-site-does">What the site does</h2>
+<ul class="features">
+<li><b>Runs from local files.</b> Open the pages in Chrome; the mathematics, figures and labs work offline, with no server or account.</li>
+<li><b>Derivation panels.</b> Closed panels in the text fill in steps the notes skip. Open one when you want the algebra; leave it closed to read on.</li>
+<li><b>Quizzes and predict prompts.</b> A quiz checks a step as you read. A predict prompt asks you to commit to an answer before the text, or a lab, shows it.</li>
+<li><b>Labs.</b> Each lab is an interactive model of the module&#39;s physics. Its card lists the equations it evaluates, each linked to the place where the module derives it, and its controls sit beside the plots.</li>
+<li><b>Practice and spaced review.</b> Exercises open with <b>Work on this</b> and offer hints, a rubric and a solution. After you look at that support you rate your own answer, and the Review page brings items back on a spaced schedule. All of it is saved in the browser.</li>
+<li><b>Six reading themes.</b> Black, Midnight, Ivory, Sage, Plum and Stanford, chosen from the Theme menu in the top bar.</li>
+<li><b>Course map.</b> The home page lays out the modules by prerequisite. Point to a module to see what it builds on and what it opens, click it to open it, or highlight the AP203 or AP228 modules.</li>
+<li><b>Copy ref.</b> Beside each section heading and numbered equation, <b>Copy ref</b> copies a citation that includes the release, for example <code class="cite">[§1.1] · Release: 2026_QuantumHardware-r1</code>. Start a question or correction with it.</li>
+<li><b>Finding your way.</b> The Contents drawer lists every module, <b>Jump to…</b> (or the <code>/</code> key) searches the course, the <code>[</code> and <code>]</code> keys move to the previous and next module, and the Conventions, Symbols and References pages collect the notation and the sources.</li>
+</ul>
+
+<h2 id="release-r1">Release 2026_QuantumHardware-r1 (December 2026)</h2>
+<p>The first public release of the notes as an interactive course, dated 2026-12-05.</p>
+
+<h3 id="included">What is included</h3>
+<ul class="stats" aria-label="Release contents in numbers">
+<li><span class="v">47</span><span class="k">modules in five parts</span></li>
+<li><span class="v">51</span><span class="k">labs, at least one per module</span></li>
+<li><span class="v">492</span><span class="k">derivation panels</span></li>
+<li><span class="v">674</span><span class="k">practice items</span></li>
+<li><span class="v">141–172</span><span class="k">hours of study, estimated</span></li>
+</ul>
+<ul>
+<li><b>Two tracks.</b> AP203 has 21 modules (1 to 18, 29, 30 and 36) and AP228 has 29 (19 to 47). Modules 29, 30 and 36 belong to both. On the course map, the AP203 and AP228 buttons highlight each track.</li>
+<li><b>Practice.</b> The 674 items are 153 quizzes, 127 predict prompts, and 394 exercises and challenges, each with a rubric and a solution and nearly all with hints.</li>
+<li><b>Figures and worked examples.</b> Besides the derivation panels, 316 figures and 56 worked examples are added to the author&#39;s text.</li>
+<li><b>Course pages.</b> The home page with the course map, a Review page for spaced practice, a Notebook with your saved work and the backup controls, and the Conventions, Symbols and References pages.</li>
+</ul>
+
+<h3 id="limitations">Known limitations</h3>
+<ul>
+<li><b>A work in progress.</b> In the author&#39;s words, <q>This is a work in progress, and much remains to be done.</q> AI filled a few places where the notes were spotty or scattered.</li>
+<li><b>Narrow screens.</b> On a phone, some long equations and some wide two-panel figures scroll sideways inside their own box. A few picture figures, such as the simulated waveguide mode in Module 27, have no scroller and are hard to read at that width.</li>
+<li><b>Large pages.</b> The course folder is large, so the first clone takes a while. The Review page, which holds every practice item, and the longest modules can take several seconds to open, more so over a slow connection.</li>
+<li><b>Printing.</b> Printed pages are not yet tuned; wide equations and figures may print scaled down.</li>
+<li><b>Track lists.</b> The split of modules between AP203 and AP228 is a first assignment and may change in later releases.</li>
+<li><b>Progress in one browser.</b> Your work lives only in the browser that saved it. Clearing that browser&#39;s site data erases it, so back it up from the Notebook page now and then.</li>
+</ul>
+
+<h3 id="modules">Modules</h3>
+<div class="scroll">
+<table>
+<caption>The 47 modules in course order. Track: AP203, AP228, or Both. Minutes: estimated study time.</caption>
+<thead><tr><th scope="col">No.</th><th scope="col">Module</th><th scope="col">Track</th><th scope="col">Minutes</th></tr></thead>
+<tbody>
+<tr class="part"><th colspan="4" scope="colgroup">Part I: States and Dynamics</th></tr>
+<tr><td class="n">1</td><td><a href="../2026_QuantumHardware/m1.html">Quantum States</a></td><td class="trk trk-ap203">AP203</td><td class="min">70–100</td></tr>
+<tr><td class="n">2</td><td><a href="../2026_QuantumHardware/m2.html">Composite Systems and Entanglement</a></td><td class="trk trk-ap203">AP203</td><td class="min">135–165</td></tr>
+<tr><td class="n">3</td><td><a href="../2026_QuantumHardware/m3.html">Transformations and Pictures</a></td><td class="trk trk-ap203">AP203</td><td class="min">130–160</td></tr>
+<tr><td class="n">4</td><td><a href="../2026_QuantumHardware/m4.html">A Single Harmonic Oscillator</a></td><td class="trk trk-ap203">AP203</td><td class="min">170–210</td></tr>
+<tr><td class="n">5</td><td><a href="../2026_QuantumHardware/m6.html">A Single Qubit</a></td><td class="trk trk-ap203">AP203</td><td class="min">170–200</td></tr>
+<tr><td class="n">6</td><td><a href="../2026_QuantumHardware/m5.html">Rotating Frames and the Rotating-Wave Approximation</a></td><td class="trk trk-ap203">AP203</td><td class="min">150–190</td></tr>
+<tr><td class="n">7</td><td><a href="../2026_QuantumHardware/m7.html">Pure Dephasing of a Qubit</a></td><td class="trk trk-ap203">AP203</td><td class="min">150–180</td></tr>
+<tr><td class="n">8</td><td><a href="../2026_QuantumHardware/m8.html">Quadratures and Wavefunctions</a></td><td class="trk trk-ap203">AP203</td><td class="min">140–170</td></tr>
+<tr><td class="n">9</td><td><a href="../2026_QuantumHardware/m9.html">Phase-Space Representations</a></td><td class="trk trk-ap203">AP203</td><td class="min">200–240</td></tr>
+<tr><td class="n">10</td><td><a href="../2026_QuantumHardware/m10.html">Gaussian Operations: Squeezing and Beam Splitters</a></td><td class="trk trk-ap203">AP203</td><td class="min">200–240</td></tr>
+<tr><td class="n">11</td><td><a href="../2026_QuantumHardware/m11.html">Perturbation Theory</a></td><td class="trk trk-ap203">AP203</td><td class="min">260–330</td></tr>
+<tr><td class="n">12</td><td><a href="../2026_QuantumHardware/m12.html">Second-Order Processes: Two-Photon Absorption and Raman Scattering</a></td><td class="trk trk-ap203">AP203</td><td class="min">160–200</td></tr>
+<tr><td class="n">13</td><td><a href="../2026_QuantumHardware/m13.html">Simplifying Hamiltonians</a></td><td class="trk trk-ap203">AP203</td><td class="min">200–240</td></tr>
+<tr class="part"><th colspan="4" scope="colgroup">Part II: Systems of Harmonic Oscillators</th></tr>
+<tr><td class="n">14</td><td><a href="../2026_QuantumHardware/m14.html">Coupled Oscillators and Normal Modes</a></td><td class="trk trk-ap203">AP203</td><td class="min">180–220</td></tr>
+<tr><td class="n">15</td><td><a href="../2026_QuantumHardware/m15.html">Quanta of Modes and the One-Dimensional Beam</a></td><td class="trk trk-ap203">AP203</td><td class="min">180–220</td></tr>
+<tr><td class="n">16</td><td><a href="../2026_QuantumHardware/m16.html">Quantizing Maxwell&#x27;s Equations</a></td><td class="trk trk-ap203">AP203</td><td class="min">200–240</td></tr>
+<tr><td class="n">17</td><td><a href="../2026_QuantumHardware/m17.html">Damping from a Bath, Langevin Equations and Input-Output Relations</a></td><td class="trk trk-ap203">AP203</td><td class="min">200–240</td></tr>
+<tr><td class="n">18</td><td><a href="../2026_QuantumHardware/m18.html">Atom-Photon Interactions</a></td><td class="trk trk-ap203">AP203</td><td class="min">180–220</td></tr>
+<tr class="part"><th colspan="4" scope="colgroup">Part III: Superconducting and Microwave Circuits</th></tr>
+<tr><td class="n">19</td><td><a href="../2026_QuantumHardware/m19.html">Circuit Lagrangians and Hamiltonians</a></td><td class="trk trk-ap228">AP228</td><td class="min">180–220</td></tr>
+<tr><td class="n">20</td><td><a href="../2026_QuantumHardware/m20.html">Josephson Junctions and Single-Junction Qubits</a></td><td class="trk trk-ap228">AP228</td><td class="min">210–250</td></tr>
+<tr><td class="n">21</td><td><a href="../2026_QuantumHardware/m21.html">Loops and External Flux</a></td><td class="trk trk-ap228">AP228</td><td class="min">190–230</td></tr>
+<tr><td class="n">22</td><td><a href="../2026_QuantumHardware/m22.html">General Circuits: Harmonic and Charge Modes</a></td><td class="trk trk-ap228">AP228</td><td class="min">230–270</td></tr>
+<tr><td class="n">23</td><td><a href="../2026_QuantumHardware/m23.html">Coupling, Drives and Decoherence of Circuits</a></td><td class="trk trk-ap228">AP228</td><td class="min">160–200</td></tr>
+<tr><td class="n">24</td><td><a href="../2026_QuantumHardware/m24.html">Microwave Circuit Analysis</a></td><td class="trk trk-ap228">AP228</td><td class="min">220–260</td></tr>
+<tr><td class="n">25</td><td><a href="../2026_QuantumHardware/m25.html">Scattering, Circuit QED Readout and Filters</a></td><td class="trk trk-ap228">AP228</td><td class="min">200–240</td></tr>
+<tr><td class="n">26</td><td><a href="../2026_QuantumHardware/m26.html">Quantization from the Impedance and Dissipative Continua (optional)</a></td><td class="trk trk-ap228">AP228</td><td class="min">200–240</td></tr>
+<tr><td class="n">27</td><td><a href="../2026_QuantumHardware/m27.html">Photonic Circuits: Dielectric Waveguides and Resonators</a></td><td class="trk trk-ap228">AP228</td><td class="min">150–190</td></tr>
+<tr><td class="n">28</td><td><a href="../2026_QuantumHardware/m28.html">Photonic Circuits: Quantization and Second-Order Nonlinearity</a></td><td class="trk trk-ap228">AP228</td><td class="min">130–170</td></tr>
+<tr class="part"><th colspan="4" scope="colgroup">Part IV: Noise, Detection, Measurement</th></tr>
+<tr><td class="n">29</td><td><a href="../2026_QuantumHardware/m29.html">Projective Measurement, the Heisenberg Cut, System and Meter</a></td><td class="trk trk-both">Both</td><td class="min">150–190</td></tr>
+<tr><td class="n">30</td><td><a href="../2026_QuantumHardware/m30.html">POVMs, Quantum Operations and Amplitude Damping</a></td><td class="trk trk-both">Both</td><td class="min">200–250</td></tr>
+<tr><td class="n">31</td><td><a href="../2026_QuantumHardware/m31.html">Classical Noise: Signals and Filters</a></td><td class="trk trk-ap228">AP228</td><td class="min">200–240</td></tr>
+<tr><td class="n">32</td><td><a href="../2026_QuantumHardware/m32.html">White Noise, Stochastic Differential Equations and Shot Noise</a></td><td class="trk trk-ap228">AP228</td><td class="min">220–255</td></tr>
+<tr><td class="n">33</td><td><a href="../2026_QuantumHardware/m33.html">Power Spectral Densities and Their Conventions</a></td><td class="trk trk-ap228">AP228</td><td class="min">260–320</td></tr>
+<tr><td class="n">34</td><td><a href="../2026_QuantumHardware/m34.html">Photodetection, Homodyne Detection and Langevin Equations</a></td><td class="trk trk-ap228">AP228</td><td class="min">260–320</td></tr>
+<tr><td class="n">35</td><td><a href="../2026_QuantumHardware/m35.html">The Quantized Transmission Line: Traveling Photons and the Noise of an Empty Cable</a></td><td class="trk trk-ap228">AP228</td><td class="min">120–140</td></tr>
+<tr><td class="n">36</td><td><a href="../2026_QuantumHardware/m36.html">A Resonator on a Line, One Time Bin at a Time</a></td><td class="trk trk-both">Both</td><td class="min">160–180</td></tr>
+<tr><td class="n">37</td><td><a href="../2026_QuantumHardware/m37.html">Scattering: Ports, Loss and the Noise That Comes Back</a></td><td class="trk trk-ap228">AP228</td><td class="min">140–160</td></tr>
+<tr><td class="n">38</td><td><a href="../2026_QuantumHardware/m38.html">Reading the Output: Photon Counting, Homodyne Records and What They Do to the Source</a></td><td class="trk trk-ap228">AP228</td><td class="min">170–190</td></tr>
+<tr><td class="n">39</td><td><a href="../2026_QuantumHardware/m39.html">A Qubit on a Line: Saturation, Antibunching and Single Photons</a></td><td class="trk trk-ap228">AP228</td><td class="min">150–170</td></tr>
+<tr><td class="n">40</td><td><a href="../2026_QuantumHardware/m40.html">Both Quadratures at Once: Heterodyne Detection, Amplifiers and the Readout Chain</a></td><td class="trk trk-ap228">AP228</td><td class="min">150–170</td></tr>
+<tr class="part"><th colspan="4" scope="colgroup">Part V: Weakly Nonlinear Systems</th></tr>
+<tr><td class="n">41</td><td><a href="../2026_QuantumHardware/m41.html">Correlation functions and the Kubo formula</a></td><td class="trk trk-ap228">AP228</td><td class="min">240–300</td></tr>
+<tr><td class="n">42</td><td><a href="../2026_QuantumHardware/m42.html">The quantum fluctuation-dissipation theorem</a></td><td class="trk trk-ap228">AP228</td><td class="min">210–270</td></tr>
+<tr><td class="n">43</td><td><a href="../2026_QuantumHardware/m43.html">Baths, the golden rule and decay rates of circuits</a></td><td class="trk trk-ap228">AP228</td><td class="min">240–300</td></tr>
+<tr><td class="n">44</td><td><a href="../2026_QuantumHardware/m44.html">Pumped Cavities: Parametric Gain, Quantum Noise and Qubit Readout</a></td><td class="trk trk-ap228">AP228</td><td class="min">210–250</td></tr>
+<tr><td class="n">45</td><td><a href="../2026_QuantumHardware/m45.html">Measuring a Moving Mirror: Feedback and Radiation-Pressure Noise</a></td><td class="trk trk-ap228">AP228</td><td class="min">140–170</td></tr>
+<tr><td class="n">46</td><td><a href="../2026_QuantumHardware/m46.html">Cooling with Light: Feedback, Sidebands and Dynamical Back-Action</a></td><td class="trk trk-ap228">AP228</td><td class="min">180–220</td></tr>
+<tr><td class="n">47</td><td><a href="../2026_QuantumHardware/m47.html">The Standard Quantum Limit for Displacement and Force</a></td><td class="trk trk-ap228">AP228</td><td class="min">140–180</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="labs">Labs, by module</h3>
+<p>51 labs, listed by module number. Every module has at least one; Modules 11, 20, 24 and 25 have two. Each link opens the lab in its module.</p>
+<ul class="labs">
+<li class="part-label">Part I: States and Dynamics</li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 1">1</span><span class="lab-modtitle">Quantum States</span><ul><li><a href="../2026_QuantumHardware/m1.html#m1-lab-ensemble-ambiguity">Two boxes, one density matrix</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 2">2</span><span class="lab-modtitle">Composite Systems and Entanglement</span><ul><li><a href="../2026_QuantumHardware/m2.html#m2-lab-chsh">CHSH settings for the singlet</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 3">3</span><span class="lab-modtitle">Transformations and Pictures</span><ul><li><a href="../2026_QuantumHardware/m3.html#m3-lab-three-frames">One motion in three frames</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 4">4</span><span class="lab-modtitle">A Single Harmonic Oscillator</span><ul><li><a href="../2026_QuantumHardware/m4.html#m4-lab-coherent-phase-space">A coherent state in phase space</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 5">5</span><span class="lab-modtitle">A Single Qubit</span><ul><li><a href="../2026_QuantumHardware/m6.html#m6-lab-ramsey-bloch">Ramsey interference on the Bloch sphere</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 6">6</span><span class="lab-modtitle">Rotating Frames and the Rotating-Wave Approximation</span><ul><li><a href="../2026_QuantumHardware/m5.html#m5-lab-rwa-two-level">Exact and rotating-wave dynamics of a driven two-level system</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 7">7</span><span class="lab-modtitle">Pure Dephasing of a Qubit</span><ul><li><a href="../2026_QuantumHardware/m7.html#m7-lab-dephasing-bloch">Dephasing as an average over runs</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 8">8</span><span class="lab-modtitle">Quadratures and Wavefunctions</span><ul><li><a href="../2026_QuantumHardware/m8.html#m8-lab-quadrature-wavefunctions">Wavefunctions in the quadrature basis</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 9">9</span><span class="lab-modtitle">Phase-Space Representations</span><ul><li><a href="../2026_QuantumHardware/m9.html#m9-lab-phase-space-gallery">Phase-space gallery</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 10">10</span><span class="lab-modtitle">Gaussian Operations: Squeezing and Beam Splitters</span><ul><li><a href="../2026_QuantumHardware/m10.html#m10-lab-gaussian-operations">Gaussian operations</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 11">11</span><span class="lab-modtitle">Perturbation Theory</span><ul><li><a href="../2026_QuantumHardware/m11.html#m11-lab-level-continuum">Decay and return of one excited level</a></li><li><a href="../2026_QuantumHardware/m11.html#m11-lab-golden-rule-band">A band of final states</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 12">12</span><span class="lab-modtitle">Second-Order Processes: Two-Photon Absorption and Raman Scattering</span><ul><li><a href="../2026_QuantumHardware/m12.html#m12-lab-three-level-raman">Three-level Raman transfer</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 13">13</span><span class="lab-modtitle">Simplifying Hamiltonians</span><ul><li><a href="../2026_QuantumHardware/m13.html#m13-lab-molmer-sorensen">Mølmer-Sørensen gate</a></li></ul></li>
+<li class="part-label">Part II: Systems of Harmonic Oscillators</li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 14">14</span><span class="lab-modtitle">Coupled Oscillators and Normal Modes</span><ul><li><a href="../2026_QuantumHardware/m14.html#m14-lab-coupled-oscillators">Two coupled oscillators</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 15">15</span><span class="lab-modtitle">Quanta of Modes and the One-Dimensional Beam</span><ul><li><a href="../2026_QuantumHardware/m15.html#m15-lab-mass-chain">A chain of masses</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 16">16</span><span class="lab-modtitle">Quantizing Maxwell&#x27;s Equations</span><ul><li><a href="../2026_QuantumHardware/m16.html#m16-lab-cavity-modes">Modes of a box</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 17">17</span><span class="lab-modtitle">Damping from a Bath, Langevin Equations and Input-Output Relations</span><ul><li><a href="../2026_QuantumHardware/m17.html#m17-lab-cavity-input-output">A driven cavity and its reflection</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 18">18</span><span class="lab-modtitle">Atom-Photon Interactions</span><ul><li><a href="../2026_QuantumHardware/m18.html#m18-lab-jaynes-cummings-ladder">The Jaynes-Cummings ladder</a></li></ul></li>
+<li class="part-label">Part III: Superconducting and Microwave Circuits</li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 19">19</span><span class="lab-modtitle">Circuit Lagrangians and Hamiltonians</span><ul><li><a href="../2026_QuantumHardware/m19.html#m19-lab-circuit-normal-modes">Circuit normal modes</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 20">20</span><span class="lab-modtitle">Josephson Junctions and Single-Junction Qubits</span><ul><li><a href="../2026_QuantumHardware/m20.html#m20-lab-cooper-pair-box-spectrum">The Cooper pair box and the transmon</a></li><li><a href="../2026_QuantumHardware/m20.html#m20-lab-fluxonium-spectrum">The fluxonium spectrum against flux</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 21">21</span><span class="lab-modtitle">Loops and External Flux</span><ul><li><a href="../2026_QuantumHardware/m21.html#m21-lab-tunable-transmon-spectrum">The tunable transmon against flux</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 22">22</span><span class="lab-modtitle">General Circuits: Harmonic and Charge Modes</span><ul><li><a href="../2026_QuantumHardware/m22.html#m22-lab-zero-pi-spectrum">The 0-π qubit, its potential and its states</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 23">23</span><span class="lab-modtitle">Coupling, Drives and Decoherence of Circuits</span><ul><li><a href="../2026_QuantumHardware/m23.html#m23-lab-fluxonium-decoherence">Fluxonium lifetimes against flux</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 24">24</span><span class="lab-modtitle">Microwave Circuit Analysis</span><ul><li><a href="../2026_QuantumHardware/m24.html#m24-lab-two-terminal-admittance">The example network&#x27;s admittance</a></li><li><a href="../2026_QuantumHardware/m24.html#m24-lab-foster-line-resonator">The Foster circuit of a line section</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 25">25</span><span class="lab-modtitle">Scattering, Circuit QED Readout and Filters</span><ul><li><a href="../2026_QuantumHardware/m25.html#m25-lab-readout-resonator">A readout resonator between two lines</a></li><li><a href="../2026_QuantumHardware/m25.html#m25-lab-bandpass-filter">A band-pass filter of coupled resonators</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 26">26</span><span class="lab-modtitle">Quantization from the Impedance and Dissipative Continua (optional)</span><ul><li><a href="../2026_QuantumHardware/m26.html#m26-lab-lossy-resonator">A resistor made of modes</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 27">27</span><span class="lab-modtitle">Photonic Circuits: Dielectric Waveguides and Resonators</span><ul><li><a href="../2026_QuantumHardware/m27.html#m27-lab-ring-resonator-modes">Slab modes and a ring resonator</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 28">28</span><span class="lab-modtitle">Photonic Circuits: Quantization and Second-Order Nonlinearity</span><ul><li><a href="../2026_QuantumHardware/m28.html#m28-lab-chi2-coupling-rate">Second-harmonic coupling rate of a ring</a></li></ul></li>
+<li class="part-label">Part IV: Noise, Detection, Measurement</li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 29">29</span><span class="lab-modtitle">Projective Measurement, the Heisenberg Cut, System and Meter</span><ul><li><a href="../2026_QuantumHardware/m29.html#m29-lab-pointer-measurement">A pointer with a spread</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 30">30</span><span class="lab-modtitle">POVMs, Quantum Operations and Amplitude Damping</span><ul><li><a href="../2026_QuantumHardware/m30.html#m30-lab-photon-monitor">A qubit watched through its meter</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 31">31</span><span class="lab-modtitle">Classical Noise: Signals and Filters</span><ul><li><a href="../2026_QuantumHardware/m31.html#m31-lab-filtered-noise">Averaging noise with a window or a filter</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 32">32</span><span class="lab-modtitle">White Noise, Stochastic Differential Equations and Shot Noise</span><ul><li><a href="../2026_QuantumHardware/m32.html#m32-lab-random-walk-to-rest">From a random walk to Brownian motion and back to rest</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 33">33</span><span class="lab-modtitle">Power Spectral Densities and Their Conventions</span><ul><li><a href="../2026_QuantumHardware/m33.html#m33-lab-spectrum-estimation">An analyzer on a known noise line</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 34">34</span><span class="lab-modtitle">Photodetection, Homodyne Detection and Langevin Equations</span><ul><li><a href="../2026_QuantumHardware/m34.html#m34-lab-homodyne-snr">Homodyne detection with a real detector</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 35">35</span><span class="lab-modtitle">The Quantized Transmission Line: Traveling Photons and the Noise of an Empty Cable</span><ul><li><a href="../2026_QuantumHardware/m35.html#m35-lab-line-vacuum-noise">Voltage noise on a line</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 36">36</span><span class="lab-modtitle">A Resonator on a Line, One Time Bin at a Time</span><ul><li><a href="../2026_QuantumHardware/m36.html#m36-lab-one-bin-at-a-time">One bin at a time</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 37">37</span><span class="lab-modtitle">Scattering: Ports, Loss and the Noise That Comes Back</span><ul><li><a href="../2026_QuantumHardware/m37.html#m37-lab-resonator-scattering">Resonator scattering</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 38">38</span><span class="lab-modtitle">Reading the Output: Photon Counting, Homodyne Records and What They Do to the Source</span><ul><li><a href="../2026_QuantumHardware/m38.html#m38-lab-output-records">Reading the output</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 39">39</span><span class="lab-modtitle">A Qubit on a Line: Saturation, Antibunching and Single Photons</span><ul><li><a href="../2026_QuantumHardware/m39.html#m39-lab-qubit-in-a-line">A qubit on a line</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 40">40</span><span class="lab-modtitle">Both Quadratures at Once: Heterodyne Detection, Amplifiers and the Readout Chain</span><ul><li><a href="../2026_QuantumHardware/m40.html#m40-lab-readout-chain">A readout chain in photons</a></li></ul></li>
+<li class="part-label">Part V: Weakly Nonlinear Systems</li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 41">41</span><span class="lab-modtitle">Correlation functions and the Kubo formula</span><ul><li><a href="../2026_QuantumHardware/m41.html#m41-lab-kubo-response">Kubo&#x27;s formula at work</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 42">42</span><span class="lab-modtitle">The quantum fluctuation-dissipation theorem</span><ul><li><a href="../2026_QuantumHardware/m42.html#m42-lab-qfdt-spectra">Dissipation times thermal energy</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 43">43</span><span class="lab-modtitle">Baths, the golden rule and decay rates of circuits</span><ul><li><a href="../2026_QuantumHardware/m43.html#m43-lab-bath-to-rates">From a bath spectrum to decay rates</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 44">44</span><span class="lab-modtitle">Pumped Cavities: Parametric Gain, Quantum Noise and Qubit Readout</span><ul><li><a href="../2026_QuantumHardware/m44.html#m44-lab-pumped-cavity-quadratures">Pumped cavity quadratures</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 45">45</span><span class="lab-modtitle">Measuring a Moving Mirror: Feedback and Radiation-Pressure Noise</span><ul><li><a href="../2026_QuantumHardware/m45.html#m45-lab-noisy-cold-damping">Noisy cold damping</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 46">46</span><span class="lab-modtitle">Cooling with Light: Feedback, Sidebands and Dynamical Back-Action</span><ul><li><a href="../2026_QuantumHardware/m46.html#m46-lab-light-cooling-balance">Cooling with light</a></li></ul></li>
+<li class="lab-group"><span class="lab-num" aria-label="Module 47">47</span><span class="lab-modtitle">The Standard Quantum Limit for Displacement and Force</span><ul><li><a href="../2026_QuantumHardware/m47.html#m47-lab-position-force-quantum-limit">The quantum limit for position and force</a></li></ul></li>
+</ul>
+
+<h2 id="corrections">Corrections and questions</h2>
+<p>Post questions and corrections in the course&#39;s shared document; the link is in the <a href="https://github.com/stanfordLINQS/EducationalModules/tree/main/2026_QuantumHardware">course folder&#39;s README</a>. Edit the document in the browser so everyone&#39;s changes go into the same file, and start each entry with a <b>Copy ref</b> citation such as <code class="cite">[§1.1] · Release: 2026_QuantumHardware-r1</code>.</p>
+</main>
+<footer><div class="wrap">
+<p>Quantum Hardware release notes · 2026_QuantumHardware-r1 · 2026-12-05</p>
+<p><a href="../2026_QuantumHardware/index.html">Quantum Hardware</a> · <a href="../2026_QEC/index.html">Quantum error correction</a> · <a href="https://github.com/stanfordLINQS/EducationalModules">stanfordLINQS/EducationalModules on GitHub</a></p>
+</div></footer>
+</body>
+</html>
