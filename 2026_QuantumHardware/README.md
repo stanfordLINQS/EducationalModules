@@ -2,7 +2,7 @@
 
 Course notes for Stanford's AP203 and AP228, with figures, labs and exercises
 
-Release **2026_QuantumHardware-r1** · 2026-12-05
+Release **2026_QuantumHardware-r2** · 2026-12-06
 
 See `releases.html` for the release history.
 
@@ -58,6 +58,6 @@ Released modules:
 
 Open `index.html` in Chrome. The course works offline; no server is needed. Progress is saved in this browser on this laptop and survives `git pull` when you keep using the same checkout and browser profile. Use **Back up progress** on the Notebook page to download a JSON backup; **Restore from backup** merges it with your existing work.
 
-The pages of this hosted copy load Google Analytics for aggregate visit statistics. Your progress and answers stay in this browser.
+The pages of this hosted copy load Google Analytics, which is used only for anonymized visit statistics. Your course progress, quiz performance and answers are stored locally in your browser and are private.
 
-To point someone to a passage, give its location and release: `[§<section number>] · Release: <label>`, or `[§<section number> eq <n>] · Release: <label>` for an equation. For example, `[§1.1] · Release: 2026_QuantumHardware-r1`. The **Copy ref** controls beside headings and numbered equations copy this citation. Section 0 denotes the module introduction before its first numbered section.
+To point someone to a passage, give its location and release: `[§<section number>] · Release: <label>`, or `[§<section number> eq <n>] · Release: <label>` for an equation. For example, `[§1.1] · Release: 2026_QuantumHardware-r2`. The **Copy ref** controls beside headings and numbered equations copy this citation. Section 0 denotes the module introduction before its first numbered section.

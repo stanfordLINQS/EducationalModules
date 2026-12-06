@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "course": "quantum_hardware",
-  "label": "2026_QuantumHardware-r1",
-  "created": "2026-12-06T06:15:10.348Z",
+  "label": "2026_QuantumHardware-r2",
+  "created": "2026-12-06T14:10:34.760Z",
   "engineVersion": "1.0.0",
   "source": {
-    "commit": "9ade5924aefd09580008603258408033abd8d353",
+    "commit": "f4f3acdfbc81cf140d796671ba51399ca75da5c2",
     "dirty": false
   },
   "history": [
@@ -301,6 +301,299 @@
         }
       ],
       "notes": "First public release of Quantum Hardware, the course notes for Stanford's AP203 (Atoms, Fields and Photons) and AP228 (Quantum Hardware), primarily developed by Amir Safavi-Naeini. All 47 modules are included, in five parts: states and dynamics, systems of harmonic oscillators, superconducting and microwave circuits, noise, detection and measurement, and weakly nonlinear systems. On the course map, AP203 highlights 21 modules and AP228 29; Modules 29, 30 and 36 are in both. Every module has at least one lab, 51 in all, and the author's text carries added quizzes, predict prompts, exercises and derivation panels. The notes were written primarily by the author over about ten years; Claude (Anthropic) built the web interface, with help from GPT (OpenAI), and AI filled a few places where the notes were spotty or scattered. This is a work in progress."
+    },
+    {
+      "label": "2026_QuantumHardware-r2",
+      "created": "2026-12-06T14:10:34.760Z",
+      "source": {
+        "commit": "f4f3acdfbc81cf140d796671ba51399ca75da5c2",
+        "dirty": false
+      },
+      "modules": [
+        {
+          "id": "m1",
+          "number": 1,
+          "title": "Quantum States",
+          "revision": "sha256:191252f39606bc11"
+        },
+        {
+          "id": "m2",
+          "number": 2,
+          "title": "Composite Systems and Entanglement",
+          "revision": "sha256:9f2d825832af2f87"
+        },
+        {
+          "id": "m3",
+          "number": 3,
+          "title": "Transformations and Pictures",
+          "revision": "sha256:5a863bab7a17859a"
+        },
+        {
+          "id": "m4",
+          "number": 4,
+          "title": "A Single Harmonic Oscillator",
+          "revision": "sha256:59a1e0b406267a65"
+        },
+        {
+          "id": "m6",
+          "number": 5,
+          "title": "A Single Qubit",
+          "revision": "sha256:e277a2ca525a66f8"
+        },
+        {
+          "id": "m5",
+          "number": 6,
+          "title": "Rotating Frames and the Rotating-Wave Approximation",
+          "revision": "sha256:dacc83e1de81e2e3"
+        },
+        {
+          "id": "m7",
+          "number": 7,
+          "title": "Pure Dephasing of a Qubit",
+          "revision": "sha256:da93d876711c02c8"
+        },
+        {
+          "id": "m8",
+          "number": 8,
+          "title": "Quadratures and Wavefunctions",
+          "revision": "sha256:746f3039bcee4725"
+        },
+        {
+          "id": "m9",
+          "number": 9,
+          "title": "Phase-Space Representations",
+          "revision": "sha256:ab511f4b85a23cd2"
+        },
+        {
+          "id": "m10",
+          "number": 10,
+          "title": "Gaussian Operations: Squeezing and Beam Splitters",
+          "revision": "sha256:902498509249dca4"
+        },
+        {
+          "id": "m11",
+          "number": 11,
+          "title": "Perturbation Theory",
+          "revision": "sha256:d0c111665b37ac53"
+        },
+        {
+          "id": "m12",
+          "number": 12,
+          "title": "Second-Order Processes: Two-Photon Absorption and Raman Scattering",
+          "revision": "sha256:721ca17f6ec1084b"
+        },
+        {
+          "id": "m13",
+          "number": 13,
+          "title": "Simplifying Hamiltonians",
+          "revision": "sha256:bb6b303dbacaa2e6"
+        },
+        {
+          "id": "m14",
+          "number": 14,
+          "title": "Coupled Oscillators and Normal Modes",
+          "revision": "sha256:518a7b3bd5019fc6"
+        },
+        {
+          "id": "m15",
+          "number": 15,
+          "title": "Quanta of Modes and the One-Dimensional Beam",
+          "revision": "sha256:b98c2dffca070697"
+        },
+        {
+          "id": "m16",
+          "number": 16,
+          "title": "Quantizing Maxwell's Equations",
+          "revision": "sha256:f4c339958a59d637"
+        },
+        {
+          "id": "m17",
+          "number": 17,
+          "title": "Damping from a Bath, Langevin Equations and Input-Output Relations",
+          "revision": "sha256:d12e22f9fe813619"
+        },
+        {
+          "id": "m18",
+          "number": 18,
+          "title": "Atom-Photon Interactions",
+          "revision": "sha256:1af99c91397a90d4"
+        },
+        {
+          "id": "m19",
+          "number": 19,
+          "title": "Circuit Lagrangians and Hamiltonians",
+          "revision": "sha256:ee3a72a7e28d4ea4"
+        },
+        {
+          "id": "m20",
+          "number": 20,
+          "title": "Josephson Junctions and Single-Junction Qubits",
+          "revision": "sha256:eead33d867da8bf1"
+        },
+        {
+          "id": "m21",
+          "number": 21,
+          "title": "Loops and External Flux",
+          "revision": "sha256:cc887d91e2b2e685"
+        },
+        {
+          "id": "m22",
+          "number": 22,
+          "title": "General Circuits: Harmonic and Charge Modes",
+          "revision": "sha256:734713d541ebb441"
+        },
+        {
+          "id": "m23",
+          "number": 23,
+          "title": "Coupling, Drives and Decoherence of Circuits",
+          "revision": "sha256:99710c74775c9716"
+        },
+        {
+          "id": "m24",
+          "number": 24,
+          "title": "Microwave Circuit Analysis",
+          "revision": "sha256:41f1492630a15ac3"
+        },
+        {
+          "id": "m25",
+          "number": 25,
+          "title": "Scattering, Circuit QED Readout and Filters",
+          "revision": "sha256:39cbf7fc40dc9840"
+        },
+        {
+          "id": "m26",
+          "number": 26,
+          "title": "Quantization from the Impedance and Dissipative Continua (optional)",
+          "revision": "sha256:99cacc0a6732c780"
+        },
+        {
+          "id": "m27",
+          "number": 27,
+          "title": "Photonic Circuits: Dielectric Waveguides and Resonators",
+          "revision": "sha256:50c59edab69f4f5d"
+        },
+        {
+          "id": "m28",
+          "number": 28,
+          "title": "Photonic Circuits: Quantization and Second-Order Nonlinearity",
+          "revision": "sha256:d4ced3f631a6f414"
+        },
+        {
+          "id": "m29",
+          "number": 29,
+          "title": "Projective Measurement, the Heisenberg Cut, System and Meter",
+          "revision": "sha256:7cfb41d9b853709c"
+        },
+        {
+          "id": "m30",
+          "number": 30,
+          "title": "POVMs, Quantum Operations and Amplitude Damping",
+          "revision": "sha256:89d5c04e435b8d8d"
+        },
+        {
+          "id": "m31",
+          "number": 31,
+          "title": "Classical Noise: Signals and Filters",
+          "revision": "sha256:a67be2e39e62fd45"
+        },
+        {
+          "id": "m32",
+          "number": 32,
+          "title": "White Noise, Stochastic Differential Equations and Shot Noise",
+          "revision": "sha256:1734cf401c409e5e"
+        },
+        {
+          "id": "m33",
+          "number": 33,
+          "title": "Power Spectral Densities and Their Conventions",
+          "revision": "sha256:d707314f7909740f"
+        },
+        {
+          "id": "m34",
+          "number": 34,
+          "title": "Photodetection, Homodyne Detection and Langevin Equations",
+          "revision": "sha256:feceedd9bd3828c5"
+        },
+        {
+          "id": "m35",
+          "number": 35,
+          "title": "The Quantized Transmission Line: Traveling Photons and the Noise of an Empty Cable",
+          "revision": "sha256:0eaa898a804b8267"
+        },
+        {
+          "id": "m36",
+          "number": 36,
+          "title": "A Resonator on a Line, One Time Bin at a Time",
+          "revision": "sha256:79e64724465a994b"
+        },
+        {
+          "id": "m37",
+          "number": 37,
+          "title": "Scattering: Ports, Loss and the Noise That Comes Back",
+          "revision": "sha256:4871e897488640dd"
+        },
+        {
+          "id": "m38",
+          "number": 38,
+          "title": "Reading the Output: Photon Counting, Homodyne Records and What They Do to the Source",
+          "revision": "sha256:3ab1ee7c5f164f72"
+        },
+        {
+          "id": "m39",
+          "number": 39,
+          "title": "A Qubit on a Line: Saturation, Antibunching and Single Photons",
+          "revision": "sha256:43a9175476a46224"
+        },
+        {
+          "id": "m40",
+          "number": 40,
+          "title": "Both Quadratures at Once: Heterodyne Detection, Amplifiers and the Readout Chain",
+          "revision": "sha256:63026fde79d4c668"
+        },
+        {
+          "id": "m41",
+          "number": 41,
+          "title": "Correlation functions and the Kubo formula",
+          "revision": "sha256:9246ba6732e290a1"
+        },
+        {
+          "id": "m42",
+          "number": 42,
+          "title": "The quantum fluctuation-dissipation theorem",
+          "revision": "sha256:ce05eefc75acc305"
+        },
+        {
+          "id": "m43",
+          "number": 43,
+          "title": "Baths, the golden rule and decay rates of circuits",
+          "revision": "sha256:0092b7709fff8002"
+        },
+        {
+          "id": "m44",
+          "number": 44,
+          "title": "Pumped Cavities: Parametric Gain, Quantum Noise and Qubit Readout",
+          "revision": "sha256:46605b42e08f022e"
+        },
+        {
+          "id": "m45",
+          "number": 45,
+          "title": "Measuring a Moving Mirror: Feedback and Radiation-Pressure Noise",
+          "revision": "sha256:d937c0a16e134689"
+        },
+        {
+          "id": "m46",
+          "number": 46,
+          "title": "Cooling with Light: Feedback, Sidebands and Dynamical Back-Action",
+          "revision": "sha256:c7dbdde36a3ef214"
+        },
+        {
+          "id": "m47",
+          "number": 47,
+          "title": "The Standard Quantum Limit for Displacement and Force",
+          "revision": "sha256:f8fb54ec68654d6f"
+        }
+      ],
+      "notes": "About block: the co-teachers (Monika Schleier-Smith, Benjamin Lev, Jonathan Simon, David Schuster) and the Marek Pechal credit now follow the first sentence; the analytics notice states that Google Analytics is used only for anonymized visit statistics and that progress, quiz performance and answers stay local and private in the browser. No lesson content changed."
     }
   ],
   "modules": [
