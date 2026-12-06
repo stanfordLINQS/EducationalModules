@@ -1,0 +1,514 @@
+{
+  "engineVersion": "1.0.0",
+  "course": "quantum_hardware",
+  "revision": "sha256:ea009248c9718db3",
+  "pages": [
+    "index.html",
+    "m1.html",
+    "m2.html",
+    "m3.html",
+    "m4.html",
+    "m6.html",
+    "m5.html",
+    "m7.html",
+    "m8.html",
+    "m9.html",
+    "m10.html",
+    "m11.html",
+    "m12.html",
+    "m13.html",
+    "m14.html",
+    "m15.html",
+    "m16.html",
+    "m17.html",
+    "m18.html",
+    "m19.html",
+    "m20.html",
+    "m21.html",
+    "m22.html",
+    "m23.html",
+    "m24.html",
+    "m25.html",
+    "m26.html",
+    "m27.html",
+    "m28.html",
+    "m29.html",
+    "m30.html",
+    "m31.html",
+    "m32.html",
+    "m33.html",
+    "m34.html",
+    "m35.html",
+    "m36.html",
+    "m37.html",
+    "m38.html",
+    "m39.html",
+    "m40.html",
+    "m41.html",
+    "m42.html",
+    "m43.html",
+    "m44.html",
+    "m45.html",
+    "m46.html",
+    "m47.html",
+    "review.html",
+    "notebook.html",
+    "references.html",
+    "conventions.html",
+    "symbols.html",
+    "updates.html",
+    "releases.html"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "revision": "sha256:191252f39606bc11"
+    },
+    {
+      "id": "m2",
+      "revision": "sha256:9f2d825832af2f87"
+    },
+    {
+      "id": "m3",
+      "revision": "sha256:5a863bab7a17859a"
+    },
+    {
+      "id": "m4",
+      "revision": "sha256:59a1e0b406267a65"
+    },
+    {
+      "id": "m6",
+      "revision": "sha256:e277a2ca525a66f8"
+    },
+    {
+      "id": "m5",
+      "revision": "sha256:dacc83e1de81e2e3"
+    },
+    {
+      "id": "m7",
+      "revision": "sha256:da93d876711c02c8"
+    },
+    {
+      "id": "m8",
+      "revision": "sha256:746f3039bcee4725"
+    },
+    {
+      "id": "m9",
+      "revision": "sha256:ab511f4b85a23cd2"
+    },
+    {
+      "id": "m10",
+      "revision": "sha256:902498509249dca4"
+    },
+    {
+      "id": "m11",
+      "revision": "sha256:d0c111665b37ac53"
+    },
+    {
+      "id": "m12",
+      "revision": "sha256:721ca17f6ec1084b"
+    },
+    {
+      "id": "m13",
+      "revision": "sha256:bb6b303dbacaa2e6"
+    },
+    {
+      "id": "m14",
+      "revision": "sha256:518a7b3bd5019fc6"
+    },
+    {
+      "id": "m15",
+      "revision": "sha256:b98c2dffca070697"
+    },
+    {
+      "id": "m16",
+      "revision": "sha256:f4c339958a59d637"
+    },
+    {
+      "id": "m17",
+      "revision": "sha256:d12e22f9fe813619"
+    },
+    {
+      "id": "m18",
+      "revision": "sha256:1af99c91397a90d4"
+    },
+    {
+      "id": "m19",
+      "revision": "sha256:ee3a72a7e28d4ea4"
+    },
+    {
+      "id": "m20",
+      "revision": "sha256:eead33d867da8bf1"
+    },
+    {
+      "id": "m21",
+      "revision": "sha256:cc887d91e2b2e685"
+    },
+    {
+      "id": "m22",
+      "revision": "sha256:734713d541ebb441"
+    },
+    {
+      "id": "m23",
+      "revision": "sha256:99710c74775c9716"
+    },
+    {
+      "id": "m24",
+      "revision": "sha256:41f1492630a15ac3"
+    },
+    {
+      "id": "m25",
+      "revision": "sha256:39cbf7fc40dc9840"
+    },
+    {
+      "id": "m26",
+      "revision": "sha256:99cacc0a6732c780"
+    },
+    {
+      "id": "m27",
+      "revision": "sha256:50c59edab69f4f5d"
+    },
+    {
+      "id": "m28",
+      "revision": "sha256:d4ced3f631a6f414"
+    },
+    {
+      "id": "m29",
+      "revision": "sha256:7cfb41d9b853709c"
+    },
+    {
+      "id": "m30",
+      "revision": "sha256:89d5c04e435b8d8d"
+    },
+    {
+      "id": "m31",
+      "revision": "sha256:a67be2e39e62fd45"
+    },
+    {
+      "id": "m32",
+      "revision": "sha256:1734cf401c409e5e"
+    },
+    {
+      "id": "m33",
+      "revision": "sha256:d707314f7909740f"
+    },
+    {
+      "id": "m34",
+      "revision": "sha256:feceedd9bd3828c5"
+    },
+    {
+      "id": "m35",
+      "revision": "sha256:0eaa898a804b8267"
+    },
+    {
+      "id": "m36",
+      "revision": "sha256:79e64724465a994b"
+    },
+    {
+      "id": "m37",
+      "revision": "sha256:4871e897488640dd"
+    },
+    {
+      "id": "m38",
+      "revision": "sha256:3ab1ee7c5f164f72"
+    },
+    {
+      "id": "m39",
+      "revision": "sha256:43a9175476a46224"
+    },
+    {
+      "id": "m40",
+      "revision": "sha256:63026fde79d4c668"
+    },
+    {
+      "id": "m41",
+      "revision": "sha256:9246ba6732e290a1"
+    },
+    {
+      "id": "m42",
+      "revision": "sha256:ce05eefc75acc305"
+    },
+    {
+      "id": "m43",
+      "revision": "sha256:0092b7709fff8002"
+    },
+    {
+      "id": "m44",
+      "revision": "sha256:46605b42e08f022e"
+    },
+    {
+      "id": "m45",
+      "revision": "sha256:d937c0a16e134689"
+    },
+    {
+      "id": "m46",
+      "revision": "sha256:c7dbdde36a3ef214"
+    },
+    {
+      "id": "m47",
+      "revision": "sha256:f8fb54ec68654d6f"
+    }
+  ],
+  "labs": [
+    "bandpass-filter",
+    "bath-to-rates",
+    "cavity-input-output",
+    "cavity-modes",
+    "chi2-coupling-rate",
+    "chsh",
+    "circuit-normal-modes",
+    "coherent-phase-space",
+    "cooper-pair-box-spectrum",
+    "coupled-oscillators",
+    "dephasing-bloch",
+    "ensemble-ambiguity",
+    "filtered-noise",
+    "fluxonium-decoherence",
+    "fluxonium-spectrum",
+    "foster-line-resonator",
+    "gaussian-operations",
+    "golden-rule-band",
+    "homodyne-snr",
+    "jaynes-cummings-ladder",
+    "kubo-response",
+    "level-continuum",
+    "light-cooling-balance",
+    "line-vacuum-noise",
+    "lossy-resonator-continuum",
+    "mass-chain-modes",
+    "molmer-sorensen-gate",
+    "noisy-cold-damping",
+    "one-bin-at-a-time",
+    "output-records",
+    "phase-space-gallery",
+    "photon-monitor",
+    "pointer-measurement",
+    "position-force-quantum-limit",
+    "pumped-cavity-quadratures",
+    "qfdt-spectra",
+    "quadrature-wavefunctions",
+    "qubit-in-a-line",
+    "ramsey-bloch",
+    "random-walk-to-rest",
+    "readout-chain",
+    "readout-resonator",
+    "resonator-scattering",
+    "ring-resonator-modes",
+    "rwa-two-level",
+    "spectrum-estimation",
+    "three-frames",
+    "three-level-raman",
+    "tunable-transmon-spectrum",
+    "two-terminal-admittance",
+    "zero-pi-spectrum"
+  ],
+  "outputs": [
+    "assets/capability-map.js",
+    "assets/course-index.js",
+    "assets/equations.js",
+    "assets/katex/LICENSE",
+    "assets/katex/README.md",
+    "assets/katex/contrib/auto-render.js",
+    "assets/katex/contrib/auto-render.min.js",
+    "assets/katex/contrib/auto-render.mjs",
+    "assets/katex/contrib/copy-tex.js",
+    "assets/katex/contrib/copy-tex.min.js",
+    "assets/katex/contrib/copy-tex.mjs",
+    "assets/katex/contrib/mathtex-script-type.js",
+    "assets/katex/contrib/mathtex-script-type.min.js",
+    "assets/katex/contrib/mathtex-script-type.mjs",
+    "assets/katex/contrib/mhchem.js",
+    "assets/katex/contrib/mhchem.min.js",
+    "assets/katex/contrib/mhchem.mjs",
+    "assets/katex/contrib/render-a11y-string.js",
+    "assets/katex/contrib/render-a11y-string.min.js",
+    "assets/katex/contrib/render-a11y-string.mjs",
+    "assets/katex/fonts/KaTeX_AMS-Regular.ttf",
+    "assets/katex/fonts/KaTeX_AMS-Regular.woff",
+    "assets/katex/fonts/KaTeX_AMS-Regular.woff2",
+    "assets/katex/fonts/KaTeX_Caligraphic-Bold.ttf",
+    "assets/katex/fonts/KaTeX_Caligraphic-Bold.woff",
+    "assets/katex/fonts/KaTeX_Caligraphic-Bold.woff2",
+    "assets/katex/fonts/KaTeX_Caligraphic-Regular.ttf",
+    "assets/katex/fonts/KaTeX_Caligraphic-Regular.woff",
+    "assets/katex/fonts/KaTeX_Caligraphic-Regular.woff2",
+    "assets/katex/fonts/KaTeX_Fraktur-Bold.ttf",
+    "assets/katex/fonts/KaTeX_Fraktur-Bold.woff",
+    "assets/katex/fonts/KaTeX_Fraktur-Bold.woff2",
+    "assets/katex/fonts/KaTeX_Fraktur-Regular.ttf",
+    "assets/katex/fonts/KaTeX_Fraktur-Regular.woff",
+    "assets/katex/fonts/KaTeX_Fraktur-Regular.woff2",
+    "assets/katex/fonts/KaTeX_Main-Bold.ttf",
+    "assets/katex/fonts/KaTeX_Main-Bold.woff",
+    "assets/katex/fonts/KaTeX_Main-Bold.woff2",
+    "assets/katex/fonts/KaTeX_Main-BoldItalic.ttf",
+    "assets/katex/fonts/KaTeX_Main-BoldItalic.woff",
+    "assets/katex/fonts/KaTeX_Main-BoldItalic.woff2",
+    "assets/katex/fonts/KaTeX_Main-Italic.ttf",
+    "assets/katex/fonts/KaTeX_Main-Italic.woff",
+    "assets/katex/fonts/KaTeX_Main-Italic.woff2",
+    "assets/katex/fonts/KaTeX_Main-Regular.ttf",
+    "assets/katex/fonts/KaTeX_Main-Regular.woff",
+    "assets/katex/fonts/KaTeX_Main-Regular.woff2",
+    "assets/katex/fonts/KaTeX_Math-BoldItalic.ttf",
+    "assets/katex/fonts/KaTeX_Math-BoldItalic.woff",
+    "assets/katex/fonts/KaTeX_Math-BoldItalic.woff2",
+    "assets/katex/fonts/KaTeX_Math-Italic.ttf",
+    "assets/katex/fonts/KaTeX_Math-Italic.woff",
+    "assets/katex/fonts/KaTeX_Math-Italic.woff2",
+    "assets/katex/fonts/KaTeX_SansSerif-Bold.ttf",
+    "assets/katex/fonts/KaTeX_SansSerif-Bold.woff",
+    "assets/katex/fonts/KaTeX_SansSerif-Bold.woff2",
+    "assets/katex/fonts/KaTeX_SansSerif-Italic.ttf",
+    "assets/katex/fonts/KaTeX_SansSerif-Italic.woff",
+    "assets/katex/fonts/KaTeX_SansSerif-Italic.woff2",
+    "assets/katex/fonts/KaTeX_SansSerif-Regular.ttf",
+    "assets/katex/fonts/KaTeX_SansSerif-Regular.woff",
+    "assets/katex/fonts/KaTeX_SansSerif-Regular.woff2",
+    "assets/katex/fonts/KaTeX_Script-Regular.ttf",
+    "assets/katex/fonts/KaTeX_Script-Regular.woff",
+    "assets/katex/fonts/KaTeX_Script-Regular.woff2",
+    "assets/katex/fonts/KaTeX_Size1-Regular.ttf",
+    "assets/katex/fonts/KaTeX_Size1-Regular.woff",
+    "assets/katex/fonts/KaTeX_Size1-Regular.woff2",
+    "assets/katex/fonts/KaTeX_Size2-Regular.ttf",
+    "assets/katex/fonts/KaTeX_Size2-Regular.woff",
+    "assets/katex/fonts/KaTeX_Size2-Regular.woff2",
+    "assets/katex/fonts/KaTeX_Size3-Regular.ttf",
+    "assets/katex/fonts/KaTeX_Size3-Regular.woff",
+    "assets/katex/fonts/KaTeX_Size3-Regular.woff2",
+    "assets/katex/fonts/KaTeX_Size4-Regular.ttf",
+    "assets/katex/fonts/KaTeX_Size4-Regular.woff",
+    "assets/katex/fonts/KaTeX_Size4-Regular.woff2",
+    "assets/katex/fonts/KaTeX_Typewriter-Regular.ttf",
+    "assets/katex/fonts/KaTeX_Typewriter-Regular.woff",
+    "assets/katex/fonts/KaTeX_Typewriter-Regular.woff2",
+    "assets/katex/katex-swap.css",
+    "assets/katex/katex-swap.min.css",
+    "assets/katex/katex.css",
+    "assets/katex/katex.js",
+    "assets/katex/katex.min.css",
+    "assets/katex/katex.min.js",
+    "assets/katex/katex.mjs",
+    "assets/lab-format.js",
+    "assets/lab-sdk.js",
+    "assets/labs/bandpass-filter.js",
+    "assets/labs/bath-to-rates.js",
+    "assets/labs/cavity-input-output.js",
+    "assets/labs/cavity-modes.js",
+    "assets/labs/chi2-coupling-rate.js",
+    "assets/labs/chsh.js",
+    "assets/labs/circuit-normal-modes.js",
+    "assets/labs/coherent-phase-space.js",
+    "assets/labs/cooper-pair-box-spectrum.js",
+    "assets/labs/coupled-oscillators.js",
+    "assets/labs/dephasing-bloch.js",
+    "assets/labs/ensemble-ambiguity.js",
+    "assets/labs/filtered-noise.js",
+    "assets/labs/fluxonium-decoherence.js",
+    "assets/labs/fluxonium-spectrum.js",
+    "assets/labs/foster-line-resonator.js",
+    "assets/labs/gaussian-operations.js",
+    "assets/labs/golden-rule-band.js",
+    "assets/labs/homodyne-snr.js",
+    "assets/labs/jaynes-cummings-ladder.js",
+    "assets/labs/kubo-response.js",
+    "assets/labs/level-continuum.js",
+    "assets/labs/light-cooling-balance.js",
+    "assets/labs/line-vacuum-noise.js",
+    "assets/labs/lossy-resonator-continuum.js",
+    "assets/labs/mass-chain-modes.js",
+    "assets/labs/molmer-sorensen-gate.js",
+    "assets/labs/noisy-cold-damping.js",
+    "assets/labs/one-bin-at-a-time.js",
+    "assets/labs/output-records.js",
+    "assets/labs/phase-space-gallery.js",
+    "assets/labs/photon-monitor.js",
+    "assets/labs/pointer-measurement.js",
+    "assets/labs/position-force-quantum-limit.js",
+    "assets/labs/pumped-cavity-quadratures.js",
+    "assets/labs/qfdt-spectra.js",
+    "assets/labs/quadrature-wavefunctions.js",
+    "assets/labs/qubit-in-a-line.js",
+    "assets/labs/ramsey-bloch.js",
+    "assets/labs/random-walk-to-rest.js",
+    "assets/labs/readout-chain.js",
+    "assets/labs/readout-resonator.js",
+    "assets/labs/resonator-scattering.js",
+    "assets/labs/ring-resonator-modes.js",
+    "assets/labs/rwa-two-level.js",
+    "assets/labs/spectrum-estimation.js",
+    "assets/labs/three-frames.js",
+    "assets/labs/three-level-raman.js",
+    "assets/labs/tunable-transmon-spectrum.js",
+    "assets/labs/two-terminal-admittance.js",
+    "assets/labs/zero-pi-spectrum.js",
+    "assets/m27-fig-comsol-solution.png",
+    "assets/m34-fig-thorlabs-datasheet-circuit-2.png",
+    "assets/navigation.js",
+    "assets/practice.js",
+    "assets/scheduler.js",
+    "assets/store-merge.js",
+    "assets/store.js",
+    "assets/study.css",
+    "assets/study.js",
+    "assets/units.js",
+    "build-manifest.json",
+    "citations.json",
+    "conventions.html",
+    "index.html",
+    "m1.html",
+    "m10.html",
+    "m11.html",
+    "m12.html",
+    "m13.html",
+    "m14.html",
+    "m15.html",
+    "m16.html",
+    "m17.html",
+    "m18.html",
+    "m19.html",
+    "m2.html",
+    "m20.html",
+    "m21.html",
+    "m22.html",
+    "m23.html",
+    "m24.html",
+    "m25.html",
+    "m26.html",
+    "m27.html",
+    "m28.html",
+    "m29.html",
+    "m3.html",
+    "m30.html",
+    "m31.html",
+    "m32.html",
+    "m33.html",
+    "m34.html",
+    "m35.html",
+    "m36.html",
+    "m37.html",
+    "m38.html",
+    "m39.html",
+    "m4.html",
+    "m40.html",
+    "m41.html",
+    "m42.html",
+    "m43.html",
+    "m44.html",
+    "m45.html",
+    "m46.html",
+    "m47.html",
+    "m5.html",
+    "m6.html",
+    "m7.html",
+    "m8.html",
+    "m9.html",
+    "notebook.html",
+    "references.html",
+    "releases.html",
+    "review.html",
+    "symbols.html",
+    "updates.html"
+  ]
+}

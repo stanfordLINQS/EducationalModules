@@ -6,6 +6,7 @@ browser from local files: no server, no install, no account.
 | Folder | Course |
 |---|---|
 | [`2026_QEC`](2026_QEC/) | Quantum error correction: from parity checks to fault-tolerant machines |
+| [`2026_QuantumHardware`](2026_QuantumHardware/) | Quantum Hardware: course notes for Stanford's AP203 and AP228, with figures, labs and exercises |
 
 Each course folder's README lists the modules in its current release. Its **Releases** page (`releases.html`, linked
 from every page's footer) shows which release you have and what changed in each release.

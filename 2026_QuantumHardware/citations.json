@@ -1,0 +1,555 @@
+{
+  "schema_version": 1,
+  "course": "quantum_hardware",
+  "references": [
+    {
+      "id": "adesso_illuminati_2007",
+      "roles": [
+        "citation"
+      ],
+      "uses": 4
+    },
+    {
+      "id": "aspelmeyer_kippenberg_marquardt_2014",
+      "roles": [
+        "citation"
+      ],
+      "uses": 2
+    },
+    {
+      "id": "aumann_2022_circuitq",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "ballentine_1998_quantum_mechanics",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "bogoliubov_1947",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "born_1926_stossvorgaenge",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "braginsky_1987_microwave_absorption",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "braunstein_van_loock_2005",
+      "roles": [
+        "citation"
+      ],
+      "uses": 2
+    },
+    {
+      "id": "brooks_2013_protected_gates",
+      "roles": [
+        "citation"
+      ],
+      "uses": 2
+    },
+    {
+      "id": "burkard_koch_divincenzo_2004_multilevel",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "catelani_2011_quasiparticle_relaxation",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "caves_1981_interferometer",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "caves_1982_quantum_limits_prd",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "chip_chi2_opo",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "clerk_2010_quantum_noise_rmp",
+      "roles": [
+        "citation"
+      ],
+      "uses": 4
+    },
+    {
+      "id": "cohen_tannoudji_1992_atom_photon",
+      "roles": [
+        "citation"
+      ],
+      "uses": 4
+    },
+    {
+      "id": "devoret_1997_quantum_fluctuations_circuits",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "dirac_1927_emission_absorption",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "duan_giedke_cirac_zoller_2000",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "dyson_1949_radiation_theories",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "einstein_1905_brownian",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "fermi_1950_nuclear_physics",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "gardiner_collett_1985",
+      "roles": [
+        "citation",
+        "governing"
+      ],
+      "uses": 2
+    },
+    {
+      "id": "gardiner_zoller_2004_quantum_noise",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "goeppert_mayer_1931",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "groszkowski_2018_zero_pi",
+      "roles": [
+        "citation"
+      ],
+      "uses": 3
+    },
+    {
+      "id": "haroche_2013_nobel_lecture",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "haus_mullen_1962_quantum_noise",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "huang_2021_dynamical_sweet_spots",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "hutchings_2017_asymmetric_transmon",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "ithier_2005_decoherence",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "jaeger_2007_quantum_information",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "james_jerke_2007",
+      "roles": [
+        "citation"
+      ],
+      "uses": 5
+    },
+    {
+      "id": "kaiser_garrett_1961",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "keysight_an150_spectrum_analysis_basics",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "khalili_2012_backaction",
+      "roles": [
+        "citation"
+      ],
+      "uses": 2
+    },
+    {
+      "id": "koch_2007_charge_insensitive_qubit",
+      "roles": [
+        "citation"
+      ],
+      "uses": 4
+    },
+    {
+      "id": "kramers_heisenberg_1925",
+      "roles": [
+        "citation"
+      ],
+      "uses": 2
+    },
+    {
+      "id": "kubo_1957",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "landau_lifshitz_1976_mechanics",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "langevin_1908_brownian",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "lathi_1998_signal_processing",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "manucharyan_2009_fluxonium",
+      "roles": [
+        "citation"
+      ],
+      "uses": 3
+    },
+    {
+      "id": "mooij_1999_persistent_current_qubit",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "murphy_2001_bragg_grating_thesis",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "orlando_1999_persistent_current_qubit",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "ou_pereira_kimble_peng_1992",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "parthey_2011_hydrogen_1s2s",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "pechal_safavi_naeini_2017_millimeter_wave_interconnects",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "pozar_2012_microwave_engineering",
+      "roles": [
+        "citation"
+      ],
+      "uses": 2
+    },
+    {
+      "id": "preskill_2012_entanglement_frontier",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "preskill_ph219_notes",
+      "roles": [
+        "citation"
+      ],
+      "uses": 2
+    },
+    {
+      "id": "raman_krishnan_1928",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "reid_1989",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "reiter_sorensen_2012",
+      "roles": [
+        "citation"
+      ],
+      "uses": 5
+    },
+    {
+      "id": "riwar_divincenzo_2022_time_dependent_fields",
+      "roles": [
+        "citation"
+      ],
+      "uses": 3
+    },
+    {
+      "id": "royer_1977",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "rudin_real_complex_analysis",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "safavi_naeini_2013_laser_noise",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "safavi_quantum_hardware_notes_2025",
+      "roles": [
+        "citation",
+        "governing"
+      ],
+      "uses": 6
+    },
+    {
+      "id": "schmidt_kaler_2004_ac_stark",
+      "roles": [
+        "citation"
+      ],
+      "uses": 2
+    },
+    {
+      "id": "schoelkopf_2003_qubits_spectrometers",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "simon_2000",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "smith_2020_two_cooper_pair_tunneling",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "snyder_love_1983",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "sorensen_molmer_2000",
+      "roles": [
+        "citation",
+        "data"
+      ],
+      "uses": 3
+    },
+    {
+      "id": "spietz_2003_thermometry",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "stokowski_2024_fm_opo",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "venkatraman_2022_static_effective",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "vidal_werner_2002",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "von_neumann_1932_grundlagen",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "vool_devoret_2017_circuits",
+      "roles": [
+        "citation"
+      ],
+      "uses": 2
+    },
+    {
+      "id": "weedbrook_2012_gaussian",
+      "roles": [
+        "citation"
+      ],
+      "uses": 2
+    },
+    {
+      "id": "weisskopf_wigner_1930_linewidth",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "wiseman_milburn_2009",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "xu_1994_full_vectorial",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    },
+    {
+      "id": "you_sauls_koch_2019_time_dependent_flux",
+      "roles": [
+        "citation"
+      ],
+      "uses": 4
+    },
+    {
+      "id": "yurke_denker_1984_quantum_network_theory",
+      "roles": [
+        "citation"
+      ],
+      "uses": 1
+    }
+  ]
+}

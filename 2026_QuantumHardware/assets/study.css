@@ -1,0 +1,484 @@
+/* Reading surfaces continue the prototype palette. Semantic plot colors are tested. Stanford (2026-12-05: "can you add a stanford color theme?") is a light theme in Stanford's identity colours: Cardinal red takes the accent role (--teal), Palo Alto green the --gold role and dark Sky the --violet role, so "opens" links and offerings stay apart from the cardinal "builds on" links; its plot roles keep the hue families of the other themes (primary green, input blue, warning red). */
+body[data-theme="black"]{color-scheme:dark;--bg:#000000;--rail:#000000;--panel:#000000;--raised:#111313;--text:#eaece9;--muted:#a8b2ad;--line:#292f2c;--teal:#9cddc9;--gold:#e9c890;--violet:#c4b4ec;--red:#f5a59d;--focus:#d3ffea;--plot-primary:#9cddc9;--plot-secondary:#e9c890;--plot-tertiary:#c4b4ec;--plot-reference:#a8b2ad;--plot-input:#93c7f0;--plot-bound:#d0beb0;--plot-accent:#efaedb;--plot-warning:#f5a59d}
+body[data-theme="midnight"]{color-scheme:dark;--bg:#0b1422;--rail:#101c2b;--panel:#111f31;--raised:#1a2b3e;--text:#e7edf1;--muted:#a7b7c4;--line:#2b3d50;--teal:#80dfcd;--gold:#f2c078;--violet:#b4a1ee;--red:#f49e98;--focus:#b9fff0;--plot-primary:#80dfcd;--plot-secondary:#f2c078;--plot-tertiary:#b4a1ee;--plot-reference:#a7b7c4;--plot-input:#93c7f0;--plot-bound:#d0beb0;--plot-accent:#efaedb;--plot-warning:#f49e98}
+body[data-theme="ivory"]{color-scheme:light;--bg:#f8f5ec;--rail:#efeade;--panel:#fffdf6;--raised:#e9e3d7;--text:#303a35;--muted:#5e6860;--line:#d3d3c4;--teal:#166d5d;--gold:#896117;--violet:#705689;--red:#a6433d;--focus:#005e4c;--plot-primary:#166d5d;--plot-secondary:#896117;--plot-tertiary:#705689;--plot-reference:#5e6860;--plot-input:#295f92;--plot-bound:#745f49;--plot-accent:#8b436e;--plot-warning:#a6433d}
+body[data-theme="sage"]{color-scheme:light;--bg:#eef4ed;--rail:#e3ece2;--panel:#f6faf4;--raised:#dde8da;--text:#21352c;--muted:#52675a;--line:#bfd0c2;--teal:#176d51;--gold:#825e1d;--violet:#72558d;--red:#a4403a;--focus:#005c3f;--plot-primary:#176d51;--plot-secondary:#825e1d;--plot-tertiary:#72558d;--plot-reference:#52675a;--plot-input:#295f92;--plot-bound:#745f49;--plot-accent:#8b436e;--plot-warning:#a4403a}
+body[data-theme="plum"]{color-scheme:dark;--bg:#1b1420;--rail:#211825;--panel:#271d2d;--raised:#35283c;--text:#f0e8ef;--muted:#bdadbd;--line:#49374e;--teal:#a4d9bf;--gold:#e7c18e;--violet:#d5b0ed;--red:#f1a1aa;--focus:#f0d3ff;--plot-primary:#a4d9bf;--plot-secondary:#e7c18e;--plot-tertiary:#d5b0ed;--plot-reference:#bdadbd;--plot-input:#93c7f0;--plot-bound:#d0beb0;--plot-accent:#efaedb;--plot-warning:#f1a1aa}
+body[data-theme="stanford"]{color-scheme:light;--bg:#fbfaf7;--rail:#f4f4f4;--panel:#ffffff;--raised:#ebe9e2;--text:#2e2d29;--muted:#53565a;--line:#dad7cb;--teal:#8c1515;--gold:#175e54;--violet:#016895;--red:#b1040e;--focus:#820000;--plot-primary:#175e54;--plot-secondary:#876a22;--plot-tertiary:#734675;--plot-reference:#53565a;--plot-input:#016895;--plot-bound:#766253;--plot-accent:#620059;--plot-warning:#b1040e}
+:root{--serif:Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.8 var(--sans)}a{color:var(--teal);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}button,input,textarea,select{font:inherit;color:var(--text)}button,select{border:1px solid var(--line);border-radius:5px;background:var(--panel);padding:8px 13px;cursor:pointer}button:hover{border-color:var(--teal)}button:disabled{opacity:.55;cursor:default}input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--teal)}textarea,input[type=text],input[type=number]{display:block;width:100%;border:1px solid var(--line);border-radius:5px;background:var(--panel);padding:12px;margin:8px 0 15px}textarea{min-height:130px;resize:vertical}input,select,button,summary{min-height:36px}label{font-size:.9rem}input[type=range]{width:100%}:is(button,a,summary,input,textarea,select):focus-visible{outline:2px solid var(--focus);outline-offset:4px}[hidden]{display:none!important}.muted,small{color:var(--muted)}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}h1,h2,h3,h4{font-family:var(--serif);font-weight:normal;line-height:1.25}h1{font-size:clamp(38px,5vw,58px);letter-spacing:-.035em;margin:12px 0 23px}h2{font-size:32px;margin:24px 0}h3{font-size:25px;margin:22px 0 14px}h4{font-size:20px;margin:24px 0 10px}p{margin:16px 0}ul,ol{padding-left:25px}li{margin:7px 0}code{font-size:.87em;overflow-wrap:anywhere}pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);padding:18px}blockquote{border-left:2px solid var(--teal);margin-left:0;padding-left:22px;color:var(--muted)}main{margin:0;padding:34px 24px 64px;container-type:inline-size}.reading{--measure:850px;max-width:var(--measure);margin-inline:auto}.reading.wide{max-width:1000px}.lede{font:22px/1.65 var(--serif);color:var(--muted)}.module-header{padding-bottom:30px}.module-meta{font-size:13px;color:var(--muted)}.objectives{border-left:2px solid var(--teal);padding:3px 20px;margin-top:25px;font-size:15px}.module-bottom{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:50px;padding-top:20px;font-size:14px}.section-tools{display:flex;justify-content:flex-end;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:28px;margin-top:40px}.section-tools+h2{margin-top:5px}.comment{font-size:11px;color:var(--muted);background:none;border:0;padding:3px 6px;float:right}.comment:hover{color:var(--teal)}section,article,details{scroll-margin-top:20px}.equation{position:relative;display:flex;align-items:center;gap:15px;padding:27px 20px 30px;margin:22px 0;background:var(--panel);border:1px solid var(--line);border-radius:6px;min-width:0}.equation-body{overflow-x:auto;flex:1;min-width:0}.equation .katex-display{margin:5px 0;padding:4px 0}.eq-number{color:var(--muted);font-size:13px;text-decoration:none;white-space:nowrap}.eq-kind{position:absolute;bottom:5px;left:20px;font-size:10px;color:var(--muted)}.derivation{margin:-9px 0 28px;font-size:15px}
+.hook{font:21px/1.65 var(--serif);border-left:2px solid var(--gold);padding:5px 22px;margin:25px 0 35px}.callout,.worked-example,.story,.source,.crosswalk,.experiment{margin:25px 0}.story{font-family:var(--serif)}.source,.source-links,.citation{font-size:13px}.citation .source-links{font-size:11px}.quiz,.predict,.exercise,.challenge{margin:30px 0}.choice{display:flex;align-items:baseline;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:5px;margin:10px 0}.choice input{min-height:auto}.choice span{flex:1}.choice:has(input:checked){border-color:var(--teal)}fieldset{border:0;padding:0;margin:15px 0}legend{font-size:12px;color:var(--muted)}.answer-feedback{font-size:15px}.answer-feedback:not(:empty){border-top:1px solid var(--line);margin-top:20px;padding-top:12px}.answer-feedback li.correct{color:var(--teal)}.reveal{border-left:2px solid var(--gold);padding:3px 20px;margin:20px 0}.actions,.self-rating,.request-actions{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.self-rating button{font-size:13px}.self-rating button[aria-pressed=true]{border-color:var(--teal)}.hint,.rubric,.solution,.explanation{border-top:1px solid var(--line);padding:13px 0;font-size:15px}.rubric li{list-style:none}.rubric input{min-height:auto}.math-preview{white-space:pre-wrap;font-size:15px;overflow-x:auto}.save-status{font-size:12px;color:var(--teal)}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:13px;vertical-align:top}th{font-weight:500;color:var(--muted)}figure{margin:28px 0}figure img,video{display:block;width:100%;height:auto}audio{width:100%}figcaption{font-size:13px;color:var(--muted)}.lab{overflow:clip;margin:32px 0;container:lab/inline-size}.model-card p,.model-card li{font-size:14px}.model-card .equation{padding:14px}.model-card table{font-size:12px}.lab-layout{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line)}.lab-plots{min-width:0;padding:8px}.lab-controls{padding:16px 20px 4px}.lab-control{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:baseline;margin:0 0 14px}.control-label{display:block;font-size:12px}.lab-control small{display:block;font-size:10px;line-height:1.5}.lab-control output{display:block;color:var(--teal);font-size:12px}.lab-control select{max-width:100%;width:100%;font-size:12px}.presets{display:flex;gap:6px;flex-wrap:wrap}.presets button{font-size:11px;padding:4px 9px;min-height:30px}.study-plot{margin:15px 0;overflow-x:auto}.plot-title{font-size:12px;padding-left:14px;color:var(--text)}.study-plot svg{width:100%;height:auto;display:block}.plot-axis{fill:var(--muted);stroke:var(--muted);stroke-width:1}.plot-axis text{stroke:none;font:12px var(--sans)}.plot-grid{stroke:var(--line);stroke-dasharray:2 4}.plot-annotation text{font:12px var(--sans)}.plot-legend{display:flex;flex-wrap:wrap;gap:9px 15px;font-size:10px;padding:0 15px;line-height:1.4}.legend-item{display:flex;align-items:center;gap:6px}.legend-item i{display:inline-block;width:14px;height:3px}.readout-items{display:flex;flex-wrap:wrap;gap:20px}.lab-readouts,.lab-notes{padding:18px 20px}.lab-readouts{border-top:1px solid var(--line)}.readout{min-width:100px;flex:1}.readout>span{display:block;font-size:11px;color:var(--muted)}.readout strong{display:block;font:20px/1.5 var(--serif);color:var(--teal);margin-top:6px}.lab-notes .readout strong{font:13px/1.6 var(--sans);color:var(--muted)}.lab-warning{border-left:2px solid var(--red);padding-left:15px;color:var(--red);font-size:13px}.lab-validity{padding:0 20px 12px;color:var(--muted);font-size:12px}.lab-player{margin-top:20px}.lab-player label{font-size:11px}.request-card,.notebook-entry,.destination{padding:22px;border:1px solid var(--line);border-radius:6px;margin:22px 0;background:var(--panel)}.request-meta,.notebook-entry time{font-size:11px;color:var(--muted);overflow-wrap:anywhere}.request-text,.notebook-answer{white-space:pre-wrap}.request-card[data-status=withdrawn]{opacity:.65}.notebook-entry h3{font-size:23px}.review-context{font-size:13px}.review-navigation{display:flex;gap:12px;margin:24px 0}dialog{color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:28px;width:calc(100% - 40px);max-width:620px}dialog::backdrop{background:#000a;backdrop-filter:blur(3px)}dialog h2{margin-top:0}dialog select{width:100%}#comment-context{font-size:14px;color:var(--teal)}#comment-revision{font-size:11px;color:var(--muted);overflow-wrap:anywhere}.dialog-actions{display:flex;justify-content:space-between;gap:12px}#status{position:fixed;bottom:18px;right:20px;background:var(--raised);border:1px solid var(--line);padding:12px 18px;border-radius:6px;z-index:30;font-size:14px;max-width:90vw}#status:empty{display:none}.skip{position:fixed;top:-100px;left:10px;z-index:100;background:var(--panel);padding:10px}.skip:focus{top:5px}footer{margin-top:50px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.course-log dt{font-weight:600}.course-log dd{margin:0 0 14px 20px}.course-log section{border-bottom:1px solid var(--line);padding:25px 0}.course-log h3{font-size:20px}details>summary{list-style-position:outside;margin-left:16px}
+@media(max-width:760px){body{font-size:16px}main{margin:0;padding:25px 20px}h2{font-size:28px}.lede{font-size:20px}.equation{padding:24px 10px 30px;font-size:14px}.eq-number{font-size:11px}.comment{min-height:40px}.hook{font-size:19px}.table-wrap{margin:0 -5px}.source-links{display:inline-block}.section-tools{padding-top:18px}.model-card .equation{padding-bottom:15px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media print{.topbar,.comment,.section-tools,.actions,.self-rating,.skip,.module-bottom,.module-pager,#status,.lab-controls{display:none}main{margin:0;padding:0}.reading{max-width:none}body{background:white;color:black}details>*{display:block!important}.equation{break-inside:avoid}.katex{color:black}}
+/* Compact reference material remains visible before controls until the learner collapses it. */
+.model-card-toggle{margin:0 0 8px}.link-button{padding:2px 0;border:0;background:none;color:var(--teal);font-size:12px;text-decoration:underline;text-underline-offset:.2em}.model-card-grid,.model-details{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 22px}.model-card-grid>div,.model-details>div{min-width:0}.model-card h4{font:500 13px/1.5 var(--sans);margin:14px 0 8px}.model-card .equation{margin:8px 0;padding:10px;font-size:14px}.model-card .model-equation-note{font-size:11px;margin:5px 0 12px}.model-card th,.model-card td{padding:7px 5px}.model-card td small{display:block;font-size:10px;line-height:1.5;margin-top:4px}.model-details{border-top:1px solid var(--line);margin-top:15px;gap:4px 22px}.model-details p,.model-details li{font-size:12px;line-height:1.6;margin:5px 0}.model-details ul{margin:5px 0;padding-left:18px}.plot-axis path{fill:none}.readout .unit{display:inline;font:inherit;color:inherit}.course-log{overflow-wrap:anywhere;min-width:0}.course-log :is(dl,dd,ul,ol,li){min-width:0;max-width:100%}.course-log pre,.course-log .table-wrap{max-width:100%;overflow-x:auto}.table-wrap{max-width:100%;min-width:0}.equation:has(.eq-kind){flex-wrap:wrap;padding-bottom:12px}.eq-kind{position:static;flex-basis:100%;max-width:100%;overflow-wrap:anywhere;line-height:1.3}
+@media(max-width:900px){.model-card-grid,.model-details{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.course-log dd{margin-left:8px}.course-log ul,.course-log ol{padding-left:16px}}
+/* Read the complete equation: fit gently, then offer explicit keyboard scrolling. */
+.equation-body .katex-display{width:max-content;min-width:100%;text-align:center}.equation-body .katex-display>.katex{white-space:nowrap}.equation-scroll-cue{flex-basis:100%;font-size:11px;color:var(--teal);text-align:right;line-height:1.5}.equation-overflow{flex-wrap:wrap}.equation-overflow .equation-body{box-shadow:inset -16px 0 12px -16px var(--muted)}.equation-overflow .equation-body[data-scroll-end=true]{box-shadow:inset 16px 0 12px -16px var(--muted)}.equation-body:focus-visible{outline:2px solid var(--focus);outline-offset:3px}.heading-tools{display:flex;justify-content:flex-end;align-items:center;gap:14px;font-size:12px;margin-top:20px}.heading-tools+h1,.heading-tools+h3,.heading-tools+h4,.heading-tools+h5,.heading-tools+h6{margin-top:4px}.rubric-item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}.rubric-item>input{margin-top:.5em}.rubric-text>p{margin:0}.model-card-actions{display:flex;gap:8px 20px;flex-wrap:wrap;align-items:baseline;font-size:12px}.model-card{padding:0 var(--block-x) 14px}.model-card p,.model-card li{font-size:12px;line-height:1.6;margin:6px 0}.model-equations{width:100%;min-width:0}.model-details{display:block;margin-top:12px}.model-details dl{display:grid;grid-template-columns:minmax(95px,1fr) minmax(0,4fr);gap:7px 14px;font-size:12px;line-height:1.6}.model-details dt{font-weight:500}.model-details dd{margin:0;min-width:0}.model-details dd ul{margin:0}.model-method{border-top:1px solid var(--line);padding-top:7px}.model-method p,.model-method li{font-size:11px}.lab-interactive{position:relative;scroll-margin-top:20px;min-width:0}.lab-gate{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:25px;background:var(--panel);border-top:1px solid var(--line);font:18px/1.7 var(--serif)}.lab-gate p{max-width:420px}.lab-interactive.is-gated .lab-mount{visibility:hidden}.lab-controls{min-width:0;margin:0;border:0}.lab-controls:disabled{opacity:.6}.lab-validity{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding:15px 20px}.lab-validity>strong{font-size:11px;font-weight:500}.lab-validity p{margin:5px 0}.lab-explanation{width:100%;font-size:14px;line-height:1.75;overflow-wrap:anywhere}.lab-explanation>span{display:contents}.readout{min-width:min(140px,100%);overflow-wrap:anywhere}.readout>span{white-space:normal;overflow-wrap:anywhere}.readout-prose{flex-basis:100%;width:100%;min-width:0}.readout-prose strong{font:14px/1.75 var(--sans);color:var(--text)}.readout-prose .katex{font-size:1.1em}.lab-notes .readout-prose strong{font-size:14px}.lab-plots,.lab-readouts{scroll-margin-top:20px}.model-card .table-wrap{margin:0}
+@media(max-width:760px){.model-details dl{grid-template-columns:minmax(0,1fr);gap:3px}.model-details dd{margin-bottom:7px}.reading,main{min-width:0}.equation-scroll-cue{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.equation-body{scroll-behavior:auto}}
+
+
+
+/* Segmented choices share the knob label and wrap across the full controls row on phones. */
+.lab-control-segmented{grid-column:1/-1;min-width:0}
+.lab-segments{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.lab-segments [role=radio]{border-radius:999px;font-size:12px;padding:4px 10px;max-width:100%;min-width:0;overflow-wrap:anywhere}
+.lab-segments [role=radio][aria-checked=true]{background:var(--teal);border-color:var(--teal);color:var(--panel);font-weight:600}
+.lab-segments [role=radio]:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+
+/* Keep long inline formulae and choice labels inside a phone-sized reading column. */
+@media(max-width:760px){.reading{overflow-wrap:anywhere}.choice span{min-width:0}.reading :not(.katex-display)>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:.25em 0;scrollbar-width:none}.reading :not(.katex-display)>.katex::-webkit-scrollbar{display:none}}
+
+.module-comment-end{margin:35px 0}.question-answer,.inline-question-answer{border-left:2px solid var(--teal);padding:10px 20px;margin:20px 0;font-size:15px;overflow-wrap:anywhere}.question-answer>.eyebrow{font-size:11px}.inline-question-answer .question-answer{border:0;padding:0}.media-speed{font-size:13px;margin:12px}.transcript{margin-top:15px}.transcript-text{white-space:pre-wrap}.exercise-feedback:empty{display:none}
+
+/* The course plan: modules in prerequisite rows, the selected module's links and detail; a list in narrow columns. */
+.course-plan{container:plan/inline-size;margin:58px 0 10px;padding-top:30px;border-top:1px solid var(--line);--map-not-started:var(--muted);--map-in-progress:var(--gold);--map-practised:var(--teal);--plan-ground:var(--bg);--plan-node:var(--panel);--plan-dots:color-mix(in srgb,var(--muted) 16%,transparent)}
+body[data-theme=black] .course-plan{--plan-node:color-mix(in srgb,var(--raised) 60%,var(--panel))}
+/* Dimmed nodes stay active links: about 3.2:1 for their titles in every theme (light grounds need less dimming). */
+body:is([data-theme=ivory],[data-theme=sage],[data-theme=stanford]) .course-plan{--plan-dim:.55}
+.visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.course-plan .map-number{flex:none;white-space:nowrap}
+.plan-head .eyebrow{margin:0}.plan-head h2{margin:8px 0 10px}
+.plan-question{font:italic 18px/1.6 var(--serif);color:var(--muted);margin:0 0 14px;max-width:46em}
+.plan-how{font-size:15.5px;line-height:1.65;margin:0 0 18px;max-width:46em}
+.how-list,.plan-list{display:none}
+.plan-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:0 0 14px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.plan-legend span{display:inline-flex;align-items:center;gap:8px}.plan-legend svg{flex:none}.plan-legend line{stroke-width:2}
+.plan-legend .k-pre{stroke:var(--teal)}.plan-legend .k-post{stroke:var(--gold);stroke-dasharray:4 4}
+.course-plan kbd{font:12px/1 var(--sans);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:2px 5px;color:var(--text)}
+.plan-body{display:grid;gap:22px;align-items:start}
+.plan-map-wrap{position:relative;border:1px solid var(--line);border-radius:12px;padding:38px 22px 34px;background:radial-gradient(circle,var(--plan-dots) 1px,transparent 1.5px) 0 0/24px 24px,var(--plan-ground)}
+.plan-map{position:relative;display:grid;grid-template-columns:repeat(var(--plan-cols,6),minmax(0,1fr));column-gap:32px;row-gap:50px;align-items:stretch}
+.plan-edges{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.plan-edges path{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.plan-edges path.pre{stroke:var(--teal)}.plan-edges path.post{stroke:var(--gold);stroke-dasharray:6 4}
+.plan-edges circle.pre{fill:var(--teal)}.plan-edges circle.post{fill:var(--gold)}
+@media(prefers-reduced-motion:no-preference){.plan-edges g.enter{animation:plan-fade .28s ease-out both}}
+@keyframes plan-fade{from{opacity:0}to{opacity:1}}
+:is(.plan-node,.plan-item,.plan-foot){--map-color:var(--map-not-started)}
+:is(.plan-node,.plan-item,.plan-foot)[data-progress=visited]{--map-color:var(--map-in-progress);--map-accent:var(--map-in-progress)}
+:is(.plan-node,.plan-item,.plan-foot)[data-progress=practiced]{--map-color:var(--map-practised);--map-accent:var(--map-practised)}
+/* A node is a link to its module (2026-12-05) drawn as the card it was as a button: no underline, the text colour. */
+.plan-node{position:relative;z-index:1;min-width:0;scroll-margin:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:66px;margin:0;padding:10px 12px 11px;text-align:center;color:var(--text);text-decoration:none;cursor:pointer;background:var(--plan-node);border:1px solid var(--line);border-radius:9px;line-height:1.3;box-shadow:inset 3px 0 0 var(--map-accent,transparent);transition:opacity .2s,border-color .2s,background-color .2s,box-shadow .2s}
+.plan-node:hover{border-color:var(--muted)}
+.plan-node .map-number{font:15px/1 var(--serif);color:var(--map-color);letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.plan-node .map-title{max-width:100%;font-size:15px;color:var(--text);text-wrap:balance;overflow-wrap:break-word}
+.plan-map.has-sel .plan-node{opacity:var(--plan-dim,.4)}.plan-map.has-sel .plan-node:hover{opacity:.7}
+.plan-map.has-sel .plan-node:is(.is-sel,.is-pre,.is-post){opacity:1}
+.plan-node.is-sel{background:color-mix(in srgb,var(--teal) 12%,var(--plan-node));border-color:var(--teal);box-shadow:inset 3px 0 0 var(--map-accent,transparent),0 0 0 1px var(--teal)}
+.plan-node.is-pre{border-color:var(--teal)}.plan-node.is-post{border-color:var(--gold);border-style:dashed}
+.course-plan .tag{position:absolute;left:50%;transform:translateX(-50%);display:none;font:11px/17px var(--sans);letter-spacing:.02em;padding:0 8px;border-radius:9px;background:var(--panel);white-space:nowrap}
+.plan-node.is-pre .tag{display:block;top:-10px;color:var(--teal);border:1px solid var(--teal)}
+.plan-node.is-post .tag{display:block;bottom:-10px;color:var(--gold);border:1px dashed var(--gold)}
+/* The prerequisite tree behind the selected module (2026-12-05): its earlier modules and their own links, lighter and
+   thinner than the direct links, so the solid teal "builds on" lines still lead. */
+.plan-edges path.anc{stroke:var(--teal);stroke-width:1.25;opacity:.45}.plan-edges circle.anc{fill:var(--teal);opacity:.45}
+.plan-legend .k-anc{stroke:var(--teal);stroke-width:1.25;opacity:.55}
+.plan-node.is-ancestor{border-color:color-mix(in srgb,var(--teal) 45%,var(--line))}
+.plan-map.has-sel .plan-node.is-ancestor{opacity:.85}
+/* Course offerings (2026-12-05): toggle chips above the map. Pressed chips mark their modules with a violet wash and bar
+   and dim the rest; under a module selection the selection's dimming holds and the marks stay. The narrow list dims. */
+.plan-offerings{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 16px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.plan-offerings .offering{display:inline-flex;align-items:baseline;gap:8px;min-height:34px;padding:5px 14px;border-radius:17px;font-size:14.5px;line-height:1.4;color:var(--text);background:var(--panel)}
+.plan-offerings .offering:hover{border-color:var(--violet)}
+.plan-offerings .offering-count{font-size:12.5px;color:var(--muted)}
+.plan-offerings .offering[aria-pressed=true]{border-color:var(--violet);background:color-mix(in srgb,var(--violet) 16%,var(--panel));box-shadow:0 0 0 1px var(--violet)}
+.course-plan.has-offer .plan-map:not(.has-sel) .plan-node:not(.is-offered){opacity:var(--plan-dim,.4)}
+.course-plan.has-offer .plan-map:not(.has-sel) .plan-node:not(.is-offered):hover{opacity:.7}
+.course-plan.has-offer .plan-node.is-offered{background-image:linear-gradient(color-mix(in srgb,var(--violet) 14%,transparent),color-mix(in srgb,var(--violet) 14%,transparent))}
+.course-plan.has-offer .plan-node.is-offered::after{content:"";position:absolute;left:24%;right:24%;bottom:5px;height:3px;border-radius:2px;background:var(--violet)}
+.course-plan.has-offer .plan-item:not(.is-offered){opacity:.55}
+.plan-detail{container:plan-detail/inline-size;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:22px 24px 24px}
+.plan-detail .eyebrow{margin:0}.plan-detail h3{font-size:26px;margin:6px 0 4px}
+.plan-detail h3 a{color:var(--text);text-decoration-color:var(--line)}.plan-detail h3 a:hover{text-decoration-color:var(--teal)}
+.course-plan .kw{margin:0;font-size:14.5px;color:var(--muted)}
+.plan-detail-grid{display:grid;gap:18px 40px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+@container plan-detail (min-width:620px){.plan-detail-grid{grid-template-columns:minmax(200px,250px) minmax(0,1fr)}}
+.plan-relations .eyebrow{margin:0 0 6px}.plan-relations ul{list-style:none;margin:0 0 16px;padding:0}.plan-relations li{margin:0}
+.course-plan .rel{display:flex;align-items:baseline;gap:9px;width:calc(100% + 16px);margin:0 -8px;padding:4px 8px;min-height:0;border:0;border-radius:6px;background:none;color:var(--text);text-align:left;font-size:14.5px;line-height:1.4}
+.course-plan button.rel:hover{background:var(--raised)}
+.course-plan .rel svg{flex:none;align-self:center}.course-plan .rel line{stroke-width:2}
+.course-plan .rel .map-number{font:14.5px var(--serif);color:var(--teal)}
+.course-plan .rel.pre line{stroke:var(--teal)}.course-plan .rel.post line{stroke:var(--gold);stroke-dasharray:4 3}
+.plan-none,.plan-via{margin:0 0 16px;font-size:14px;line-height:1.5;color:var(--muted)}.plan-via{margin-top:2px}
+.plan-outcomes{list-style:none;margin:8px 0 0;padding:0}
+.plan-outcomes li{position:relative;padding-left:22px;margin:0 0 11px;font-size:15.5px;line-height:1.6}
+.plan-outcomes li::before{content:"";position:absolute;left:0;top:.8em;width:11px;height:2px;background:var(--teal)}
+.plan-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.plan-foot .map-progress{flex:0 0 120px;width:120px;height:5px}.plan-foot a{margin-left:auto;font-size:15px}
+.plan-intro{display:grid;gap:10px 40px;align-items:center}
+@container plan-detail (min-width:620px){.plan-intro{grid-template-columns:minmax(0,1fr) auto}}
+.plan-intro p{margin:0}.plan-intro .plan-big{font:20px/1.45 var(--serif);margin-top:6px}
+.plan-intro .plan-stats{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px;font-size:14px;color:var(--muted)}
+.plan-cta{display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-size:15px}.plan-cta button{font-size:14px;padding:6px 14px}
+.map-progress{display:block;appearance:none;border:0;border-radius:2px;width:100%;height:4px;background:var(--line);color:var(--map-color)}
+.map-progress::-webkit-progress-bar{background:var(--line);border-radius:2px}.map-progress::-webkit-progress-value{background:var(--map-color);border-radius:2px}.map-progress::-moz-progress-bar{background:var(--map-color);border-radius:2px}
+.plan-next{margin-top:26px;padding-top:18px;border-top:1px dashed var(--line);color:var(--muted)}.plan-next .eyebrow{margin:0}
+.plan-next-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 18px;margin-top:12px;align-items:start}
+.plan-next-label{font-size:13.5px;line-height:1.5;padding-top:7px}
+.plan-ghosts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.plan-ghosts li{margin:0;border:1px dashed var(--line);border-radius:8px;padding:6px 12px;font-size:14px;line-height:1.4}
+.plan-ghosts.plan-parts{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.plan-parts li{display:flex;flex-direction:column;gap:1px}.plan-parts b{font:normal 13px/1.3 var(--serif);letter-spacing:.02em}.plan-parts small{font-size:12px}
+.plan-allplanned{margin-top:14px;font-size:14px}.plan-allplanned summary{cursor:pointer;color:var(--teal);width:max-content;max-width:100%}
+.plan-cols{columns:2 300px;column-gap:40px;margin-top:10px}.plan-cols section{break-inside:avoid;margin:0 0 14px}
+.plan-cols h4{font:15px/1.4 var(--serif);color:var(--text);margin:0 0 4px}.plan-cols ol{margin:0;padding-left:20px;line-height:1.5}.plan-cols li{margin:0}
+.plan-group{margin:0}.plan-group ul{list-style:none;margin:0;padding:0}
+.plan-step{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font-size:11px;line-height:1.6;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.plan-step::after{content:"";flex:1;border-top:1px solid var(--line)}.plan-group:first-child .plan-step{margin-top:4px}
+.plan-item{margin:0;border-bottom:1px solid var(--line)}.plan-item:last-child{border-bottom:0}
+.plan-item summary{margin-left:0;display:grid;grid-template-columns:30px minmax(0,1fr) 18px;column-gap:10px;padding:12px 0;cursor:pointer;list-style:none}
+.plan-item summary::-webkit-details-marker{display:none}
+.plan-item .map-number{font:17px/1.4 var(--serif);color:var(--map-color)}
+.plan-item-title{display:block;font-size:17px;line-height:1.4}
+.plan-item-kw{display:block;font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:2px}
+.plan-item-needs{display:flex;align-items:center;gap:7px;font-size:13.5px;line-height:1.5;margin-top:3px}.plan-item-needs svg{flex:none}.plan-item-needs line{stroke:var(--teal);stroke-width:2}
+.plan-chev{align-self:start;margin-top:9px;width:9px;height:9px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+.plan-item details[open] .plan-chev{transform:rotate(225deg);margin-top:13px}
+.plan-item-body{padding:0 0 16px 40px}.plan-item-body .eyebrow{margin:0}.plan-item-body .plan-outcomes li{font-size:15px}
+.plan-item-meta{font-size:14px;line-height:1.6;color:var(--muted);margin:10px 0 0}.plan-item-meta a{font-size:15px}
+.plan-opens{display:inline-flex;align-items:center;gap:7px;color:var(--text)}.plan-opens line{stroke:var(--gold);stroke-width:2;stroke-dasharray:4 3}
+@container plan (max-width:759px){.plan-map{column-gap:16px}.plan-map-wrap{padding:36px 14px 32px}}
+@container plan (max-width:559px){.plan-body,.plan-legend,.how-map{display:none}.plan-list{display:block}.how-list{display:inline}.plan-next-row{grid-template-columns:minmax(0,1fr)}.plan-next-label{padding-top:0}.plan-how{font-size:15px}}
+@media print{.course-plan :is(.plan-body,.plan-legend,.how-map){display:none}.course-plan .plan-list{display:block}.course-plan .how-list{display:inline}}
+.figure-scroll-cue{display:block;font-size:10px;color:var(--teal);text-align:right;line-height:1.5}.figure-scroll-cue[hidden]{display:none}
+@media(max-width:760px){.figure-scroll{overflow-x:auto;scroll-behavior:auto}.figure-scroll>svg{min-width:600px}.figure-scroll[role=region]{box-shadow:inset -16px 0 12px -16px var(--muted)}.figure-scroll[role=region][data-scroll-end=true]{box-shadow:inset 16px 0 12px -16px var(--muted)}.figure-scroll:focus-visible{outline:2px solid var(--focus);outline-offset:3px}}
+
+/* Lesson orientation and quiet persistence indicators. */
+.module-outline{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:14px 20px;margin:0 0 30px;font-size:14px}
+.module-outline ol{margin:0;padding-left:22px}.module-outline li{padding:5px 0}.module-outline a{color:var(--text)}
+.outline-labs{margin:10px 0 0;padding:8px 0 0;border-top:1px solid var(--line)}.outline-labs-label{color:var(--muted)}.outline-labs a{color:var(--text)}
+.module-outline [aria-current=location]{border-left:2px solid var(--teal);padding-left:10px}
+/* Previous and next module (directive of 2026-12-02: easier flipping to the next module): a compact pair in the top
+   bar (v3 Reader, 2026-12-04; restyled there in the v3 section below) and a roomier pair at the module's end. Next is
+   the primary link, a teal frame on a 10% teal wash of the page; previous and the course map are quiet text links.
+   Titles truncate, and in a pager narrower than 440 px they drop to the module number. The direction word is spoken
+   in the bar and shown above the name at the end. */
+.module-pager{container:pager/inline-size;display:flex;align-items:center;gap:16px;min-width:0;font:14px/1.4 var(--sans);letter-spacing:normal;text-transform:none}
+.pager-link{display:flex;align-items:center;gap:8px;flex:0 1 auto;min-width:0;min-height:36px;border-radius:6px;color:var(--muted);text-decoration:none}
+.pager-link:hover{color:var(--teal)}.pager-link:hover .pager-name{text-decoration:underline;text-underline-offset:.2em}
+.pager-next,.pager-index{margin-left:auto;flex-shrink:0;max-width:62%}.pager-next:only-child{max-width:100%}
+.pager-next{padding:6px 14px;border:1px solid var(--teal);color:var(--text);background:color-mix(in srgb,var(--teal) 10%,var(--bg))}
+.pager-next:hover{color:var(--text);background:color-mix(in srgb,var(--teal) 14%,var(--bg))}.pager-next:hover .pager-name{text-decoration:none}
+.pager-next .pager-num{font-weight:600}.pager-arrow{flex:none}.pager-next .pager-arrow{color:var(--teal)}
+.pager-text{display:flex;flex-direction:column;min-width:0}
+.pager-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager-next .pager-text,.pager-index .pager-text{text-align:right}
+.module-pager:not(.module-bottom) .pager-dir{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.module-pager.module-bottom{gap:20px;margin-top:50px;padding-top:22px;font-size:15px}
+.module-bottom .pager-next{padding:10px 18px}
+.module-bottom .pager-dir{font-size:11px;line-height:1.6;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.module-bottom .pager-next .pager-dir{color:var(--teal)}
+@container pager (max-width:440px){.pager-title{display:none}}
+.previous-answer,.previous-reasoning,.archived-reasoning,.forecast-history{margin:16px 0;font-size:14px}.previous-answer summary,.previous-reasoning summary,.archived-reasoning summary,.forecast-history summary{cursor:pointer;color:var(--teal)}
+.show-answer,.new-forecast,.reset-prediction{margin:10px 8px 0 0}.weak-spots{border-bottom:1px solid var(--line);padding-bottom:16px}.weak-spots li{margin:14px 0}.weak-spots p{font-size:13px;color:var(--muted);margin:4px 0}.review-again{color:var(--teal);font-size:14px}
+/* The top-right comment sits above the equation number, without consuming its line. */
+.equation:has(.comment-equation){padding-top:42px}.comment-equation{position:absolute;top:3px;right:8px;float:none;opacity:0;font-size:11px;color:var(--muted);min-height:30px}
+.equation:hover .comment-equation,.equation:focus-within .comment-equation,.comment-equation:focus{opacity:1}
+#jump-dialog{max-height:85vh;overflow:auto}#jump-search,#symbol-filter{display:block;width:100%;margin:10px 0 18px;padding:12px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--text)}
+#jump-results{max-height:50vh;overflow:auto}#jump-results h3{font-size:18px;margin:15px 0 8px}#jump-results ul{list-style:none;padding:0}#jump-results a{display:block;padding:7px 4px;font-size:14px}#jump-results small{display:block;color:var(--muted);font-size:11px}#shortcuts-dialog dt{color:var(--teal);font-weight:600}#shortcuts-dialog dd{margin:0 0 12px 24px}
+[data-symbol-row] td{vertical-align:top}table th{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.reading td.symbol-cell .katex,.reading th.symbol-cell .katex{display:inline;max-width:none;overflow:visible;vertical-align:baseline;padding:0}
+@media(hover:none),(max-width:760px){.comment-equation{opacity:1;min-height:40px}.equation:has(.comment-equation){padding-top:48px}.module-outline{padding:12px}}
+@media print{
+  body[data-theme]{color-scheme:light;--bg:#ffffff;--rail:#ffffff;--panel:#ffffff;--raised:#ffffff;--text:#000000;--muted:#000000;--line:#cccccc;--teal:#000000;--gold:#000000;--violet:#000000;--red:#000000;--focus:#000000;--plot-primary:#000000;--plot-secondary:#000000;--plot-tertiary:#000000;--plot-reference:#000000;--plot-input:#000000;--plot-bound:#000000;--plot-accent:#000000;--plot-warning:#000000;background:var(--bg)!important;color:var(--text)!important}
+  .topbar,[popover],dialog,button,.comment,.section-tools,.heading-tools,.actions,.self-rating,.skip,.module-bottom,.module-pager,#status,.save-status,.lab-controls,.review-navigation,.module-outline{display:none!important}
+  main{margin:0;padding:0;max-width:none}.reading{max-width:none}.equation{break-inside:avoid;page-break-inside:avoid}.equation-body{overflow:visible}.equation-scroll-cue{display:none!important}.reading :not(.katex-display)>.katex{display:inline;max-width:none;overflow:visible;padding:0;vertical-align:baseline}a,.katex{color:var(--text)!important}.exercise-support,.exercise-hints,.rubric,.solution,.hint{display:block!important}
+}
+
+.reasoning-label{display:block;margin-top:16px}.reasoning-help{display:block;color:var(--muted);font-size:12px}.reasoning-notes{min-height:0;height:4.5em;max-width:100%;margin-bottom:4px}.reasoning-notes:focus{min-height:130px}.reasoning-status{font-size:12px;color:var(--teal);margin:4px 0 14px}.reset-prediction{font-size:12px;color:var(--muted)}.saved-reasoning{margin:18px 0;overflow-wrap:anywhere}
+
+/* Release citations share the heading tools and remain reachable by keyboard and touch. */
+.copy-ref{font-size:11px;color:var(--muted);background:none;border:0;padding:3px 6px;opacity:0}
+:is(.section-tools,.heading-tools):hover .copy-ref,:is(.section-tools,.heading-tools):focus-within .copy-ref,.copy-ref:focus{opacity:1}
+.copy-ref:hover{color:var(--teal)}
+.equation:has(.copy-ref-equation){padding-top:42px}.copy-ref-equation{position:absolute;top:3px;right:8px;min-height:30px}
+.equation:hover .copy-ref-equation,.equation:focus-within .copy-ref-equation{opacity:1}
+@media(hover:none),(max-width:760px){.copy-ref{opacity:1;min-height:40px}.equation:has(.copy-ref-equation){padding-top:48px}}
+
+/* Block header strips (directive of 2026-11-17): every block opens with its kind in a small uppercase sans label, the serif
+   title on the same baseline and a quiet meta slot; the strip lifts gently from the panel in every theme. Since the v3
+   Reader (2026-12-04) the label is a small muted eyebrow and its words carry the distinction; the family accent
+   (teaching teal, practice gold, labs violet) stays on the hover title and chevron. */
+.callout,.worked-example,.story,.source,.crosswalk,.experiment,.quiz,.predict,.exercise,.challenge,.derivation,.lab,.result,figure[data-kind]{--block-x:22px;position:relative;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.callout,.worked-example,.story,.source,.crosswalk,.experiment,.quiz,.predict,.exercise,.challenge,.derivation,.result,figure[data-kind]{padding:18px var(--block-x)}
+:is(.callout,.worked-example,.story,.source,.crosswalk,.experiment,.quiz,.predict,.exercise,.challenge,.derivation,.result,figure[data-kind]):has(>.block-head){padding-top:0}
+/* One vertical rhythm for every panel; a derivation tucks under its equation only when it directly follows one. */
+:is(.callout,.worked-example,.story,.source,.crosswalk,.experiment,.quiz,.predict,.exercise,.challenge,.lab,.result,figure[data-kind],.block-frame,details.derivation){margin-block:28px}
+:is(.callout,.worked-example,.story,.source,.crosswalk,.experiment,.derivation,.result)>:last-child{margin-bottom:0}
+.derivation,.worked-example,figure[data-kind],.callout,.story,.source,.crosswalk{--block-accent:var(--teal)}
+.quiz,.predict,.exercise,.challenge,.hint,.solution,.rubric,.explanation,.reveal,.callout.limits,.callout.warning{--block-accent:var(--gold)}
+.lab,.experiment{--block-accent:var(--violet)}
+/* A result box (2026-11-22): open, never collapsible, framed in gold on a faint gold wash of the panel in every theme. */
+.result{--block-accent:var(--gold);border:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 8%,var(--panel))}
+.result .equation{margin-block:10px}
+.block-head{--strip:color-mix(in srgb,var(--raised) 60%,var(--panel));display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;min-width:0;margin:0 calc(-1*var(--block-x)) 18px;padding:11px var(--block-x);border-bottom:1px solid var(--line);border-radius:5px 5px 0 0;background:var(--strip)}
+body[data-theme=black] .block-head{--strip:var(--raised)}
+.block-head.compact{min-height:36px;align-items:center;padding-block:8px}
+.block-kind{flex:none;font:500 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.block-kind.quiet{color:var(--muted)}
+.block-title{flex:1 1 0;min-width:min(12em,100%);margin:0;font:21px/1.3 var(--serif);color:var(--text);overflow-wrap:anywhere}
+.block-note{font:13px/1.4 var(--sans);color:var(--muted)}
+.block-meta{flex:none;margin-left:auto;font:12px/1.4 var(--sans);color:var(--muted)}
+/* Comment rides at the strip's right, outside any summary so it never toggles a panel; the strip reserves its room. */
+.block-frame{--block-x:22px;position:relative}
+.equation+.block-frame:has(>.derivation),.equation+details.derivation{margin-top:-9px}.block-frame>details{margin:0}
+.block-comment{position:absolute;z-index:1;top:27px;right:10px;transform:translateY(-50%);float:none;margin:0;min-height:30px;padding:4px 10px}
+:is(article,aside,figure):has(>.block-head.compact)>.block-comment,.block-frame:has(>details>.block-head.compact)>.block-comment{top:18px}
+.block-frame>.block-comment{right:calc(var(--block-x,22px) + 18px)}
+:is(article,aside,figure):has(>.block-comment)>.block-head,.lab:has(>.block-comment)>.model-card>.block-head{padding-right:96px}
+/* A details strip is the summary itself: a custom chevron at its right end turns when the panel opens. */
+summary.block-head{position:relative;margin-left:calc(-1*var(--block-x));padding-right:calc(var(--block-x) + 26px);list-style:none;cursor:pointer;transition:background-color .15s}
+summary.block-head::-webkit-details-marker{display:none}
+summary.block-head::after{content:"";position:absolute;right:calc(var(--block-x) + 2px);top:25px;width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-75%) rotate(45deg);transition:transform .2s}
+summary.block-head.compact::after{top:18px}
+details[open]>summary.block-head::after{transform:translateY(-25%) rotate(225deg)}
+summary.block-head:hover{--strip:color-mix(in srgb,var(--raised) 75%,var(--panel))}
+body[data-theme=black] summary.block-head:hover{--strip:color-mix(in srgb,var(--line) 55%,var(--raised))}
+summary.block-head:hover::after{border-color:var(--block-accent,var(--teal))}
+summary.block-head:hover .block-title{color:var(--block-accent,var(--teal))}
+summary.block-head:focus-visible{outline-offset:-3px}
+.block-frame>details>summary.block-head{padding-right:calc(var(--block-x) + 104px)}
+details:not([open])>summary.block-head{margin-bottom:0;border-bottom-color:transparent;border-radius:5px}
+details.derivation:not([open]),details.worked-example:not([open]){padding-bottom:0}
+/* Supports inside a practice panel keep the label without the lifted strip, so a panel never becomes a wall of strips. */
+:is(.hint,.rubric,.solution,.explanation)>summary.block-head{margin:0;padding:0 30px 0 0;min-height:36px;align-items:center;gap:4px 12px;background:none;border:0}
+:is(.hint,.rubric,.solution,.explanation)>summary.block-head::after{top:50%;right:8px}
+:is(.hint,.rubric,.solution,.explanation)[open]>summary.block-head{margin-bottom:6px}
+/* An aside inside a practice prompt (a footnote in an exercise) keeps its label and title but not the lifted strip. */
+:is(.quiz,.predict,.exercise,.challenge) :is(aside.callout,aside.story,aside.crosswalk)>.block-head{min-height:0;margin-bottom:6px;padding-block:14px 0;background:none;border-bottom-color:transparent}
+:is(.quiz,.predict,.exercise,.challenge) :is(aside.callout,aside.story,aside.crosswalk) .block-title{font-size:17px}
+.reveal>.block-head{min-height:0;margin:0;padding:0;background:none;border:0}
+/* Figures are panels too: strip, the drawing with modest padding, then its caption. */
+figure[data-kind]>figcaption{margin-top:14px}
+figure[data-kind] .figure-scroll{--bg:var(--panel)}
+figure.media>label{display:block;margin-top:6px}figure.media .media-speed{margin:8px 0 0 8px}
+.model-card>.block-head{margin-bottom:12px}
+@media(max-width:760px){
+  .callout,.worked-example,.story,.source,.crosswalk,.experiment,.quiz,.predict,.exercise,.challenge,.derivation,.lab,.result,figure[data-kind],.block-frame{--block-x:16px}
+  /* Phones: the label line carries Comment and the chevron at its right; the title takes the full width below. */
+  .block-head{gap:4px 12px;padding:8px var(--block-x) 10px}.block-head.compact{padding-block:8px}.block-head>.block-kind{line-height:28px}
+  .block-title{flex-basis:100%;font-size:19px}.block-meta{flex-basis:100%;margin-left:0}
+  :is(article,aside,figure):has(>.block-comment)>.block-head,.lab:has(>.block-comment)>.model-card>.block-head,summary.block-head,.block-frame>details>summary.block-head{padding-right:var(--block-x)}
+  .block-comment,:is(article,aside,figure):has(>.block-head.compact)>.block-comment,.block-frame:has(>details>.block-head.compact)>.block-comment{top:22px;right:4px;min-height:40px}
+  /* The lab clips its overflow; its Comment sits 2 px under the edge, so the focus ring is drawn inside the button. */
+  .lab>.block-comment:focus-visible{outline-offset:-2px}
+  /* A prediction inside an experiment would pay two sets of side padding; it takes a narrower inset. */
+  .experiment :is(.quiz,.predict){--block-x:12px}
+  .block-frame>.block-comment{right:calc(var(--block-x) + 14px)}
+  summary.block-head::after,summary.block-head.compact::after{top:22px}
+  .reveal>.block-head>.block-kind{line-height:1}
+  :is(.hint,.rubric,.solution,.explanation)>summary.block-head{padding-right:30px}
+  :is(.hint,.rubric,.solution,.explanation)>summary.block-head::after{top:50%}
+}
+@media print{
+  .block-head,summary.block-head,.block-frame>details>summary.block-head,:is(article,aside,figure):has(>.block-comment)>.block-head{background:none!important;padding-right:var(--block-x,22px)!important}
+  summary.block-head::after{display:none}
+  details>summary.block-head{display:flex!important}
+  .result{background:transparent;border-color:currentColor}
+}
+
+/* v3 Reader (2026-12-04; "i really like v3; i don't like losing the different themes though", then "v3 everywhere"): a
+   sticky top bar replaces the side rail and the header strip; a modal Contents drawer, a popover of the six reading
+   themes, one 850 px reading column (41rem until 2026-12-05), quiet exercises. Theme tokens only, except the six swatches that preview the other
+   themes: the bar is --bg with --line, its controls --panel, the drawer --rail with --raised rows, the menu --panel.
+   Black therefore stays literal #000000 on the bar, drawer and menu. */
+:root{--bar-h:52px}
+html{scroll-padding-top:calc(var(--bar-h) + 12px)}
+main>footer{max-width:850px;margin-inline:auto}.reading.wide+footer{max-width:1000px}
+/* Bands: a display equation or figure that is a direct child of the module flow widens to 850 px and a lab to 1120 px,
+   centred on the column. 100cqi is main's content box (main is the inline-size container), so a band never passes
+   main's padding and never causes horizontal scroll; at phone width the bands are the column itself. Equations inside
+   derivations, results, worked examples and exercises keep the measure. */
+:is(section,div[data-kind="explanation"],article[data-kind="module"])>:is(.equation,figure[data-kind]){margin-inline:min(0px,calc((100% - min(850px,100cqi))/2))}
+:is(section,div[data-kind="explanation"],article[data-kind="module"])>.lab{margin-inline:min(0px,calc((100% - min(1120px,100cqi))/2))}
+.module-header h1{font-size:clamp(32px,4.4vw,46px)}
+/* Top bar: brand, Contents, spacer, the module pager (module pages), Theme. */
+.topbar{position:sticky;top:0;z-index:40;height:var(--bar-h);display:flex;align-items:center;gap:10px;padding:0 20px;background:var(--bg);border-bottom:1px solid var(--line);font:14px/1.2 var(--sans)}
+.brand{display:flex;align-items:center;gap:8px;flex:0 1 auto;min-width:0;min-height:36px;color:var(--teal);text-decoration:none;font:19px/1.2 var(--serif);white-space:nowrap}
+.brand>[aria-hidden]{flex:none}.brand-text{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.brand:hover .brand-text{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.bar-spacer{flex:1 1 auto}
+.bar-button{display:inline-flex;align-items:center;gap:7px;flex:none;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);font:14px/1 var(--sans);white-space:nowrap}
+.bar-button:hover,.bar-button[aria-expanded=true]{border-color:var(--teal)}
+.bar-icon{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#theme-button{gap:8px;padding:6px 10px}
+/* The pager keeps its markup; in the bar it sizes to its links (no inline-size containment, so a long brand shrinks
+   instead), shows arrows and module numbers, and frames previous like the bar's buttons. Next keeps its teal wash. */
+.topbar .module-pager{container-type:normal;flex:none;gap:6px;font:14px/1 var(--sans)}
+.topbar .pager-link{flex:none;max-width:none;margin-left:0;min-height:36px;padding:6px 12px;border:1px solid var(--line);color:var(--text);white-space:nowrap}
+.topbar .pager-link:not(.pager-next){background:var(--panel)}
+.topbar .pager-next{border-color:var(--teal)}
+.topbar .pager-link:hover{border-color:var(--teal);color:var(--text)}.topbar .pager-link:hover .pager-name{text-decoration:none}
+.topbar .pager-arrow{color:var(--teal)}.topbar .pager-num{font-weight:400}.topbar .pager-title{display:none}
+/* Swatches: a dot of the theme's text on its page colour. The bar's dot reads the current theme's own tokens. */
+.swatch,.swatch-dot{display:inline-block;flex:none;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,var(--sw-fg) 0 3.5px,var(--sw-bg) 4px);box-shadow:0 0 0 1px var(--line),inset 0 0 0 1px color-mix(in srgb,var(--sw-fg) 35%,transparent);forced-color-adjust:none}
+.swatch-dot{--sw-bg:var(--bg);--sw-fg:var(--text)}
+.swatch-black{--sw-bg:#000000;--sw-fg:#eaece9}.swatch-midnight{--sw-bg:#0b1422;--sw-fg:#e7edf1}.swatch-ivory{--sw-bg:#f8f5ec;--sw-fg:#303a35}.swatch-sage{--sw-bg:#eef4ed;--sw-fg:#21352c}.swatch-plum{--sw-bg:#1b1420;--sw-fg:#f0e8ef}.swatch-stanford{--sw-bg:#fbfaf7;--sw-fg:#2e2d29}
+/* Theme menu: a popover under the Theme button, which is always the bar's last control, so a fixed position needs no
+   anchor (and holds when the runtime opens it by script). No display is set here and no rule names the popover-open pseudo-class: the
+   UA keeps a closed popover display:none, and without the Popover API the runtime toggles [hidden] on the same fixed
+   box, which then needs its own z-index above the bar (a top-layer popover ignores it). */
+.theme-menu{position:fixed;z-index:60;inset:var(--bar-h) 20px auto auto;margin:0;width:208px;max-height:calc(100dvh - var(--bar-h) - 16px);overflow:auto;padding:12px 10px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.theme-menu fieldset{margin:0;padding:0;border:0;min-width:0}
+.theme-menu legend{padding:0 0 8px 2px;font:11px/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.theme-menu label{position:relative;display:flex;align-items:center;gap:10px;min-height:40px;margin:4px 0 0;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);font:14px/1.2 var(--sans);cursor:pointer}
+.theme-menu legend+label{margin-top:0}.theme-menu label:hover{background:var(--raised)}
+.theme-menu input{position:absolute;width:1px;height:1px;min-height:0;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);opacity:0}
+.theme-menu label:has(input:checked){border-color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,var(--panel));font-weight:600}
+.theme-menu label:has(input:checked)::after{content:"";width:5px;height:10px;margin:0 4px 2px auto;border:solid var(--teal);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.theme-menu label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+/* Contents drawer: a native modal dialog from the left. Only the open state gets a display, so a closed drawer stays
+   display:none and its autofocus link never takes focus on load. */
+dialog.drawer{position:fixed;inset:0 auto 0 0;margin:0;width:min(380px,90vw);max-width:none;height:auto;max-height:none;padding:0 0 24px;border:0;border-right:1px solid var(--line);border-radius:0;background:var(--rail);color:var(--text);overflow-y:auto;overscroll-behavior:contain;font:14px/1.45 var(--sans)}
+dialog.drawer[open]{display:flex;flex-direction:column}
+dialog.drawer::backdrop{background:rgba(0,0,0,.45);backdrop-filter:none}
+.drawer-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 12px 20px;border-bottom:1px solid var(--line);background:var(--rail)}
+.drawer-head h2{margin:0;font:22px/1.2 var(--serif)}
+.drawer-close{width:36px;height:36px;padding:0;font:22px/1 var(--sans)}
+.drawer :is(ol,ul){list-style:none;margin:0;padding:0}.drawer li{margin:0}
+.drawer-modules{padding:8px 10px 0}
+.drawer-modules a{display:flex;align-items:baseline;gap:12px;min-height:40px;padding:9px 10px;border-radius:6px;color:var(--muted);text-decoration:none;font-size:14px;line-height:1.45}
+.drawer-modules .num{flex:none;width:22px;font:15px/1.45 var(--serif);color:var(--teal)}.drawer-modules .title{min-width:0;overflow-wrap:anywhere}
+.drawer-pages ul{display:flex;flex-wrap:wrap;gap:2px 4px;margin:14px 12px 0;padding-top:10px;border-top:1px solid var(--line)}
+.drawer-pages a{display:inline-flex;align-items:center;min-height:36px;padding:0 8px;border-radius:6px;font-size:13px}
+.drawer a:hover{background:var(--raised);color:var(--text)}
+.drawer a[aria-current=page]{border-left:3px solid var(--teal);background:var(--raised);color:var(--text);font-weight:600;text-decoration:none}
+.drawer-modules a[aria-current=page]{padding-left:7px}.drawer-pages a[aria-current=page]{padding-left:5px}
+#jump-to{display:flex;align-items:center;flex:none;margin:14px 20px 0;padding:8px 12px;font-size:13px;text-align:left}
+#sync-state{margin:auto 20px 0;padding-top:16px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){dialog.drawer[open]{animation:drawer-in .12s ease-out}dialog.drawer[open]::backdrop{animation:drawer-fade .12s ease-out}}
+@keyframes drawer-in{from{transform:translateX(-100%)}}@keyframes drawer-fade{from{opacity:0}}
+/* Exercises: the prompt and one "Work on this" button; the work area opens on request, for a started item and in
+   review. Once open the button steps aside, as in the mockup. */
+.exercise-work>summary{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;min-height:36px;margin:6px 0 4px;padding:8px 13px;border:1px solid var(--teal);border-radius:5px;background:color-mix(in srgb,var(--teal) 8%,var(--panel));color:var(--text);line-height:1.3;list-style:none;cursor:pointer}
+.exercise-work>summary::-webkit-details-marker{display:none}
+.exercise-work>summary:hover{background:color-mix(in srgb,var(--teal) 16%,var(--panel))}
+.exercise-work[open]>summary,.exercise-work.in-review>summary{display:none}
+/* The private quiz and prediction note: one quiet line that discloses the note. */
+.reasoning-toggle{margin:12px 0 4px}
+.reasoning-toggle>summary{display:inline-flex;align-items:center;gap:9px;width:max-content;max-width:100%;margin:0;list-style:none;font-size:13px;color:var(--muted);cursor:pointer}
+.reasoning-toggle>summary::-webkit-details-marker{display:none}
+.reasoning-toggle>summary::before{content:"";flex:none;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.reasoning-toggle[open]>summary::before{transform:rotate(45deg)}.reasoning-toggle>summary:hover{color:var(--teal)}
+.reasoning-toggle .reasoning-label{margin-top:4px}
+/* Supports read Hint, Rubric, Solution and Explanation in sentence case; a hint's "n of m" is for screen readers only. */
+:is(.rubric,.solution,.hint,.explanation)>summary>.block-kind{font:500 14px/1.3 var(--sans);letter-spacing:0;text-transform:none;color:var(--text)}
+.hint>summary>.block-note{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* One equation scroll cue per page: equations.js marks the first shown cue with data-cue-first. */
+.equation-scroll-cue:not([data-cue-first]){display:none}
+@media(max-width:760px){
+  .topbar{gap:6px;padding:0 10px}.brand{min-width:28px;justify-content:center;font-size:17px}
+  .brand-text,.bar-label,.topbar .pager-name{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+  .bar-button,.topbar .pager-link,#theme-button{padding:6px 10px}
+  .theme-menu{right:10px}
+}
+@media(forced-colors:active){
+  .topbar{border-bottom-color:CanvasText}dialog.drawer{border-right-color:CanvasText}
+  .swatch,.swatch-dot{box-shadow:0 0 0 1px CanvasText}
+  .drawer a[aria-current=page]{border-left-color:Highlight}.theme-menu label:has(input:checked){border-color:Highlight}
+}
+@media print{
+  main{container-type:normal}.reading,.reading.wide,main>footer{max-width:none}
+  :is(section,div[data-kind="explanation"],article[data-kind="module"])>:is(.equation,figure[data-kind],.lab){margin-inline:0!important}
+  .exercise-work>summary{display:none!important}
+  #reader-comment,.reader-comment-panel{display:none!important}
+}
+/* Course home additions (2026-12-05): the last-updated line under the lede, the About block and the Updates page. */
+.last-updated{margin:-6px 0 18px;font-size:14.5px;color:var(--muted)}
+.about{margin:36px 0 10px;padding-top:26px;border-top:1px solid var(--line)}
+.about h2{font-size:28px;margin:0 0 12px}.about>p,.about li{max-width:46em}
+.course-updates section{border-bottom:1px solid var(--line);padding:22px 0}
+.course-updates h2{font-size:22px;margin:0 0 4px;font-variant-numeric:tabular-nums}
+.course-updates p{margin:8px 0}.update-modules{font-size:15px}.update-kind{color:var(--muted)}
+/* ==== WP-B9 reader Comment (release builds made with --comment-email), 2026-12-04. Merge after the v3 Reader (B2) rules.
+   The bar button reuses .bar-button, .bar-icon and .bar-label (icon only, still named, at 760 px and below). The panel is
+   a popover under the bar, right-aligned like the theme menu, since the button sits just left of Theme. No rule names
+   the popover-open pseudo-class, so the same fixed box serves the no-Popover-API fallback, where study.js toggles
+   [hidden]; its z-index matters only there. ==== */
+.reader-comment-panel{position:fixed;z-index:60;inset:var(--bar-h,56px) 20px auto auto;margin:0;width:380px;max-width:calc(100% - 20px);max-height:calc(100dvh - var(--bar-h,56px) - 16px);overflow:auto;padding:14px 14px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);box-shadow:0 10px 30px rgba(0,0,0,.35);font:14px/1.45 var(--sans)}
+.reader-comment-title{margin:0 0 4px;font:11px/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.reader-comment-help{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.reader-comment-fields{margin:0}
+.reader-comment-row{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+.reader-comment-row dt{padding-top:7px;font-size:13px;color:var(--muted)}
+.reader-comment-row dd{display:flex;align-items:flex-start;gap:8px;min-width:0;margin:0}
+.reader-comment-value{flex:1 1 auto;min-width:0;padding-top:7px;overflow-wrap:anywhere;user-select:all;font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.reader-comment-copy{flex:none;min-height:36px;padding:6px 10px;font-size:13px}
+.reader-comment-open{display:inline-flex;align-items:center;min-height:36px;margin-top:8px;padding:6px 12px;border:1px solid var(--teal);border-radius:6px;text-decoration:none}
+.reader-comment-open:hover{background:var(--raised)}
+.reader-comment-panel :is(button,a):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(max-width:760px){.reader-comment-panel{inset:var(--bar-h,56px) 10px auto 10px;width:auto}}
+@media(forced-colors:active){.reader-comment-panel{border-color:CanvasText}.reader-comment-open{border-color:LinkText}}
+/* ==== end WP-B9 ==== */
+/* Lab layout (2026-12-05; "In a lot of labs, you have to scroll off page to use the controls and then scroll back to see
+   the results"). ctx.layout writes .lab-layout > .lab-plots, then .lab-side > .lab-side-inner > (fieldset.lab-controls,
+   .lab-readouts), the markup order labs had before, and .lab is the inline-size container "lab", so the lab's own width
+   decides the columns, not the viewport. Narrower than 820 px of lab content the side wrappers vanish and CSS order puts
+   the knobs above the plots and the readouts after them. From 820 px the side is a 210 px column beside the plots; its inner box sticks under the top bar and
+   scrolls within itself when it is taller than the window, so the knobs and the numbers stay beside every plot. The
+   sticky box, the rule beside it and the compact readouts answer to the side's own width (the container "lab-side"), so
+   a view that forces one column (an own .lab-layout rule) keeps a plain full-width block. .lab clips with overflow:clip,
+   which, unlike hidden, leaves the page as the sticky box's scroller. */
+.lab-side,.lab-side-inner{display:contents}
+:where(.lab-side-inner)>.lab-controls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));column-gap:22px;align-items:start;order:-1}
+.lab-controls>:is(.presets,.lab-player){grid-column:1/-1}
+.lab-controls:not(:has(>:not(.presets:empty))),.presets:empty,.lab-readouts:empty{display:none}
+:where(.lab-side-inner)>.lab-readouts{order:1}
+.lab-plots{border-top:1px solid var(--line)}
+.lab-control>*{grid-column:1/-1;min-width:0}
+.lab-control>.control-label{grid-column:1}
+.lab-control>output{grid-column:2;grid-row:1;text-align:right;font-variant-numeric:tabular-nums}
+.lab-control>input[type=checkbox]{grid-column:2;grid-row:1;justify-self:end}
+.lab-control>input[type=range]{min-height:28px;margin:2px 0 0}
+.lab-control>small{line-height:1.45}
+.lab-player{margin:6px 0 14px}
+@container lab (max-width:480px){:where(.lab-side-inner)>.lab-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}}
+@container lab (min-width:820px){
+  .lab-layout{grid-template-columns:minmax(0,1fr) 210px}
+  .lab-plots{grid-column:1;border-top:0}
+  .lab-side{display:block;grid-column:-2;position:relative;min-width:0;container:lab-side/inline-size}
+  .lab-side-inner{display:block}
+  :where(.lab-side-inner)>.lab-controls{display:block}
+  /* The documented pattern for wide multi-panel labs, ctx.layout(root, {stack: true}): one column, the knobs and the
+     readouts side by side above the plots, never sticky. */
+  .lab-layout[data-layout=stack]{grid-template-columns:minmax(0,1fr)}
+  .lab-layout[data-layout=stack]>.lab-plots{border-top:1px solid var(--line)}
+  .lab-layout[data-layout=stack]>.lab-side{order:-1}
+  .lab-layout[data-layout=stack] .lab-side-inner{display:flex;align-items:stretch}
+  .lab-layout[data-layout=stack] .lab-side-inner>.lab-controls{display:grid;flex:1 1 0}
+  .lab-layout[data-layout=stack] .lab-side-inner>.lab-readouts{flex:0 0 clamp(220px,30%,320px);border-top:0;border-left:1px solid var(--line)}
+}
+@container lab-side (max-width:360px){
+  .lab-side::before{content:"";position:absolute;z-index:1;inset:0 auto 0 0;border-left:1px solid var(--line);pointer-events:none}
+  .lab-side-inner{--shade:color-mix(in srgb,var(--text) 22%,transparent);position:sticky;top:calc(var(--bar-h,52px) + 12px);max-height:calc(100dvh - var(--bar-h,52px) - 24px);overflow:hidden auto;scrollbar-width:thin;scroll-padding-block:10px;
+    background:linear-gradient(var(--panel) 30%,transparent) top/100% 28px no-repeat local,linear-gradient(transparent,var(--panel) 70%) bottom/100% 28px no-repeat local,radial-gradient(farthest-side at 50% 0,var(--shade),transparent) top/100% 10px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,var(--shade),transparent) bottom/100% 10px no-repeat scroll var(--panel)}
+  .lab-controls{padding:14px 14px 2px}
+  .lab-readouts{padding:12px 14px 14px}
+  .readout-items{gap:10px 12px}
+  /* Several views set a two-column readout grid inline; one 180 px column holds one readout per row. */
+  .readout-items{grid-template-columns:minmax(0,1fr)!important}
+  .readout strong{font-size:16px;line-height:1.35;margin-top:2px}
+}
+/* A view that restyles .lab-layout (an inline grid-template-columns or display, or a <style> in the lab naming
+   .lab-layout) is marked data-layout="own" by the SDK, which also puts the readouts back after the layout: the side
+   wrappers vanish, so the view's own grid or flex lays out the plots and the knobs in markup order (or the view's own
+   order rules), never sticky. Zero-specificity :where() keeps every rule of the view's above these. */
+.lab-layout:is([data-layout=own],[style*=grid-template-columns],[style*=display]) :is(.lab-side,.lab-side-inner){display:contents}
+:where(.lab-layout:is([data-layout=own],[style*=grid-template-columns],[style*=display]) .lab-side-inner)>.lab-controls{display:grid;order:0}
+:where(.lab-layout:is([data-layout=own],[style*=grid-template-columns],[style*=display]) .lab-side-inner)>.lab-readouts{order:0}
+:where(.lab-layout:is([data-layout=own],[style*=grid-template-columns],[style*=display]))>.lab-plots{border-top:0}
+@supports not (container-type:inline-size){
+  .lab-layout{grid-template-columns:minmax(0,1fr) 210px}.lab-plots{grid-column:1;border-top:0}
+  .lab-side{display:block;grid-column:-2;border-left:1px solid var(--line)}.lab-side-inner{display:block}:where(.lab-side-inner)>.lab-controls{display:block}
+  @media(max-width:1150px){.lab-layout{grid-template-columns:minmax(0,1fr)}.lab-plots{border-top:1px solid var(--line)}.lab-side,.lab-side-inner{display:contents}:where(.lab-side-inner)>.lab-controls{display:grid}}
+}
+/* Print keeps the plots and then the readouts in one column; the knobs are hidden with the other controls. */
+@media print{
+  .lab-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+  .lab-side,.lab-side-inner{display:contents!important}
+  .lab-side-inner>.lab-readouts{order:1!important}
+}
