@@ -1,7 +1,7 @@
 {
   "engineVersion": "1.0.0",
   "course": "quantum_hardware",
-  "revision": "sha256:ea009248c9718db3",
+  "revision": "sha256:b3bde07f2bace43c",
   "pages": [
     "index.html",
     "m1.html",
@@ -166,11 +166,11 @@
     },
     {
       "id": "m27",
-      "revision": "sha256:50c59edab69f4f5d"
+      "revision": "sha256:36c01616bfdf4eb5"
     },
     {
       "id": "m28",
-      "revision": "sha256:d4ced3f631a6f414"
+      "revision": "sha256:1b6618c6b5905f15"
     },
     {
       "id": "m29",
