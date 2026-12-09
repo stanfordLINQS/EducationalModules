@@ -1,7 +1,7 @@
 {
   "engineVersion": "1.0.0",
   "course": "quantum_hardware",
-  "revision": "sha256:b3bde07f2bace43c",
+  "revision": "sha256:49870f9292a155e5",
   "pages": [
     "index.html",
     "m1.html",
@@ -102,15 +102,15 @@
     },
     {
       "id": "m11",
-      "revision": "sha256:d0c111665b37ac53"
+      "revision": "sha256:38b5e6bdf70cdfa5"
     },
     {
       "id": "m12",
-      "revision": "sha256:721ca17f6ec1084b"
+      "revision": "sha256:6e0872b598c0763d"
     },
     {
       "id": "m13",
-      "revision": "sha256:bb6b303dbacaa2e6"
+      "revision": "sha256:ec7d9d061f0ddf83"
     },
     {
       "id": "m14",
@@ -158,7 +158,7 @@
     },
     {
       "id": "m25",
-      "revision": "sha256:39cbf7fc40dc9840"
+      "revision": "sha256:569491de45e5ec0c"
     },
     {
       "id": "m26",
@@ -178,7 +178,7 @@
     },
     {
       "id": "m30",
-      "revision": "sha256:89d5c04e435b8d8d"
+      "revision": "sha256:47762ab5600939c0"
     },
     {
       "id": "m31",
