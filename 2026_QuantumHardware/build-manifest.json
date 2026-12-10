@@ -1,7 +1,7 @@
 {
   "engineVersion": "1.0.0",
   "course": "quantum_hardware",
-  "revision": "sha256:49870f9292a155e5",
+  "revision": "sha256:0e23e0bd21efb506",
   "pages": [
     "index.html",
     "m1.html",
@@ -62,7 +62,7 @@
   "modules": [
     {
       "id": "m1",
-      "revision": "sha256:191252f39606bc11"
+      "revision": "sha256:5124c71afed6ecbe"
     },
     {
       "id": "m2",
@@ -78,7 +78,7 @@
     },
     {
       "id": "m6",
-      "revision": "sha256:e277a2ca525a66f8"
+      "revision": "sha256:2f3da2a6a7a66d0e"
     },
     {
       "id": "m5",
@@ -86,7 +86,7 @@
     },
     {
       "id": "m7",
-      "revision": "sha256:da93d876711c02c8"
+      "revision": "sha256:df4ec81ee60a68df"
     },
     {
       "id": "m8",
@@ -252,6 +252,8 @@
   "labs": [
     "bandpass-filter",
     "bath-to-rates",
+    "bloch-operations",
+    "bloch-states",
     "cavity-input-output",
     "cavity-modes",
     "chi2-coupling-rate",
@@ -261,7 +263,6 @@
     "cooper-pair-box-spectrum",
     "coupled-oscillators",
     "dephasing-bloch",
-    "ensemble-ambiguity",
     "filtered-noise",
     "fluxonium-decoherence",
     "fluxonium-spectrum",
@@ -288,7 +289,6 @@
     "qfdt-spectra",
     "quadrature-wavefunctions",
     "qubit-in-a-line",
-    "ramsey-bloch",
     "random-walk-to-rest",
     "readout-chain",
     "readout-resonator",
@@ -296,6 +296,7 @@
     "ring-resonator-modes",
     "rwa-two-level",
     "spectrum-estimation",
+    "state-detective",
     "three-frames",
     "three-level-raman",
     "tunable-transmon-spectrum",
@@ -394,6 +395,8 @@
     "assets/lab-sdk.js",
     "assets/labs/bandpass-filter.js",
     "assets/labs/bath-to-rates.js",
+    "assets/labs/bloch-operations.js",
+    "assets/labs/bloch-states.js",
     "assets/labs/cavity-input-output.js",
     "assets/labs/cavity-modes.js",
     "assets/labs/chi2-coupling-rate.js",
@@ -403,7 +406,6 @@
     "assets/labs/cooper-pair-box-spectrum.js",
     "assets/labs/coupled-oscillators.js",
     "assets/labs/dephasing-bloch.js",
-    "assets/labs/ensemble-ambiguity.js",
     "assets/labs/filtered-noise.js",
     "assets/labs/fluxonium-decoherence.js",
     "assets/labs/fluxonium-spectrum.js",
@@ -430,7 +432,6 @@
     "assets/labs/qfdt-spectra.js",
     "assets/labs/quadrature-wavefunctions.js",
     "assets/labs/qubit-in-a-line.js",
-    "assets/labs/ramsey-bloch.js",
     "assets/labs/random-walk-to-rest.js",
     "assets/labs/readout-chain.js",
     "assets/labs/readout-resonator.js",
@@ -438,6 +439,7 @@
     "assets/labs/ring-resonator-modes.js",
     "assets/labs/rwa-two-level.js",
     "assets/labs/spectrum-estimation.js",
+    "assets/labs/state-detective.js",
     "assets/labs/three-frames.js",
     "assets/labs/three-level-raman.js",
     "assets/labs/tunable-transmon-spectrum.js",
